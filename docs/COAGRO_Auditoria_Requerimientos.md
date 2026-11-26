@@ -33,7 +33,7 @@ Los requerimientos funcionales, no funcionales, módulos y tablas ya están impl
 | RF-11 | Abonos | Cumple | Abono validado, recibo y saldo actualizado. |
 | RF-12 | Cierre y arqueo | Cumple | Conteo ciego, retiros, diferencia y cierre persistente. |
 | RF-13 | Comisiones | Cumple | Metas, ventas, tasa y liquidación por vendedor. |
-| RF-14 | Dashboard | Cumple | Brutas/netas, ticket, margen por línea, top 10 y morosidad. |
+| RF-14 | Dashboard | Cumple | Brutas/netas, ticket, margen por línea, top 10, morosidad y actualización automática cada 30 s. |
 
 ## Requerimientos no funcionales
 

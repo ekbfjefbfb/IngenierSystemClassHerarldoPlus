@@ -1469,6 +1469,7 @@ async function reconnect() {
 window.addEventListener('online', reconnect);
 window.addEventListener('offline', () => { useApi = false; updateApiChip(); toast('Sin conexión · las ventas se guardarán en cola', 'warn'); });
 setInterval(syncPendingSales, 15000);
+setInterval(() => { if (state.screen === 'dashboard' && useApi && navigator.onLine) renderDashboard(); }, 30000);
 if (API_ON && 'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
 
 async function boot() {
