@@ -1253,21 +1253,22 @@ const chartData = {
   semana:[8200,9100,8700,11200,10600,13400,14850],
   mes:[42000,48000,45500,52000,58000,62000,71000,76000,82000,88000,94000,101000]
 };
-function renderCommissions() {
-  const rows = sellers.map(s => {
+function renderCommissions(apiSellers=null) {
+  const rows = apiSellers ? apiSellers.map(s => ({...s,pay:s.commission})) : sellers.map(s => {
     const rate = s.pct >= 90 ? .045 : s.pct >= 70 ? .035 : .025;
-    return { ...s, rate, pay:round(s.sales * rate) };
+    return {...s,rate,pay:round(s.sales*rate)};
   });
-  const totalPay = rows.reduce((sum,x) => sum + x.pay, 0);
+  const totalPay = round(rows.reduce((sum,x)=>sum+Number(x.pay||0),0));
+  const teamSales = round(rows.reduce((sum,x)=>sum+Number(x.sales||0),0));
   $('#commissionsCard').innerHTML = `
-    <div class="card-title"><div><span class="eyebrow">MÓDULO 05 · COMISIONES</span><h3>Liquidación por vendedor</h3></div><button class="link-btn" id="liquidateBtn">Liquidar <svg class="ico"><use href="#i-chev"/></svg></button></div>
+    <div class="card-title"><div><span class="eyebrow">MÓDULO 05 · COMISIONES</span><h3>Ventas y liquidación por vendedor</h3></div><button class="link-btn" id="liquidateBtn">Liquidar <svg class="ico"><use href="#i-chev"/></svg></button></div>
     <div class="comm-list">${rows.map(r => `<div class="comm-row"><span class="avatar">${initials(r.name)}</span>
-      <span class="comm-name"><b>${r.name}</b><small>Ventas ${money(r.sales)} · meta ${r.goal} · ${(r.rate*100).toFixed(1)}%</small></span>
-      <span class="comm-pay">${money(r.pay)}<small>comisión</small></span></div>`).join('')}</div>
-    <div class="recon-row" style="border-top:1px solid var(--line);margin-top:4px"><span>Total a liquidar</span><b>${money(totalPay)}</b></div>`;
+      <span class="comm-name"><b>${r.name}</b><small>Ventas ${money(r.sales)} · meta ${money(r.goal)} · cumplimiento ${Number(r.pct||0).toFixed(1)}%</small></span>
+      <span class="comm-pay">${money(r.pay)}<small>tasa ${(Number(r.rate||0)*100).toFixed(1)}%</small></span></div>`).join('')}</div>
+    <div class="recon-row" style="border-top:1px solid var(--line);margin-top:4px"><span>Equipo · ventas ${money(teamSales)}</span><b>${money(totalPay)}</b></div>`;
   $('#liquidateBtn').addEventListener('click', () => confirmDialog(
-    'Liquidar comisiones', 'Se generará el reporte de liquidación del periodo para ' + rows.length + ' vendedores por un total de ' + money(totalPay) + '.',
-    () => toast('Liquidación generada · ' + money(totalPay) + ' (mock funcional)'), 'Liquidar'
+    'Liquidar comisiones', 'Se generará el reporte del periodo para ' + rows.length + ' vendedores. Ventas del equipo: ' + money(teamSales) + '. Comisión total: ' + money(totalPay) + '.',
+    () => toast('Liquidación generada · ' + money(totalPay)), 'Liquidar'
   ));
 }
 let dashboardSeq = 0;
@@ -1312,8 +1313,9 @@ async function renderDashboard() {
   $('#donutLegend').innerHTML=`<div class="dl-row"><i style="background:#9C4F22"></i> Al corriente <b>${alCorrientePct.toFixed(1)}%</b></div><div class="dl-row"><i style="background:#98531F"></i> Por vencer <b>${porVencerPct.toFixed(1)}%</b></div><div class="dl-row"><i style="background:#A83C35"></i> Vencido <b>${morosidad.toFixed(1)}%</b></div>`;
 
   if($('#heatmap').dataset.ready!=='1'){const heat=[[1,2,4],[2,3,4],[1,3,3],[2,4,3]];$('#heatmap').innerHTML=`<table class="heat-table"><thead><tr><th>SEGMENTO</th><th>BAJA</th><th>MEDIA</th><th>ALTA</th></tr></thead><tbody>${['Frecuentes','Mayoristas','Crédito','Corporativo'].map((seg,i)=>`<tr><td>${seg}</td>${heat[i].map(v=>`<td><div class="heat-cell h-${v}">${['Bajo','Medio','Alto','Máximo'][v-1]}</div></td>`).join('')}</tr>`).join('')}</tbody></table>`;$('#heatmap').dataset.ready='1';}
-  if($('#sellerGoals').dataset.ready!=='1'){$('#sellerGoals').innerHTML=sellers.map(s=>`<div class="goal-row"><div class="goal-top"><b>${s.name}</b><span>${s.pct}% de ${s.goal}</span></div><div class="goal-bar"><i style="width:${s.pct}%"></i></div></div>`).join('');$('#sellerGoals').dataset.ready='1';}
-  if($('#commissionsCard').dataset.ready!=='1'){renderCommissions();$('#commissionsCard').dataset.ready='1';}
+  const goalRows=apiData?apiData.sellers:sellers;
+  $('#sellerGoals').innerHTML=goalRows.map(s=>`<div class="goal-row"><div class="goal-top"><b>${s.name}</b><span>${Number(s.pct||0).toFixed(1)}% de ${money(s.goal)}</span></div><div class="goal-bar"><i style="width:${Math.min(100,Number(s.pct||0))}%"></i></div></div>`).join('');
+  renderCommissions(apiData?.sellers);
 
   const categories=apiData?apiData.byCategory:[{cat:'Abarrotes',sales:18450,margin:4520},{cat:'Agro',sales:12400,margin:3980},{cat:'Ferretería',sales:15800,margin:4210},{cat:'Limpieza',sales:3200,margin:960}];
   const maxMargin=Math.max(...categories.map(c=>Number(c.margin)||0),1);
