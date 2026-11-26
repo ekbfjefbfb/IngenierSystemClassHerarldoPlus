@@ -146,6 +146,10 @@ CREATE TABLE IF NOT EXISTS seller_limits (
   user_id TEXT PRIMARY KEY, max_discount_pct REAL NOT NULL DEFAULT 5,
   FOREIGN KEY(user_id) REFERENCES users(id)
 );
+CREATE TABLE IF NOT EXISTS seller_goals (
+  user_id TEXT PRIMARY KEY, monthly_goal REAL NOT NULL DEFAULT 0,
+  FOREIGN KEY(user_id) REFERENCES users(id)
+);
 CREATE TABLE IF NOT EXISTS credit_evaluations (
   id INTEGER PRIMARY KEY AUTOINCREMENT, client_id TEXT NOT NULL, score INTEGER NOT NULL,
   decision TEXT NOT NULL, reason TEXT NOT NULL, created_at TEXT NOT NULL,
@@ -228,6 +232,10 @@ def insert_reference(con):
             "INSERT OR IGNORE INTO seller_limits VALUES (?,?)",
             [("U001",5.0),("U002",5.0),("U003",0.0),("U004",10.0),("U005",10.0)],
         )
+        con.executemany(
+            "INSERT OR IGNORE INTO seller_goals VALUES (?,?)",
+            [("U001",28000.0),("U002",24000.0)],
+        )
         con.execute("INSERT OR IGNORE INTO meta VALUES ('invoiceNo','45231')")
         con.execute("INSERT OR IGNORE INTO meta VALUES ('shiftNo','428')")
         con.execute("INSERT OR IGNORE INTO meta VALUES ('talonarioNo','2')")
@@ -237,7 +245,7 @@ def insert_reference(con):
 def insert_seed(con):
     with con:
         for table in ("sale_tenders", "sale_items", "invoices", "sales", "shifts",
-                      "collection_events", "credit_evaluations", "promotions", "seller_limits",
+                      "collection_events", "credit_evaluations", "promotions", "seller_limits", "seller_goals",
                       "fiscal_talonarios", "audit_log", "sessions", "products", "clients", "cxc"):
             con.execute(f"DELETE FROM {table}")
         con.executemany(
@@ -803,11 +811,23 @@ def dashboard_data(con, range_key="hoy"):
         for s in sales:
             key=s["created_at"][:10]; buckets[key]=round(buckets.get(key,0)+float(s["total"]),2)
         series=[{"label":k[5:],"value":v} for k,v in sorted(buckets.items())]
+    seller_rows = [dict(r) for r in con.execute(
+        "SELECT u.id,u.name,COALESCE(SUM(s.total),0) AS sales,COALESCE(g.monthly_goal,0) AS goal FROM users u LEFT JOIN seller_goals g ON g.user_id=u.id LEFT JOIN sales s ON s.seller_id=u.id AND substr(s.created_at,1,10)>=? WHERE u.role IN ('vendedor','cajero') GROUP BY u.id ORDER BY sales DESC",
+        (cutoff,),
+    )]
+    sellers_data = []
+    for row in seller_rows:
+        pct = round(float(row["sales"]) / float(row["goal"]) * 100, 1) if row["goal"] else 0
+        rate = .045 if pct >= 90 else .035 if pct >= 70 else .025
+        sellers_data.append({**row,"pct":pct,"rate":rate,"commission":round(float(row["sales"])*rate,2)})
     overdue = con.execute("SELECT COALESCE(SUM(balance),0) FROM cxc WHERE status='Vencido'").fetchone()[0]
     total_cxc = con.execute("SELECT COALESCE(SUM(balance),0) FROM cxc").fetchone()[0]
     return {"range":range_key,"gross":gross,"discounts":discounts,"net":net,"salesCount":count,
             "ticketAvg":round(net/count,2) if count else 0,"marginPct":margin_pct,"byCategory":by_category,
-            "topProducts":top,"series":series,"morosidad":round(float(overdue)/float(total_cxc)*100,1) if total_cxc else 0}
+            "topProducts":top,"series":series,"sellers":sellers_data,
+            "teamSales":round(sum(x["sales"] for x in sellers_data),2),
+            "teamCommission":round(sum(x["commission"] for x in sellers_data),2),
+            "morosidad":round(float(overdue)/float(total_cxc)*100,1) if total_cxc else 0}
 
 
 MIME = {
