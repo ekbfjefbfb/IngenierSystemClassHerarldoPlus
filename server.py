@@ -544,6 +544,21 @@ def create_sale(con, payload):
     paid = round(sum(t[1] for t in clean_tenders), 2)
     if paid + .005 < total:
         raise ValueError("Los pagos no cubren el total")
+    remaining = total
+    normalized = []
+    for method, amount, reference in sorted(clean_tenders, key=lambda t: 1 if t[0] == "Efectivo" else 0):
+        applied = round(min(amount, remaining), 2)
+        if applied <= 0:
+            if method != "Efectivo":
+                raise ValueError("Pago excedente no permitido en " + method)
+            continue
+        if method == "Efectivo" and amount > applied:
+            reference = (reference + " · " if reference else "") + f"Cambio {amount-applied:.2f}"
+        elif amount > applied:
+            raise ValueError("Pago excedente no permitido en " + method)
+        normalized.append((method, applied, reference))
+        remaining = round(remaining - applied, 2)
+    clean_tenders = normalized
     credit_part = round(sum(t[1] for t in clean_tenders if t[0] == "Crédito autorizado"), 2)
     if credit_part > 0:
         if not client_id:
