@@ -359,9 +359,9 @@ $('#togglePass').addEventListener('click', () => {
 $('#loginForm').addEventListener('submit', async e => {
   e.preventDefault();
   const u = $('#loginUser').value.trim(), p = $('#loginPass').value.trim();
-  $('#userError').textContent = !/^\d{3,6}$/.test(u) ? 'Ingrese su número de empleado (3 a 6 dígitos).' : '';
-  $('#passError').textContent = !/^\d{4}$/.test(p) ? 'El PIN debe tener exactamente 4 dígitos.' : '';
-  if (!/^\d{3,6}$/.test(u) || !/^\d{4}$/.test(p)) { $(!/^\d{3,6}$/.test(u) ? '#loginUser' : '#loginPass').focus(); return; }
+  $('#userError').textContent = !u ? 'Ingrese un número de empleado.' : '';
+  $('#passError').textContent = '';
+  if (!u) { $('#loginUser').focus(); return; }
   $('#loginSubmit').disabled = true;
   try {
     if (useApi) {
@@ -375,7 +375,7 @@ $('#loginForm').addEventListener('submit', async e => {
     $('#openingCard').hidden = false;
     $('#openingDate').textContent = today();
     updateOpening();
-    toast('PIN verificado · terminal Caja 01');
+    toast('Acceso verificado · terminal Caja 01');
   } catch (err) { $('#passError').textContent = err.message; $('#loginPass').focus(); }
   finally { $('#loginSubmit').disabled = false; }
 });

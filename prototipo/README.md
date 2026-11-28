@@ -25,14 +25,14 @@ Esa URL funciona en modo local porque GitHub Pages no ejecuta `server.py`. El ba
 
 ## Credenciales de la demo
 
-Con API activa se accede con número de empleado y PIN de 4 dígitos: `1001` cajero, `1002` vendedor, `1003` créditos, `1004` gerente y `1005` admin. El PIN de demo es `1234` y puede cambiarse con `COAGRO_DEMO_PIN`. El PIN se almacena con PBKDF2 y las sesiones expiran en 8 horas. Al abrir `index.html` sin backend se mantiene el acceso simulado local.
+En modo demo cualquier PIN o clave abre la sesión. El número de empleado selecciona el rol: `1001` cajero, `1002` vendedor, `1003` créditos, `1004` gerente y `1005` admin; un número desconocido entra como cajero. Para exigir PIN real, iniciar el servidor con `COAGRO_DEMO_OPEN=0`; el PIN se protege con PBKDF2 y las sesiones expiran en 8 horas.
 Tras ingresar, registre el **fondo inicial** con los steppers y presione **Abrir turno**.
 
 ## 8 pantallas y qué simula cada control
 
 | # | Pantalla | Interacciones funcionales |
 |---|---|---|
-| 1 | Inicio + apertura de caja | Número de empleado y PIN de 4 dígitos, mostrar/ocultar PIN, desglose por denominación con total en vivo y apertura de turno. |
+| 1 | Inicio + apertura de caja | Número de empleado y cualquier clave en modo demo, mostrar/ocultar clave, desglose por denominación con total en vivo y apertura de turno. |
 | 2 | Terminal POS | Búsqueda predictiva, filtros por categoría, steppers, descuento con límite, ISV 15 % / 18 % / exento automático, 4 métodos de pago, **cobro combinado** (dividir en dos métodos con validación de suma), modal de cambio, escaneo simulado, atajos `/` y `Enter`, barra fija de cobrar en móvil. |
 | 3 | Ficha 360° del cliente | Búsqueda, KPIs, barra de uso de crédito, alerta por mora, historial, botón «Nueva venta» (carga cliente al POS), cobranza y bloqueo por mora, alta de clientes. |
 | 4 | Factura fiscal SAR | Comprobante con CAI, correlativo, fecha límite, desglose gravado/exento, ISV, retención 1 %, descuento, QR generado en el navegador, emisión con estado «Emitida y reportada» e impresión (`Ctrl+P`). |

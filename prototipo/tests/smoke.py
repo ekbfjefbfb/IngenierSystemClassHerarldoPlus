@@ -27,10 +27,9 @@ with sync_playwright() as p:
     page.goto(BASE)
     page.wait_for_timeout(300)
 
-    login(page, "1001", "9999")
+    login(page, "1001", "cualquier-clave")
     page.wait_for_timeout(200)
-    assert "PIN incorrecto" in page.inner_text("#passError")
-    login(page)
+    assert page.locator("#openingCard").is_visible()
     page.click('[data-step="inc"][data-i="0"]')
     page.click("#openShiftBtn")
     page.wait_for_timeout(250)
@@ -42,7 +41,7 @@ with sync_playwright() as p:
     page.wait_for_selector(".success-ico", timeout=5000)
     page.click("#seeInvoice")
     assert "001-001-01-" in page.inner_text("#invNumber")
-    print("login PIN + apertura + venta + factura: OK")
+    print("login demo + apertura + venta + factura: OK")
 
     page.click("#userMini")
     page.click("#logoutBtn")
