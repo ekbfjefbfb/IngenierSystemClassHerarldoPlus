@@ -18,20 +18,21 @@ También se puede abrir `index.html` con doble clic: funciona con `localStorage`
 pero la fuente de verdad es la base de datos cuando el backend está activo.
 
 Probado en Chromium 120 (escritorio 1440×900 y móvil 390×844). Sin errores de consola.
+Prueba de humo: con el servidor activo, ejecutar `python3 tests/smoke.py` (requiere Playwright).
 
 URL pública estática: https://ekbfjefbfb.github.io/IngenierSystemClassHerarldoPlus/<br>
 Esa URL funciona en modo local porque GitHub Pages no ejecuta `server.py`. El backend SQLite completo corre en local o Render.
 
 ## Credenciales de la demo
 
-Con API activa se usan cuentas reales de demostración: `cajero01`, `vendedor01`, `creditos01`, `gerente01` y `admin`. La contraseña de demo es `demo` y puede cambiarse con `COAGRO_DEMO_PASSWORD`. Las contraseñas se almacenan con PBKDF2 y las sesiones expiran en 8 horas. Al abrir `index.html` sin backend se mantiene el acceso simulado local.
+Con API activa se accede con número de empleado y PIN de 4 dígitos: `1001` cajero, `1002` vendedor, `1003` créditos, `1004` gerente y `1005` admin. El PIN de demo es `1234` y puede cambiarse con `COAGRO_DEMO_PIN`. El PIN se almacena con PBKDF2 y las sesiones expiran en 8 horas. Al abrir `index.html` sin backend se mantiene el acceso simulado local.
 Tras ingresar, registre el **fondo inicial** con los steppers y presione **Abrir turno**.
 
 ## 8 pantallas y qué simula cada control
 
 | # | Pantalla | Interacciones funcionales |
 |---|---|---|
-| 1 | Inicio + apertura de caja | Validación de credenciales, mostrar/ocultar contraseña, desglose por denominación con total en vivo, apertura de turno. |
+| 1 | Inicio + apertura de caja | Número de empleado y PIN de 4 dígitos, mostrar/ocultar PIN, desglose por denominación con total en vivo y apertura de turno. |
 | 2 | Terminal POS | Búsqueda predictiva, filtros por categoría, steppers, descuento con límite, ISV 15 % / 18 % / exento automático, 4 métodos de pago, **cobro combinado** (dividir en dos métodos con validación de suma), modal de cambio, escaneo simulado, atajos `/` y `Enter`, barra fija de cobrar en móvil. |
 | 3 | Ficha 360° del cliente | Búsqueda, KPIs, barra de uso de crédito, alerta por mora, historial, botón «Nueva venta» (carga cliente al POS), cobranza y bloqueo por mora, alta de clientes. |
 | 4 | Factura fiscal SAR | Comprobante con CAI, correlativo, fecha límite, desglose gravado/exento, ISV, retención 1 %, descuento, QR generado en el navegador, emisión con estado «Emitida y reportada» e impresión (`Ctrl+P`). |

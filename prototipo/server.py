@@ -86,8 +86,8 @@ CREATE TABLE IF NOT EXISTS cxc (
 );
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS users (
-  id TEXT PRIMARY KEY, username TEXT UNIQUE NOT NULL, password_hash TEXT NOT NULL,
-  name TEXT NOT NULL, role TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1
+  id TEXT PRIMARY KEY, username TEXT UNIQUE NOT NULL, employee_code TEXT UNIQUE,
+  password_hash TEXT NOT NULL, name TEXT NOT NULL, role TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1
 );
 CREATE TABLE IF NOT EXISTS sessions (
   token TEXT PRIMARY KEY, user_id TEXT NOT NULL, created_at TEXT NOT NULL,
@@ -168,6 +168,14 @@ def connect():
     con = sqlite3.connect(DB_PATH, timeout=10)
     con.row_factory = sqlite3.Row
     con.executescript(SCHEMA)
+    columns = {r[1] for r in con.execute("PRAGMA table_info(users)")}
+    if "employee_code" not in columns:
+        con.execute("ALTER TABLE users ADD COLUMN employee_code TEXT")
+        codes = {"U001":"1001","U002":"1002","U003":"1003","U004":"1004","U005":"1005"}
+        pin_hash = hash_password(os.environ.get("COAGRO_DEMO_PIN", "1234"))
+        for user_id, code in codes.items():
+            con.execute("UPDATE users SET employee_code=?,password_hash=? WHERE id=?", (code, pin_hash, user_id))
+        con.commit()
     return con
 
 
@@ -205,15 +213,15 @@ def user_from_token(con, token):
 def insert_reference(con):
     with con:
         if not con.execute("SELECT 1 FROM users LIMIT 1").fetchone():
-            demo_hash = hash_password(os.environ.get("COAGRO_DEMO_PASSWORD", "demo"))
+            demo_hash = hash_password(os.environ.get("COAGRO_DEMO_PIN", "1234"))
             con.executemany(
-                "INSERT OR IGNORE INTO users VALUES (?,?,?,?,?,?)",
+                "INSERT OR IGNORE INTO users VALUES (?,?,?,?,?,?,?)",
                 [
-                    ("U001", "cajero01", demo_hash, "Alberto C.", "cajero", 1),
-                    ("U002", "vendedor01", demo_hash, "Carlos R.", "vendedor", 1),
-                    ("U003", "creditos01", demo_hash, "Irving M.", "creditos", 1),
-                    ("U004", "gerente01", demo_hash, "Roberto P.", "gerente", 1),
-                    ("U005", "admin", demo_hash, "Administrador", "admin", 1),
+                    ("U001", "cajero01", "1001", demo_hash, "Alberto C.", "cajero", 1),
+                    ("U002", "vendedor01", "1002", demo_hash, "Carlos R.", "vendedor", 1),
+                    ("U003", "creditos01", "1003", demo_hash, "Irving M.", "creditos", 1),
+                    ("U004", "gerente01", "1004", demo_hash, "Roberto P.", "gerente", 1),
+                    ("U005", "admin", "1005", demo_hash, "Administrador", "admin", 1),
                 ],
             )
         con.execute(
@@ -1024,16 +1032,16 @@ class Handler(BaseHTTPRequestHandler):
                     con = connect()
                     try:
                         ensure_seed(con)
-                        username = str(payload.get("username", "")).strip()
-                        password = str(payload.get("password", ""))
-                        user = con.execute("SELECT * FROM users WHERE username=? AND active=1", (username,)).fetchone()
-                        if not user or not verify_password(password, user["password_hash"]):
-                            self.send_json({"error": "Usuario o contraseña incorrectos"}, 401)
+                        identifier = str(payload.get("employee_code") or payload.get("username") or "").strip()
+                        pin = str(payload.get("pin") or payload.get("password") or "")
+                        user = con.execute("SELECT * FROM users WHERE (employee_code=? OR username=?) AND active=1", (identifier, identifier)).fetchone()
+                        if not user or not verify_password(pin, user["password_hash"]):
+                            self.send_json({"error": "Número de empleado o PIN incorrecto"}, 401)
                             return
                         if not user["password_hash"].startswith("pbkdf2$"):
-                            con.execute("UPDATE users SET password_hash=? WHERE id=?", (hash_password(password), user["id"]))
+                            con.execute("UPDATE users SET password_hash=? WHERE id=?", (hash_password(pin), user["id"]))
                         token = create_session(con, user["id"])
-                        audit(con, user["id"], "login", "session", token[:8], {"username":username})
+                        audit(con, user["id"], "login", "session", token[:8], {"employee_code":user["employee_code"]})
                         con.commit()
                         safe = dict(user); safe.pop("password_hash", None)
                         self.send_json({"token":token,"user":safe})
