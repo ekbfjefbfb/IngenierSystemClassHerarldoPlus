@@ -134,24 +134,24 @@
 
               <form id="loginForm" novalidate>
                 <label class="field">
-                  <span>Usuario</span>
-                  <div class="input-wrap"><svg class="ico"><use href="#i-users"/></svg><input id="loginUser" type="text" value="cajero01" autocomplete="username" placeholder="Usuario o código de empleado"></div>
+                  <span>Número de empleado</span>
+                  <div class="input-wrap"><svg class="ico"><use href="#i-users"/></svg><input id="loginUser" type="text" inputmode="numeric" pattern="[0-9]*" value="1001" autocomplete="username" placeholder="Ej. 1001"></div>
                   <small class="field-error" id="userError"></small>
                 </label>
                 <label class="field">
-                  <span>Contraseña</span>
-                  <div class="input-wrap"><svg class="ico"><use href="#i-lock"/></svg><input id="loginPass" type="password" autocomplete="current-password" placeholder="Mínimo 4 caracteres"><button type="button" class="in-btn" id="togglePass" aria-label="Mostrar contraseña"><svg class="ico"><use href="#i-eye"/></svg></button></div>
+                  <span>PIN de acceso</span>
+                  <div class="input-wrap"><svg class="ico"><use href="#i-lock"/></svg><input id="loginPass" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="one-time-code" placeholder="4 dígitos"><button type="button" class="in-btn" id="togglePass" aria-label="Mostrar PIN"><svg class="ico"><use href="#i-eye"/></svg></button></div>
                   <small class="field-error" id="passError"></small>
                 </label>
                 <div class="form-row">
                   <label class="check"><input type="checkbox" id="remember" checked><span></span> Recordar terminal</label>
-                  <button type="button" class="link-btn" id="forgotBtn">¿Olvidó su contraseña?</button>
+                  <button type="button" class="link-btn" id="forgotBtn">¿Olvidó su PIN?</button>
                 </div>
                 <button class="btn btn-primary btn-block ripple" type="submit" id="loginSubmit" disabled><span>Ingresar</span><svg class="ico"><use href="#i-chev"/></svg></button>
               </form>
 
               <div class="terminal-note"><svg class="ico"><use href="#i-scan"/></svg><span>Terminal asignada <strong>Caja 01</strong> · validada</span><span class="ok-dot"></span></div>
-              <p class="demo-hint">Demo: cajero01 o admin · contraseña demo.</p>
+              <p class="demo-hint">Demo: 1001 · PIN 1234</p>
             </div>
 
             <div class="login-card" id="openingCard" hidden>

@@ -358,31 +358,31 @@ $('#togglePass').addEventListener('click', () => {
 });
 $('#loginForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const u = $('#loginUser').value.trim(), p = $('#loginPass').value;
-  $('#userError').textContent = u.length < 3 ? 'Ingrese un usuario válido (3+ caracteres).' : '';
-  $('#passError').textContent = p.length < 4 ? 'La contraseña debe tener al menos 4 caracteres.' : '';
-  if (u.length < 3 || p.length < 4) { $(u.length < 3 ? '#loginUser' : '#loginPass').focus(); return; }
+  const u = $('#loginUser').value.trim(), p = $('#loginPass').value.trim();
+  $('#userError').textContent = !/^\d{3,6}$/.test(u) ? 'Ingrese su número de empleado (3 a 6 dígitos).' : '';
+  $('#passError').textContent = !/^\d{4}$/.test(p) ? 'El PIN debe tener exactamente 4 dígitos.' : '';
+  if (!/^\d{3,6}$/.test(u) || !/^\d{4}$/.test(p)) { $(!/^\d{3,6}$/.test(u) ? '#loginUser' : '#loginPass').focus(); return; }
   $('#loginSubmit').disabled = true;
   try {
     if (useApi) {
-      const res = await api('/api/login','POST',{ username:u, password:p });
+      const res = await api('/api/login','POST',{ employee_code:u, pin:p });
       state.token = res.token; state.user = res.user;
       try { sessionStorage.setItem('coagro_token', res.token); } catch (_) {}
     } else state.user = { id:'U001', name:'Alberto C.', role:'cajero' };
     applyRole();
-    if (['creditos','gerente'].includes(state.user.role)) { navTo(defaultScreen[state.user.role]); toast('Sesión iniciada · ' + state.user.name); return; }
+    if (['creditos','gerente','admin'].includes(state.user.role)) { navTo(defaultScreen[state.user.role]); toast('Sesión iniciada · ' + state.user.name); return; }
     $('#loginCard').hidden = true;
     $('#openingCard').hidden = false;
     $('#openingDate').textContent = today();
     updateOpening();
-    toast('Credenciales verificadas · terminal Caja 01');
+    toast('PIN verificado · terminal Caja 01');
   } catch (err) { $('#passError').textContent = err.message; $('#loginPass').focus(); }
   finally { $('#loginSubmit').disabled = false; }
 });
 $('#backLogin').addEventListener('click', () => { $('#openingCard').hidden = true; $('#loginCard').hidden = false; });
 $('#forgotBtn').addEventListener('click', () => modal({
-  title:'Recuperar contraseña', sub:'Demostración del flujo de seguridad',
-  body:'<p style="font-size:12px;color:var(--muted);line-height:1.6;margin:0">El administrador del sistema recibe la solicitud y envía un enlace temporal al correo institucional del usuario. (Mock funcional)</p>',
+  title:'Restablecer PIN', sub:'Demostración del flujo de seguridad',
+  body:'<p style="font-size:12px;color:var(--muted);line-height:1.6;margin:0">El administrador recibe la solicitud y genera un PIN temporal de 4 dígitos para el empleado. (Mock funcional)</p>',
   foot:'<button class="btn btn-primary" data-close>Enviar solicitud</button>'
 }));
 $('#openShiftBtn').addEventListener('click', async () => {

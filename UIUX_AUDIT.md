@@ -55,7 +55,7 @@ Alcance: 8 pantallas, navegación compartida, modales, formularios, estados vac�
 
 | Pantalla o sección | Hallazgo | Corrección aplicada | Verificación |
 |---|---|---|---|
-| Login y apertura | Contraseña demo incrustada; shell visible durante el login; sin estado de conexión. | Entrada independiente, contraseña sin valor secreto, botón «Conectando…», foco al campo inválido y reinicio al volver del cierre. | Ciclo login → apertura → cierre → login solo con mouse. |
+| Login y apertura | Acceso complejo; shell visible durante el login; sin estado de conexión. | Entrada independiente con número de empleado y PIN 1234, botón «Conectando…», foco al campo inválido y reinicio al volver del cierre. | Ciclo login → apertura → cierre → login solo con mouse. |
 | POS | Demasiadas tarjetas, objetivos de 20 px, búsqueda con acentos y espera de cobro alta. | 8 productos iniciales, «Mostrar más», controles de 24 px, búsqueda sin acentos, total anunciado y cobro combinado. | 0 objetivos pequeños; feedback de cobro ≈370 ms. |
 | Clientes | Dos acciones primarias competían; búsqueda sin estado vacío accionable. | «Nuevo cliente» secundario; «Nueva venta» primaria; vacío con «Limpiar búsqueda». | Flujo de crédito, bloqueo y cobranza probado. |
 | Factura SAR | Desbordamiento horizontal en 360 y 390 px. | Encabezado apilado, tabla con scroll interno y ancho mínimo contenido. | `scrollWidth = innerWidth` en todos los tamaños. |
