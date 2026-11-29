@@ -14,7 +14,7 @@ def api(path, method="GET", data=None):
         return json.load(res)
 
 def login(page, code="1001", pin="1234"):
-    page.fill("#loginUser", code)
+    page.select_option("#loginRole", code)
     page.fill("#loginPass", pin)
     page.click("#loginSubmit")
 
@@ -26,6 +26,7 @@ with sync_playwright() as p:
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(BASE)
     page.wait_for_timeout(300)
+    assert page.locator("#loginRole option").count() == 5
 
     login(page, "1001", "cualquier-clave")
     page.wait_for_timeout(200)
@@ -36,12 +37,22 @@ with sync_playwright() as p:
     assert page.locator('[data-screen="pos"]').get_attribute("class").find("active") >= 0
 
     page.click('[data-add="P001"]')
+    page.click("#clientSelect")
+    page.click('[data-pick="C004"]')
     page.click("#chargeBtn")
+    page.click("#splitToggle")
+    page.select_option("#splitM1", "tarjeta")
+    page.fill("#splitA1", "50")
+    page.select_option("#splitM2", "efectivo")
+    page.fill("#splitA2", "39.70")
     page.click("#doCharge")
     page.wait_for_selector(".success-ico", timeout=5000)
     page.click("#seeInvoice")
-    assert "001-001-01-" in page.inner_text("#invNumber")
-    print("login demo + apertura + venta + factura: OK")
+    invoice_no = page.inner_text("#invNumber")
+    assert "001-001-01-" in invoice_no
+    state = api("/api/state")
+    assert any(h["client_id"] == "C004" and h["doc"] == invoice_no for h in state["clientHistory"])
+    print("login por rol + apertura + pago combinado + factura + historial: OK")
 
     page.click("#userMini")
     page.click("#logoutBtn")

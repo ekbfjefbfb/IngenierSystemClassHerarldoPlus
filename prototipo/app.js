@@ -52,18 +52,6 @@ const cxc = [
   { id:'K006', client:'María Fernanda López', doc:'FAC-00124', issue:'22/11/2026', due:'07/12/2026', balance:630,  days:0,  status:'Vigente' }
 ];
 
-const history = {
-  C001:[
-    { date:'22/11/2026', doc:'FAC-00124', text:'Compra de abarrotes', total:630,  state:'Crédito' },
-    { date:'08/11/2026', doc:'FAC-00128', text:'Compra de abarrotes', total:850,  state:'Pagada' },
-    { date:'02/11/2026', doc:'FAC-00111', text:'Insumos agrícolas',   total:620,  state:'Crédito' }
-  ],
-  C002:[
-    { date:'18/10/2026', doc:'FAC-00098', text:'Materiales de construcción', total:620, state:'Vencido' },
-    { date:'29/09/2026', doc:'FAC-00087', text:'Repuestos de maquinaria', total:3180,  state:'Pagada' }
-  ]
-};
-
 const topProducts = [
   { name:'Arroz 5 lb', units:124, sales:9672 }, { name:'Aceite 1 L', units:98, sales:9016 },
   { name:'Frijol rojo 2 lb', units:87, sales:5916 }, { name:'Café 400 g', units:49, sales:4410 },
@@ -82,7 +70,7 @@ const sellers = [
 /* ------------------------------------------------------------------ ESTADO */
 const state = {
   screen:'login', shift:null, cart:[], client:null, payMethod:'efectivo',
-  user:null, token:null, talonarios:[], promotions:[], sellerLimits:{}, creditEvaluations:[], collectionEvents:[], pendingSales:[],
+  user:null, token:null, talonarios:[], promotions:[], sellerLimits:{}, creditEvaluations:[], collectionEvents:[], pendingSales:[], clientHistory:[],
   category:'Todas', productFilter:'', productLimit:8, selectedClient:'C001', cxcTab:'todas',
   cxcFilter:'', promosOnly:false, revealed:false, lastSale:null,
   range:'hoy', ticketNo:428, receiptNo:912
@@ -104,6 +92,13 @@ const roleAccess = {
   admin:['pos','clientes','factura','productos','cxc','cierre','dashboard']
 };
 const defaultScreen = { cajero:'pos', vendedor:'pos', creditos:'cxc', gerente:'dashboard', admin:'dashboard' };
+const demoUsers = {
+  '1001': { id:'U001', name:'Alberto C.', role:'cajero' },
+  '1002': { id:'U002', name:'Carlos R.', role:'vendedor' },
+  '1003': { id:'U003', name:'Irving M.', role:'creditos' },
+  '1004': { id:'U004', name:'Roberto P.', role:'gerente' },
+  '1005': { id:'U005', name:'Administrador', role:'admin' }
+};
 function canAccess(name) { return !API_ON || name === 'login' || !state.user || (roleAccess[state.user.role] || []).includes(name); }
 function applyRole() {
   const user = state.user || { name:'Invitado', role:'—' };
@@ -119,7 +114,7 @@ const STORE_KEY = 'coagro_pos_demo_v1';
 function saveData() {
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify({
-      products, clients, cxc, ticketNo:state.ticketNo, receiptNo:state.receiptNo
+      products, clients, cxc, clientHistory:state.clientHistory, ticketNo:state.ticketNo, receiptNo:state.receiptNo
     }));
   } catch (_) { /* modo privado o file:// sin almacenamiento */ }
 }
@@ -130,6 +125,7 @@ function loadData() {
     if (Array.isArray(d.products) && d.products.length) products.splice(0, products.length, ...d.products);
     if (Array.isArray(d.clients) && d.clients.length) clients.splice(0, clients.length, ...d.clients);
     if (Array.isArray(d.cxc)) cxc.splice(0, cxc.length, ...d.cxc);
+    if (Array.isArray(d.clientHistory)) state.clientHistory = d.clientHistory;
     if (Number.isFinite(d.ticketNo)) state.ticketNo = d.ticketNo;
     if (Number.isFinite(d.receiptNo)) state.receiptNo = d.receiptNo;
   } catch (_) { /* datos corruptos: se ignoran */ }
@@ -171,6 +167,7 @@ function applyRemote(d) {
   if (d.sellerLimits) state.sellerLimits = d.sellerLimits;
   if (Array.isArray(d.creditEvaluations)) state.creditEvaluations = d.creditEvaluations;
   if (Array.isArray(d.collectionEvents)) state.collectionEvents = d.collectionEvents;
+  if (Array.isArray(d.clientHistory)) state.clientHistory = d.clientHistory;
   state.shift = normalizeShift(d.activeShift);
 }
 function updateApiChip() {
@@ -358,17 +355,17 @@ $('#togglePass').addEventListener('click', () => {
 });
 $('#loginForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const u = $('#loginUser').value.trim(), p = $('#loginPass').value.trim();
-  $('#userError').textContent = !u ? 'Ingrese un número de empleado.' : '';
+  const u = $('#loginRole').value, p = $('#loginPass').value.trim();
+  $('#userError').textContent = !u ? 'Seleccione su tipo de usuario.' : '';
   $('#passError').textContent = '';
-  if (!u) { $('#loginUser').focus(); return; }
+  if (!u) { $('#loginRole').focus(); return; }
   $('#loginSubmit').disabled = true;
   try {
     if (useApi) {
       const res = await api('/api/login','POST',{ employee_code:u, pin:p });
       state.token = res.token; state.user = res.user;
       try { sessionStorage.setItem('coagro_token', res.token); } catch (_) {}
-    } else state.user = { id:'U001', name:'Alberto C.', role:'cajero' };
+    } else state.user = demoUsers[u] || demoUsers['1001'];
     applyRole();
     if (['creditos','gerente','admin'].includes(state.user.role)) { navTo(defaultScreen[state.user.role]); toast('Sesión iniciada · ' + state.user.name); return; }
     $('#loginCard').hidden = true;
@@ -588,7 +585,7 @@ $('#chargeBtn').addEventListener('click', () => {
           <div class="split-grid">
             <label class="field"><span>Método 1</span><select id="splitM1" class="select">${payOptions}</select></label>
             <label class="field"><span>Monto 1</span><div class="input-wrap"><span style="font-family:var(--mono)">L</span><input id="splitA1" type="number" min="0" step="0.01" value="${t.total}" inputmode="decimal"></div></label>
-            <label class="field"><span>Método 2</span><select id="splitM2" class="select">${payOptions.replace('<option value="efectivo">Efectivo</option>','')}</select></label>
+            <label class="field"><span>Método 2</span><select id="splitM2" class="select">${payOptions}</select></label>
             <label class="field"><span>Monto 2</span><div class="input-wrap"><span style="font-family:var(--mono)">L</span><input id="splitA2" type="number" min="0" step="0.01" value="0" inputmode="decimal"></div></label>
           </div>
           <div class="split-status" id="splitStatus"></div><small class="field-error" id="splitError"></small>
@@ -694,6 +691,13 @@ async function finalizeSale(t, tenders) {
       state.shift.cashSales = round((state.shift.cashSales || 0) + cashPart);
     }
     persist();
+  }
+  if (state.client) {
+    state.clientHistory.unshift({
+      client_id:state.client.id, client_name:state.client.name, doc:sale.invoice,
+      created_at:new Date().toISOString(), total:t.total, sale_id:sale.no,
+      status:apiTenders.some(x => x.method === 'Crédito autorizado') ? 'Crédito' : 'Pagada'
+    });
   }
   state.lastSale = sale;
   state.cart = []; $('#discountInput').value = 0; renderCart();
@@ -845,10 +849,14 @@ function renderClientDetail() {
   const available = Math.max(0, c.limit - c.balance);
   const used = Math.min(100, c.balance / c.limit * 100);
   const latestEval = state.creditEvaluations.find(e => e.client_id === c.id);
-  const hist = history[c.id] || [
-    { date:'12/11/2026', doc:'FAC-00122', text:'Compra de insumos', total:c.purchases * .12, state:'Pagada' },
-    { date:'28/10/2026', doc:'FAC-00104', text:'Compra general', total:c.purchases * .08, state:'Pagada' }
-  ];
+  const hist = state.clientHistory.filter(h => h.client_id === c.id).map(h => ({
+    date:h.created_at.slice(0,10), doc:h.doc, text:'Compra POS · ' + h.sale_id, total:h.total, state:h.status
+  }));
+  if (!hist.length) {
+    hist.push(...cxc.filter(k => k.client === c.name).map(k => ({
+      date:k.issue, doc:k.doc, text:'Factura pendiente', total:k.balance, state:k.status
+    })));
+  }
   $('#clientDetail').innerHTML = `
     <div class="cd-head"><span class="avatar" style="background:linear-gradient(145deg,${c.status === 'Vencido' ? '#9E4139,#7A3430' : '#7A4A2E,#2C211B'})">${initials(c.name)}</span>
       <div class="cd-id"><h2>${c.name}</h2><p>Identidad: ${c.doc} · Tel. ${c.phone} · ${c.addr}</p></div>
@@ -928,10 +936,12 @@ function openStatement(c) {
 /* ------------------------------------------------------------------ 05 PRODUCTOS */
 function renderProductStats() {
   const low = products.filter(p => p.stock > 0 && p.stock < 15).length;
+  const todayISO = new Date().toISOString().slice(0,10);
+  const activePromos = state.promotions.filter(p => p.active && p.starts_at <= todayISO && p.ends_at >= todayISO).length;
   $('#productStats').innerHTML = `
-    <div class="stat-card"><small>Productos activos</small><b>${products.length}</b><span class="delta">+3 este mes</span></div>
+    <div class="stat-card"><small>Productos activos</small><b>${products.length}</b><span class="delta">Catálogo persistente</span></div>
     <div class="stat-card"><small>Stock bajo (menos de 15)</small><b>${low}</b><span class="delta down">Reabastecer</span></div>
-    <div class="stat-card"><small>Promociones activas</small><b>${products.filter(p => p.promo).length}</b><span class="delta">Vigentes</span></div>
+    <div class="stat-card"><small>Promociones activas</small><b>${activePromos}</b><span class="delta">Vigentes</span></div>
     <div class="stat-card"><small>Valor del inventario</small><b>${money(products.reduce((s,p)=>s+p.cost*p.stock,0))}</b></div>`;
 }
 function renderProductTable() {
@@ -1287,10 +1297,10 @@ async function renderDashboard() {
   const discounts = apiData ? apiData.discounts : 2000, ticket = apiData ? apiData.ticketAvg : 415;
   const marginPct = apiData ? apiData.marginPct : 24.6;
   const cards = [
-    {label:'Ventas netas',value:net,pre:'L ',dec:2,delta:'+8.4%',sub:'Brutas ' + money(gross) + ' · Desc. ' + money(discounts)},
-    {label:'Ticket promedio',value:ticket,pre:'L ',dec:2,delta:'+3.1%',sub:apiData ? apiData.salesCount + ' ventas en el periodo' : 'Meta diaria L 450'},
-    {label:'Margen por línea',value:marginPct,pre:'',dec:1,suf:'%',delta:'+2.1%',sub:'Ventas menos costo de productos'},
-    {label:'Morosidad cartera',value:morosidad,pre:'',dec:1,suf:'%',delta:'−1.2%',warn:true,sub:'Saldo vencido / saldo total'}
+    {label:'Ventas netas',value:net,pre:'L ',dec:2,delta:apiData ? 'Actual' : '+8.4%',sub:'Brutas ' + money(gross) + ' · Desc. ' + money(discounts)},
+    {label:'Ticket promedio',value:ticket,pre:'L ',dec:2,delta:apiData ? 'Actual' : '+3.1%',sub:apiData ? apiData.salesCount + ' ventas en el periodo' : 'Meta diaria L 450'},
+    {label:'Margen por línea',value:marginPct,pre:'',dec:1,suf:'%',delta:apiData ? 'Actual' : '+2.1%',sub:'Ventas menos costo de productos'},
+    {label:'Morosidad cartera',value:morosidad,pre:'',dec:1,suf:'%',delta:apiData ? 'Actual' : '−1.2%',warn:true,sub:'Saldo vencido / saldo total'}
   ];
   const kpiReady = $('#kpiGrid').dataset.ready === '1';
   $('#kpiGrid').innerHTML = cards.map((c,i)=>`<div class="kpi-card ${c.warn?'warn':''}"><small>${c.label}</small><div><b data-kpi="${i}">${c.pre}0${c.suf||''}</b><span class="delta ${c.down?'down':''}">${c.delta}</span></div><small class="kpi-sub">${c.sub||''}</small><svg class="kpi-spark" viewBox="0 0 64 26"><path d="M0 22 L10 18 L20 20 L30 12 L40 15 L50 7 L64 3" fill="none" stroke="${c.warn?'#98531F':'#9C4F22'}" stroke-width="2"/></svg></div>`).join('');
@@ -1312,7 +1322,12 @@ async function renderDashboard() {
   $('#morosityDonut').style.background=`conic-gradient(#9C4F22 0 ${alCorrientePct}%, #98531F ${alCorrientePct}% ${alCorrientePct+porVencerPct}%, #A83C35 ${alCorrientePct+porVencerPct}% 100%)`;
   $('#donutLegend').innerHTML=`<div class="dl-row"><i style="background:#9C4F22"></i> Al corriente <b>${alCorrientePct.toFixed(1)}%</b></div><div class="dl-row"><i style="background:#98531F"></i> Por vencer <b>${porVencerPct.toFixed(1)}%</b></div><div class="dl-row"><i style="background:#A83C35"></i> Vencido <b>${morosidad.toFixed(1)}%</b></div>`;
 
-  if($('#heatmap').dataset.ready!=='1'){const heat=[[1,2,4],[2,3,4],[1,3,3],[2,4,3]];$('#heatmap').innerHTML=`<table class="heat-table"><thead><tr><th>SEGMENTO</th><th>BAJA</th><th>MEDIA</th><th>ALTA</th></tr></thead><tbody>${['Frecuentes','Mayoristas','Crédito','Corporativo'].map((seg,i)=>`<tr><td>${seg}</td>${heat[i].map(v=>`<td><div class="heat-cell h-${v}">${['Bajo','Medio','Alto','Máximo'][v-1]}</div></td>`).join('')}</tr>`).join('')}</tbody></table>`;$('#heatmap').dataset.ready='1';}
+  const performers = apiData?.clientPerformance || [];
+  const maxClientMargin = Math.max(...performers.map(c => Number(c.margin) || 0), 1);
+  $('#heatmap').innerHTML = performers.length ? `<table class="heat-table"><thead><tr><th>CLIENTE</th><th>VENTAS</th><th>MARGEN</th><th>NIVEL</th></tr></thead><tbody>${performers.map(c => {
+    const level = Number(c.margin) > 0 ? Math.max(1, Math.min(4, Math.ceil(Number(c.margin) / maxClientMargin * 4))) : 1;
+    return `<tr><td>${c.name}</td><td class="mono">${money(c.sales)}</td><td class="mono">${money(c.margin)}</td><td><div class="heat-cell h-${level}">${['Bajo','Medio','Alto','Máximo'][level-1]}</div></td></tr>`;
+  }).join('')}</tbody></table>` : '<div class="empty-state"><b>Sin ventas por cliente</b><span>El mapa se calculará con las ventas del periodo.</span></div>';
   const goalRows=apiData?apiData.sellers:sellers;
   $('#sellerGoals').innerHTML=goalRows.map(s=>`<div class="goal-row"><div class="goal-top"><b>${s.name}</b><span>${Number(s.pct||0).toFixed(1)}% de ${money(s.goal)}</span></div><div class="goal-bar"><i style="width:${Math.min(100,Number(s.pct||0))}%"></i></div></div>`).join('');
   renderCommissions(apiData?.sellers);
