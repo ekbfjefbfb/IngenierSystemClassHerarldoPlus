@@ -1,4 +1,4 @@
-const CACHE = 'coagro-shell-v2';
+const CACHE = 'coagro-shell-v3';
 const SHELL = ['/', '/index.html', '/styles.css', '/app.js', '/favicon.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', event => {

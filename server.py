@@ -287,12 +287,21 @@ def read_state(con):
     products = [dict(r) for r in con.execute("SELECT * FROM products ORDER BY rowid")]
     clients = [dict(r) for r in con.execute("SELECT * FROM clients ORDER BY rowid")]
     cxc = [dict(r) for r in con.execute("SELECT * FROM cxc ORDER BY rowid")]
+    client_history = [dict(r) for r in con.execute(
+        """SELECT s.client_id,c.name AS client_name,i.number AS doc,s.created_at,s.total,s.id AS sale_id,
+                  CASE WHEN COALESCE(k.balance,0)>0 THEN 'Crédito' ELSE 'Pagada' END AS status
+           FROM sales s
+           JOIN clients c ON c.id=s.client_id
+           JOIN invoices i ON i.sale_id=s.id
+           LEFT JOIN cxc k ON k.doc=i.number
+           ORDER BY s.created_at DESC LIMIT 200"""
+    )]
     meta = {r["key"]: r["value"] for r in con.execute("SELECT * FROM meta")}
     # El front-end usa `limit`; la BD usa `credit_limit` para evitar la palabra reservada.
     for c in clients:
         c["limit"] = c.pop("credit_limit")
     return {
-        "products": products, "clients": clients, "cxc": cxc,
+        "products": products, "clients": clients, "cxc": cxc, "clientHistory": client_history,
         "ticketNo": int(meta.get("ticketNo", 428)), "receiptNo": int(meta.get("receiptNo", 912)),
         "activeShift": dict(con.execute("SELECT * FROM shifts WHERE status='open' ORDER BY opened_at DESC LIMIT 1").fetchone()) if con.execute("SELECT 1 FROM shifts WHERE status='open' LIMIT 1").fetchone() else None,
         "talonarios": [dict(r) for r in con.execute("SELECT * FROM fiscal_talonarios ORDER BY rowid")],
@@ -632,8 +641,10 @@ def create_sale(con, payload):
         con.execute(
             "UPDATE fiscal_talonarios SET current_number=current_number+1 WHERE id=?", (talonario["id"],)
         )
+        if client_id:
+            con.execute("UPDATE clients SET purchases=purchases+? WHERE id=?", (total, client_id))
         if credit_part > 0:
-            con.execute("UPDATE clients SET balance=balance+?,purchases=purchases+? WHERE id=?", (credit_part, total, client_id))
+            con.execute("UPDATE clients SET balance=balance+? WHERE id=?", (credit_part, client_id))
             cxc_id = f"K-{ticket_no:05d}"
             con.execute(
                 "INSERT INTO cxc VALUES (?,?,?,?,?,?,?,?)",
@@ -810,6 +821,14 @@ def dashboard_data(con, range_key="hoy"):
         "SELECT p.name,SUM(si.qty) AS units,SUM(si.subtotal) AS sales FROM sale_items si JOIN sales s ON s.id=si.sale_id JOIN products p ON p.id=si.product_id WHERE substr(s.created_at,1,10)>=? GROUP BY p.id ORDER BY sales DESC LIMIT 10",
         (cutoff,),
     )]
+    client_performance = [dict(r) for r in con.execute(
+        """SELECT c.id,c.name,c.cat,COALESCE(v.sales,0) AS sales,COALESCE(m.margin,0) AS margin
+           FROM clients c
+           LEFT JOIN (SELECT client_id,SUM(total) AS sales FROM sales WHERE substr(created_at,1,10)>=? GROUP BY client_id) v ON v.client_id=c.id
+           LEFT JOIN (SELECT s.client_id,SUM(si.margin) AS margin FROM sale_items si JOIN sales s ON s.id=si.sale_id WHERE substr(s.created_at,1,10)>=? GROUP BY s.client_id) m ON m.client_id=c.id
+           ORDER BY margin DESC,sales DESC LIMIT 8""",
+        (cutoff,cutoff),
+    )]
     if range_key == "hoy":
         buckets = {f"{h:02d}":0 for h in range(8,19)}
         for s in sales: buckets[s["created_at"][11:13]] = round(buckets.get(s["created_at"][11:13],0) + float(s["total"]),2)
@@ -832,7 +851,7 @@ def dashboard_data(con, range_key="hoy"):
     total_cxc = con.execute("SELECT COALESCE(SUM(balance),0) FROM cxc").fetchone()[0]
     return {"range":range_key,"gross":gross,"discounts":discounts,"net":net,"salesCount":count,
             "ticketAvg":round(net/count,2) if count else 0,"marginPct":margin_pct,"byCategory":by_category,
-            "topProducts":top,"series":series,"sellers":sellers_data,
+            "topProducts":top,"series":series,"sellers":sellers_data,"clientPerformance":client_performance,
             "teamSales":round(sum(x["sales"] for x in sellers_data),2),
             "teamCommission":round(sum(x["commission"] for x in sellers_data),2),
             "morosidad":round(float(overdue)/float(total_cxc)*100,1) if total_cxc else 0}
@@ -897,7 +916,11 @@ class Handler(BaseHTTPRequestHandler):
                 con = connect()
                 try:
                     ensure_seed(con)
-                    user = self.auth(con, True)
+                    try:
+                        user = self.auth(con, True)
+                    except PermissionError as exc:
+                        self.send_json({"error": str(exc)}, 403)
+                        return
                     if user["role"] not in ("admin", "gerente"):
                         self.send_json({"error": "Acceso denegado"}, 403)
                         return

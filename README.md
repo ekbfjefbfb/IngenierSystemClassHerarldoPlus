@@ -25,14 +25,14 @@ Esa URL funciona en modo local porque GitHub Pages no ejecuta `server.py`. El ba
 
 ## Credenciales de la demo
 
-En modo demo cualquier PIN o clave abre la sesión. El número de empleado selecciona el rol: `1001` cajero, `1002` vendedor, `1003` créditos, `1004` gerente y `1005` admin; un número desconocido entra como cajero. Para exigir PIN real, iniciar el servidor con `COAGRO_DEMO_OPEN=0`; el PIN se protege con PBKDF2 y las sesiones expiran en 8 horas.
+En modo demo seleccione el tipo de usuario —Cajero, Vendedor, Créditos, Gerente o Administrador— y después ingrese cualquier PIN o clave. El rol seleccionado determina los permisos. Para exigir PIN real, iniciar el servidor con `COAGRO_DEMO_OPEN=0`; el PIN se protege con PBKDF2 y las sesiones expiran en 8 horas.
 Tras ingresar, registre el **fondo inicial** con los steppers y presione **Abrir turno**.
 
 ## 8 pantallas y qué simula cada control
 
 | # | Pantalla | Interacciones funcionales |
 |---|---|---|
-| 1 | Inicio + apertura de caja | Número de empleado y cualquier clave en modo demo, mostrar/ocultar clave, desglose por denominación con total en vivo y apertura de turno. |
+| 1 | Inicio + apertura de caja | Selección del tipo de usuario y cualquier clave en modo demo, mostrar/ocultar clave, desglose por denominación con total en vivo y apertura de turno. |
 | 2 | Terminal POS | Búsqueda predictiva, filtros por categoría, steppers, descuento con límite, ISV 15 % / 18 % / exento automático, 4 métodos de pago, **cobro combinado** (dividir en dos métodos con validación de suma), modal de cambio, escaneo simulado, atajos `/` y `Enter`, barra fija de cobrar en móvil. |
 | 3 | Ficha 360° del cliente | Búsqueda, KPIs, barra de uso de crédito, alerta por mora, historial, botón «Nueva venta» (carga cliente al POS), cobranza y bloqueo por mora, alta de clientes. |
 | 4 | Factura fiscal SAR | Comprobante con CAI, correlativo, fecha límite, desglose gravado/exento, ISV, retención 1 %, descuento, QR generado en el navegador, emisión con estado «Emitida y reportada» e impresión (`Ctrl+P`). |
@@ -54,7 +54,7 @@ Tras ingresar, registre el **fondo inicial** con los steppers y presione **Abrir
 - **Rendimiento:** catálogo inicial de 8 productos con carga progresiva, búsquedas con *debounce* e ignoración de acentos, dashboard con caché de gráficos y tablas estáticas, sin renders ocultos y sin `backdrop-filter` en móvil.
 - **Disponibilidad:** service worker, manifiesto PWA, lectura offline y cola de ventas con reconciliación e idempotencia al reconectar.
 - **Ayuda integrada:** guía rápida y atajos desde la barra superior. Auditoría detallada en `UIUX_AUDIT.md`.
-- **Defensa:** auditoría de consigna en `../docs/COAGRO_Auditoria_Requerimientos.md`, modelo relacional en `../docs/COAGRO_Modelo_Datos.md` y guía PDF en `../docs/COAGRO_Guia_Defensa.pdf`.
+- **Defensa:** auditoría de consigna en `../docs/COAGRO_Auditoria_Requerimientos.md`, modelo relacional en `../docs/COAGRO_Modelo_Datos.md`, manual breve en `MANUAL_USUARIO.md` y guía PDF en `../docs/COAGRO_Guia_Defensa.pdf`.
 
 ## Backend y datos
 

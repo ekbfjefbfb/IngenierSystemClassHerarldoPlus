@@ -129,13 +129,19 @@
               <div class="card-heading">
                 <span class="eyebrow">ACCESO SEGURO</span>
                 <h2>Iniciar sesión</h2>
-                <p>Use sus credenciales asignadas por el administrador.</p>
+                <p>Seleccione su tipo de usuario y luego ingrese su clave.</p>
               </div>
 
               <form id="loginForm" novalidate>
                 <label class="field">
-                  <span>Número de empleado</span>
-                  <div class="input-wrap"><svg class="ico"><use href="#i-users"/></svg><input id="loginUser" type="text" inputmode="numeric" pattern="[0-9]*" value="1001" autocomplete="username" placeholder="Ej. 1001"></div>
+                  <span>Tipo de usuario</span>
+                  <select id="loginRole" class="select" aria-label="Seleccione su tipo de usuario">
+                    <option value="1001">Cajero</option>
+                    <option value="1002">Vendedor</option>
+                    <option value="1003">Créditos</option>
+                    <option value="1004">Gerente</option>
+                    <option value="1005">Administrador</option>
+                  </select>
                   <small class="field-error" id="userError"></small>
                 </label>
                 <label class="field">
@@ -151,7 +157,7 @@
               </form>
 
               <div class="terminal-note"><svg class="ico"><use href="#i-scan"/></svg><span>Terminal asignada <strong>Caja 01</strong> · validada</span><span class="ok-dot"></span></div>
-              <p class="demo-hint">Demo: cualquier clave abre · 1001 cajero · 1005 admin</p>
+              <p class="demo-hint">Demo: seleccione Cajero o Admin · cualquier clave abre</p>
             </div>
 
             <div class="login-card" id="openingCard" hidden>
