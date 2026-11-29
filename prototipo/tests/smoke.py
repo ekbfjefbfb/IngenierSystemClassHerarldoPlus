@@ -77,10 +77,15 @@ with sync_playwright() as p:
     mobile.wait_for_timeout(200)
     assert mobile.locator('[data-screen="dashboard"]').get_attribute("class").find("active") >= 0
     assert mobile.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+    assert mobile.evaluate("getComputedStyle(document.querySelector('.topbar')).backdropFilter") == "none"
     mobile.click("#menuBtn")
     assert "open" in mobile.locator("#sidebar").get_attribute("class")
     assert mobile.locator("#menuBtn").get_attribute("aria-expanded") == "true"
+    assert mobile.locator("#sideCloseBtn").is_visible()
     mobile.click("#menuBtn")
+    assert "open" not in mobile.locator("#sidebar").get_attribute("class")
+    mobile.click("#menuBtn")
+    mobile.click("#sideCloseBtn")
     assert "open" not in mobile.locator("#sidebar").get_attribute("class")
     mobile.click("#menuBtn")
     mobile.click('.side-nav [data-go="clientes"]')
