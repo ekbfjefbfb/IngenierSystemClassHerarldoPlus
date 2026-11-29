@@ -54,7 +54,7 @@ kbd{font-family:var(--mono);font-size:10px;color:var(--muted);background:var(--s
 /* ---------- APP SHELL ---------- */
 .app{display:flex;min-height:100vh}
 .sidebar{
-  width:250px;position:fixed;inset:0 auto 0 0;z-index:40;
+  width:250px;position:fixed;inset:0 auto 0 0;z-index:60;
   background:linear-gradient(175deg,#241C17 0%,#1A1411 100%);color:#E1D6C8;
   display:flex;flex-direction:column;padding:22px 14px 16px;
   box-shadow:inset -1px 0 rgba(255,255,255,.05);
@@ -102,7 +102,7 @@ kbd{font-family:var(--mono);font-size:10px;color:var(--muted);background:var(--s
 
 .main{margin-left:250px;width:calc(100% - 250px);min-height:100vh;display:flex;flex-direction:column}
 .topbar{
-  height:66px;flex:none;position:sticky;top:0;z-index:25;
+  height:66px;flex:none;position:sticky;top:0;z-index:70;
   display:flex;align-items:center;gap:16px;padding:0 28px;
   background:rgba(247,243,238,.94);backdrop-filter:blur(10px) saturate(130%);
   border-bottom:1px solid var(--line);
@@ -605,7 +605,8 @@ kbd{font-family:var(--mono);font-size:10px;color:var(--muted);background:var(--s
 .top-share span{font-family:var(--mono);font-size:10px;color:var(--muted);width:34px;text-align:right}
 
 /* ---------- MODALES / TOAST / SCRIM ---------- */
-.scrim{position:fixed;inset:0;background:rgba(20,14,10,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:60;backdrop-filter:blur(2px)}
+.scrim{position:fixed;inset:0;background:rgba(20,14,10,.45);opacity:0;pointer-events:none;transition:opacity .25s;z-index:50;backdrop-filter:blur(2px)}
+body.menu-open{overflow:hidden}
 .scrim.show{opacity:1;pointer-events:auto}
 .modal-root:empty{display:none}
 .modal-root{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:18px;pointer-events:none}

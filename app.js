@@ -277,6 +277,16 @@ document.addEventListener('click', e => {
 });
 
 /* ------------------------------------------------------------------ NAVEGACIÓN */
+function setSidebar(open) {
+  const sidebar = $('#sidebar'), scrim = $('#scrim'), button = $('#menuBtn');
+  sidebar.classList.toggle('open', open);
+  scrim.classList.toggle('show', open);
+  button.setAttribute('aria-expanded', String(open));
+  button.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+  const icon = button.querySelector('use');
+  if (icon) icon.setAttribute('href', open ? '#i-x' : '#i-menu');
+  document.body.classList.toggle('menu-open', open);
+}
 function navTo(name) {
   if (!titles[name]) return;
   if (!canAccess(name)) name = defaultScreen[state.user.role] || 'login';
@@ -296,8 +306,7 @@ function navTo(name) {
   });
   $('#crumbModule').textContent = titles[name][0];
   $('#crumbTitle').textContent = titles[name][1];
-  $('#sidebar').classList.remove('open');
-  $('#scrim').classList.remove('show');
+  setSidebar(false);
   window.scrollTo({ top:0, behavior:'smooth' });
   renderAll();
   if (name !== 'pos') $('#mobileCheckout').classList.remove('show');
@@ -1360,8 +1369,8 @@ $('#exportDash').addEventListener('click',()=>toast('Reporte exportado (simulaci
 $('#goProducts').addEventListener('click',()=>navTo('productos'));
 
 /* ------------------------------------------------------------------ GLOBALES */
-$('#menuBtn').addEventListener('click', () => { $('#sidebar').classList.add('open'); $('#scrim').classList.add('show'); });
-$('#scrim').addEventListener('click', () => { $('#sidebar').classList.remove('open'); $('#scrim').classList.remove('show'); });
+$('#menuBtn').addEventListener('click', () => setSidebar(!$('#sidebar').classList.contains('open')));
+$('#scrim').addEventListener('click', () => setSidebar(false));
 $('#moreBtn').addEventListener('click', () => modal({
   title:'Más módulos', sub:'Acceso rápido',
   body:`<div class="modal-list">${[['factura','Facturación SAR','i-receipt'],['productos','Productos y precios','i-box'],['cierre','Cierre de caja','i-cash'],['dashboard','Panel comercial','i-chart']].filter(([go])=>canAccess(go)).map(([go,label,icon])=>`<button class="client-row" data-more="${go}"><span class="avatar"><svg class="ico"><use href="#${icon}"/></svg></span><span class="cr-body"><strong>${label}</strong></span><svg class="ico"><use href="#i-chev"/></svg></button>`).join('')}</div>`,
@@ -1384,6 +1393,7 @@ $('#helpBtn').addEventListener('click', () => modal({
   foot:'<button class="btn btn-primary" data-close>Entendido</button>'
 }));
 $('#userMini').addEventListener('click', () => {
+  setSidebar(false);
   const user = state.user || { name:'Invitado', role:'—' };
   const canAudit = ['admin','gerente'].includes(user.role);
   const foot = `<div class="session-actions">
@@ -1439,7 +1449,7 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     if (!modalIsDismissible) return;
-    closeModal(); $('#sidebar').classList.remove('open'); $('#scrim').classList.remove('show');
+    closeModal(); setSidebar(false);
   }
   if (e.key === '/' && !['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName) && state.screen === 'pos') {
     e.preventDefault(); $('#productSearch').focus();
