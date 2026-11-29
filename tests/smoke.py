@@ -14,7 +14,7 @@ def api(path, method="GET", data=None):
         return json.load(res)
 
 def login(page, code="1001", pin="1234"):
-    page.select_option("#loginRole", code)
+    page.click(f'[data-login-role="{code}"]')
     page.fill("#loginPass", pin)
     page.click("#loginSubmit")
 
@@ -26,7 +26,7 @@ with sync_playwright() as p:
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.goto(BASE)
     page.wait_for_timeout(300)
-    assert page.locator("#loginRole option").count() == 5
+    assert page.locator("#loginRoles .chip").count() == 5
 
     login(page, "1001", "cualquier-clave")
     page.wait_for_timeout(200)
