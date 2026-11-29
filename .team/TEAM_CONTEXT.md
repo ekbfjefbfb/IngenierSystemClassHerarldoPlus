@@ -1,9 +1,9 @@
 # JET, Contexto compartido del equipo
 
 > Archivo generado automáticamente por JET. No lo edites a mano.
-> Proyecto: **IngenierSystemClassHerarldoPlus**  Actualizado: `2026-11-29T04:56:17.990812370+00:00`
+> Proyecto: **IngenierSystemClassHerarldoPlus**  Actualizado: `2026-11-29T05:40:50.855660014+00:00`
 
-**Resumen:** 1 abiertas, 1 en curso, 1 bloqueadas, 20 completadas, 1 personas
+**Resumen:** 1 abiertas, 1 en curso, 1 bloqueadas, 21 completadas, 1 personas
 
 ## Reglas obligatorias para agentes de IA
 
@@ -33,7 +33,7 @@
 - **JET-9DQWPF**  Publicar acceso demo en GitHub — `Pendiente`  rama `main`
   - Contexto: El acceso sin PIN quedó implementado y commiteado en main como 8c2f40d; main está 5 commits adelante de origin/main y gh-pages conserva una versión anterior. Bloqueo externo: gh auth status informa que no hay sesión; el intento de dispositivo venció y git push origin main agotó el tiempo incluso sin helper de credenciales. Al autenticar, ejecutar git push origin main, después git subtree push --prefix=prototipo orig…
   - Prioridad: Alta
-  - Último avance: ekbfjefbfb — Publicación 2bb79df: main y gh-pages 6c9e291 actualizados con menú desplegable de usuario, sidebar pulido, app.js?v=6 y service worker v7. Pages build 6c9e291 en curso.
+  - Último avance: ekbfjefbfb — Publicación 86d39e3: main y gh-pages 99b89ba actualizados con sidebar premium, app.js?v=7 y service worker v8. Pages build 99b89ba en curso.
 
 ## Bloqueos de archivos y ramas
 
@@ -44,6 +44,8 @@
 
 ## Completadas recientemente
 
+- **JET-TE3NR9**  Dar acabado premium al sidebar  completada por ekbfjefbfb  rama `main`  commit `86d39e3`
+  - Resultado: Resultado: sidebar con acabado premium, nítido y minimalista; cierre interno y microinteracciones funcionales. Pruebas: smoke 0 errores, menú móvil 390, botón interno, toggle, navegación y service worker v8 OK; sintaxis y diff check OK. Push main 86d39e3 y gh-pages 99b89ba compl…
 - **JET-X7828Z**  Pulir sidebar y usar menú de usuario  completada por ekbfjefbfb  rama `main`  commit `2bb79df`
   - Resultado: Resultado: sidebar más claro y ordenado, tipo de usuario en menú desplegable y sin desenfoque. Pruebas: cinco roles con menú OK, smoke 0 errores, menú lateral móvil OK, filtros de blur none, service worker v7 OK, sintaxis y diff check OK. Push main 2bb79df y gh-pages 6c9e291 com…
 - **JET-KDA64N**  Corregir menú lateral móvil y capas UI  completada por ekbfjefbfb  rama `main`  commit `a9239bd`
@@ -72,8 +74,6 @@
   - Resultado: Completado. Promociones persistentes con tipo porcentaje/monto/combo, vigencia, producto y estado. POS y servidor aplican la misma promoción. Límite de descuento por vendedor persistente y validado en UI/API. Verificado: Aceite 5% 87.40 base; Frijol 2x125 subtotal 125; promoción…
 - **JET-P9VNP9**  Implementar autenticación, roles y trazabilidad real  completada por ekbfjefbfb  rama `main`  commit `26e4c72`
   - Resultado: Completado. Login real con PBKDF2 120000 iteraciones, migración de hash legacy, sesiones de 8 h en SQLite, token en sessionStorage, roles cajero/vendedor/creditos/gerente/admin, navegación y endpoints autorizados por rol, bitácora de login/logout/estado/turno/venta y visor de au…
-- **JET-RJWY8F**  Persistir turnos, ventas, detalles y facturas en SQLite  completada por ekbfjefbfb  rama `main`  commit `47ca361`
-  - Resultado: Completado. SQLite ahora persiste users, sessions, audit_log, shifts, sales, sale_items, sale_tenders, invoices, talonarios, promotions, evaluaciones y cobranza. API transaccional de turno y venta con validación, stock, ISV, pagos, factura, CxC y rollback. Front-end abre/restaur…
 
 ## Conversación reciente
 
