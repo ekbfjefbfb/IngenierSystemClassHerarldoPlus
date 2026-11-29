@@ -1,9 +1,9 @@
 # JET, Contexto compartido del equipo
 
 > Archivo generado automáticamente por JET. No lo edites a mano.
-> Proyecto: **IngenierSystemClassHerarldoPlus**  Actualizado: `2026-11-29T06:56:32.629947168+00:00`
+> Proyecto: **IngenierSystemClassHerarldoPlus**  Actualizado: `2026-11-29T12:00:09.979734122+00:00`
 
-**Resumen:** 0 abiertas, 1 en curso, 1 bloqueadas, 22 completadas, 1 personas
+**Resumen:** 0 abiertas, 1 en curso, 1 bloqueadas, 26 completadas, 1 personas
 
 ## Reglas obligatorias para agentes de IA
 
@@ -40,6 +40,14 @@
 
 ## Completadas recientemente
 
+- **JET-FKLSBR**  Consolidar fase 1, ocho wireframes y URL pública  completada por ekbfjefbfb  rama `main`  commit `1ecb40d`
+  - Resultado: Resultado: fase 1 compacta de 12 páginas, ocho wireframes y URL pública estática consolidados. Evidencia: commit 1ecb40d; PDF y wireframes verificados visualmente; URL pública final verificada. Figma/Balsamiq sigue bloqueado en JET-TVD6WK.
+- **JET-TUYHL3**  Añadir requirements.txt para build de Python  completada por ekbfjefbfb  rama `main`  commit `ab74c02`
+  - Resultado: Resultado: requirements.txt añadido para compatibilidad con el build de Python. Evidencia: commit ab74c02. No implica que el despliegue público ya esté terminado.
+- **JET-B2LVN2**  Configurar backend para red y PORT de Render  completada por ekbfjefbfb  rama `main`  commit `22c1dd7`
+  - Resultado: Resultado: backend preparado para entorno de hosting con PORT inyectada y escucha en todas las interfaces. Evidencia: commit 22c1dd7; health y API local verificados. El despliegue público persistente sigue en JET-84KQKG.
+- **JET-TTJABZ**  Construir prototipo inicial COAGRO POS  completada por ekbfjefbfb  rama `main`  commit `7a5be32`
+  - Resultado: Resultado: prototipo inicial de COAGRO POS construido con frontend HTML/CSS/JavaScript, backend Python/SQLite y documentación. Evidencia: commit 7a5be32 y evolución posterior del prototipo hasta main 86d39e3.
 - **JET-9DQWPF**  Publicar acceso demo en GitHub  completada por ekbfjefbfb  rama `main`  commit `86d39e3`
   - Resultado: Resultado: prototipo final publicado y verificado en https://ekbfjefbfb.github.io/IngenierSystemClassHerarldoPlus/. GitHub Pages build 99b89ba completado; index, app.js?v=7 y sw v8 responden 200 con el contenido correcto. Push main 86d39e3 y gh-pages 99b89ba; working tree limpio.
 - **JET-TE3NR9**  Dar acabado premium al sidebar  completada por ekbfjefbfb  rama `main`  commit `86d39e3`
@@ -62,14 +70,6 @@
   - Resultado: Verificación completada. 14/14 RF, 8/8 RNF, 6/6 módulos y 7/7 tablas. Documento fase 1 de 12 páginas, 8 wireframes, guía de 23 páginas y URL pública verificada. Cinco suites con 0 errores; API, ACID, idempotencia, promociones, crédito, cobranza, dashboard, comisiones, PWA/offlin…
 - **JET-YVXQEN**  Derivar comisiones y metas desde ventas persistentes  completada por ekbfjefbfb  rama `main`  commit `aa5984c`
   - Resultado: Completado. Metas mensuales persistentes en seller_goals. /api/dashboard calcula ventas por vendedor y equipo, cumplimiento, tasa y comisión desde sales. UI y metas usan esos datos, sin caché estática. Verificado: Alberto 89.70/meta 28000/0.3%/2.5%/2.24; Carlos 89.70/meta 24000/…
-- **JET-KRXGFP**  Normalizar excedentes de pago en el servidor  completada por ekbfjefbfb  rama `main`  commit `f42b11a`
-  - Resultado: Corregido. El servidor normaliza cada tender al monto aplicado, registra cambio en la referencia y suma a caja solo el efectivo aplicado. Verificado: total 239.26 con tarjeta 153.68 y efectivo 100 deja efectivo aplicado 85.58, cambio 14.42 y cash_sales 85.58. Cinco suites con 0 …
-- **JET-RZNGXE**  Mejorar disponibilidad y respaldo operativo  completada por ekbfjefbfb  rama `main`  commit `7275471`
-  - Resultado: Completado. Service worker y manifiesto PWA, caché de shell y API GET, cola local de ventas offline, reconexión automática y sincronización con clave idempotente. Verificado: venta offline genera cola 1, chip Offline·1, al reconectar cola 0 y SQLite tiene 1 venta; reintento de m…
-- **JET-WGW2DY**  Agregar ventas netas y margen por línea al dashboard  completada por ekbfjefbfb  rama `main`  commit `404b46d`
-  - Resultado: Completado. Endpoint /api/dashboard calcula brutas, descuentos, netas, ticket, margen por línea/categoría, series y top 10 desde ventas persistentes. UI muestra netas con desglose de brutas/descuentos, ticket, margen y card de rentabilidad por categoría; filtro hoy/7d/mes. Verif…
-- **JET-N8HGZE**  Implementar promociones temporales, combos y descuentos por vendedor  completada por ekbfjefbfb  rama `main`  commit `a1c0278`
-  - Resultado: Completado. Promociones persistentes con tipo porcentaje/monto/combo, vigencia, producto y estado. POS y servidor aplican la misma promoción. Límite de descuento por vendedor persistente y validado en UI/API. Verificado: Aceite 5% 87.40 base; Frijol 2x125 subtotal 125; promoción…
 
 ## Conversación reciente
 
