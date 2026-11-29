@@ -3,7 +3,7 @@
   "project": "IngenierSystemClassHerarldoPlus",
   "project_id": "github:ekbfjefbfb/ingeniersystemclassherarldoplus",
   "created_at": "2026-11-25T22:10:33.400822812Z",
-  "updated_at": "2026-11-26T12:57:36.345320959Z",
+  "updated_at": "2026-11-29T04:05:37.950126780Z",
   "developers": {
     "ekbfjefbfb": {
       "id": "ekbfjefbfb",
@@ -17,13 +17,13 @@
       "role_updated_at": "2026-11-25T22:10:34.589741515Z",
       "role_provisional": false,
       "joined_at": "2026-11-25T22:10:34.589741515Z",
-      "last_seen": "2026-11-25T22:32:17.009768279Z",
+      "last_seen": "2026-11-29T02:29:05.770735039Z",
       "presence": {
-        "x": 0.22033413,
-        "y": 0.39890742,
+        "x": 0.6515287,
+        "y": 0.38356182,
         "view": "Tareas",
-        "on_board": true,
-        "at": "2026-11-25T22:32:17.009768279Z"
+        "on_board": false,
+        "at": "2026-11-29T02:29:05.770735039Z"
       }
     }
   },
@@ -98,7 +98,7 @@
         "prototipo/styles.css"
       ],
       "created_at": "2026-11-26T03:35:06.823954721Z",
-      "updated_at": "2026-11-26T11:56:14.569952512Z",
+      "updated_at": "2026-11-29T00:15:08.766453811Z",
       "started_at": "2026-11-26T05:35:26.053359441Z",
       "completed_at": "2026-11-26T11:56:14.569952512Z",
       "completed_by_id": "ekbfjefbfb",
@@ -106,7 +106,8 @@
       "completed_branch": "main",
       "commit": "fc93211",
       "agent": "opencode",
-      "archived": false,
+      "archived": true,
+      "archive_updated_at": "2026-11-29T00:15:08.766453811Z",
       "notes": [
         {
           "id": "76efe1d6-4016-4cd1-bdca-71a4b10df6f5",
@@ -114,6 +115,69 @@
           "author_name": "ekbfjefbfb",
           "body": "Completado. Alta/edición de talonarios con CAI, rango inicial/final, próximo correlativo, fecha límite y estado. La venta consume correlativo y bloquea por talonario inactivo, vencido o agotado. UI de administración en factura para admin/gerente. Corregido límite inclusivo y reset de invoiceNo/talonarioNo. Verificado: talonario de un número permite una factura y bloquea la segunda; creación UI visible. 5 suites con 0 errores. Push fc93211.",
           "created_at": "2026-11-26T11:56:14.569952512Z"
+        }
+      ]
+    },
+    "JET-6T377W": {
+      "id": "JET-6T377W",
+      "title": "Verificación final de cumplimiento de la consigna",
+      "context": "Ejecutar verificación independiente de RF/RNF, módulos, tablas, DFD, diccionario, mapa, ocho wireframes, documento de 12 páginas, prototipo web, API, autenticación, transacciones, promociones, CRM, dashboard, PWA, URL pública y límites. No modificar código salvo bug evidenciado. Registrar resultado y crear tareas si aparece un incumplimiento.",
+      "status": "done",
+      "priority": "high",
+      "assignee_id": "ekbfjefbfb",
+      "assignee_name": "ekbfjefbfb",
+      "created_by_id": "ekbfjefbfb",
+      "created_by_name": "ekbfjefbfb",
+      "branch": "main",
+      "files": [
+        "README.md",
+        "docs",
+        "prototipo"
+      ],
+      "created_at": "2026-11-26T20:56:07.354165866Z",
+      "updated_at": "2026-11-26T21:28:00.622204268Z",
+      "started_at": "2026-11-26T20:56:31.877166051Z",
+      "completed_at": "2026-11-26T21:28:00.622204268Z",
+      "completed_by_id": "ekbfjefbfb",
+      "completed_by_name": "ekbfjefbfb",
+      "completed_branch": "main",
+      "commit": "815eeaf",
+      "agent": "opencode",
+      "archived": false,
+      "notes": [
+        {
+          "id": "2b2a0f24-be17-4b0f-9b03-e3da1f8242f4",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Verificación completada. 14/14 RF, 8/8 RNF, 6/6 módulos y 7/7 tablas. Documento fase 1 de 12 páginas, 8 wireframes, guía de 23 páginas y URL pública verificada. Cinco suites con 0 errores; API, ACID, idempotencia, promociones, crédito, cobranza, dashboard, comisiones, PWA/offline y cabeceras verificadas. Encontrados y corregidos dos bugs: normalización de cambio y comisiones estáticas. Evidencia en docs/COAGRO_Verificacion_Final.md. Pendientes: Figma/Balsamiq, backend ejecutable público y push de tres commits locales por autenticación de GitHub perdida. Commit local 815eeaf.",
+          "created_at": "2026-11-26T21:28:00.622204268Z"
+        }
+      ]
+    },
+    "JET-84KQKG": {
+      "id": "JET-84KQKG",
+      "title": "Desplegar backend público COAGRO con persistencia",
+      "context": "La verificación final documenta que GitHub Pages solo publica el frontend y que el backend ejecutable sigue sin URL pública verificada. No existe configuración de Render/Procfile/Dockerfile y SQLite sería efímero sin disco persistente. Objetivo: preparar despliegue de prototipo/server.py, configurar almacenamiento persistente o documentar claramente su límite, publicar una URL HTTPS y verificar /health, login con cualquier clave, una venta y persistencia tras reinicio. Dependencia externa: cuenta o servicio de hosting con permiso de escritura y disco persistente. No usar force.",
+      "status": "in_progress",
+      "priority": "high",
+      "assignee_id": "ekbfjefbfb",
+      "assignee_name": "ekbfjefbfb",
+      "created_by_id": "ekbfjefbfb",
+      "created_by_name": "ekbfjefbfb",
+      "branch": "main",
+      "files": [],
+      "created_at": "2026-11-29T01:16:19.303131049Z",
+      "updated_at": "2026-11-29T02:22:25.448135211Z",
+      "started_at": "2026-11-29T02:22:25.448135211Z",
+      "agent": "opencode",
+      "archived": false,
+      "notes": [
+        {
+          "id": "109e40f0-d851-4e57-9334-968b87708b91",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Bloqueo: Falta una cuenta o servicio de hosting con permisos de despliegue y disco persistente. No hay URL pública de backend verificada ni configuración de despliegue; publicar requiere credenciales externas.",
+          "created_at": "2026-11-29T01:16:24.991892711Z"
         }
       ]
     },
@@ -160,6 +224,143 @@
           "author_name": "ekbfjefbfb",
           "body": "Completado y validado. Leídos los 18 agentes y aplicado lo procedente a web; agentes geoespaciales marcados no aplicables. Auditoría por 8 pantallas y secciones en UIUX_AUDIT.md. Corregidos overflow móvil, targets WCAG 2.2, contraste AA, credencial demo, foco, ayuda, confirmaciones y feedback. 5 suites con 0 errores; 360/390/768/1440 sin overflow ni targets <24; cobro ≈364–370 ms; /health 200. Push en main commit e0012ac. Límites: auth simulada, QR ilustrativo, sin SAR real y SQLite efímero en Render sin disco.",
           "created_at": "2026-11-25T23:48:14.373625555Z"
+        }
+      ]
+    },
+    "JET-9DQWPF": {
+      "id": "JET-9DQWPF",
+      "title": "Publicar acceso demo en GitHub",
+      "context": "El acceso sin PIN quedó implementado y commiteado en main como 8c2f40d; main está 5 commits adelante de origin/main y gh-pages conserva una versión anterior. Bloqueo externo: gh auth status informa que no hay sesión; el intento de dispositivo venció y git push origin main agotó el tiempo incluso sin helper de credenciales. Al autenticar, ejecutar git push origin main, después git subtree push --prefix=prototipo origin gh-pages y verificar en https://ekbfjefbfb.github.io/IngenierSystemClassHerarldoPlus/ que el login acepte cualquier clave y que el service worker v2 cargue el app.js nuevo. No usar force.",
+      "status": "open",
+      "priority": "high",
+      "assignee_id": "ekbfjefbfb",
+      "assignee_name": "ekbfjefbfb",
+      "created_by_id": "ekbfjefbfb",
+      "created_by_name": "ekbfjefbfb",
+      "branch": "main",
+      "files": [],
+      "created_at": "2026-11-28T23:32:46.774257614Z",
+      "updated_at": "2026-11-29T04:05:37.950107229Z",
+      "agent": "opencode",
+      "archived": false,
+      "notes": [
+        {
+          "id": "200532e8-aff2-4a63-90a6-ad167a6b7d31",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Bloqueo: Falta autenticación válida de GitHub. gh auth status: no logeado; el código de dispositivo venció y git push origin main agotó el tiempo. Se requiere iniciar sesión y completar el flujo antes de publicar main y gh-pages.",
+          "created_at": "2026-11-28T23:32:50.689620121Z"
+        },
+        {
+          "id": "ccac08af-71f4-4c79-8b63-63eee7fafdef",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Diagnóstico actualizado: HTTPS devuelve 401 y el helper de gh no tiene sesión. La llave SSH disponible autentica como proyectosdenuevos-alt, pero GitHub deniega permiso sobre ekbfjefbfb/IngenierSystemClassHerarldoPlus; la segunda llave no está registrada. Dos códigos de dispositivo vencieron. Sigue haciendo falta autenticar la cuenta ekbfjefbfb o una llave/autorización con permiso de escritura.",
+          "created_at": "2026-11-29T01:16:25.003368185Z"
+        },
+        {
+          "id": "4601de8f-a716-4ef5-abc4-632d290ffc1b",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Autenticación resuelta como ekbfjefbfb. Push completado: origin/main actualizado de 1ecb40d a 8c2f40d y origin/gh-pages de d8d1c5c a 6a57c90. Contenido de la rama gh-pages verificado: index.html contiene «cualquier clave abre», app.js contiene la validación nueva y sw.js usa coagro-shell-v2. GitHub Pages reporta build 6a57c90 en estado building; la URL pública aún servía la versión anterior durante la compilación. Falta verificar la URL cuando termine el build.",
+          "created_at": "2026-11-29T03:42:31.134557599Z"
+        },
+        {
+          "id": "7a0a1c72-6ccb-4b6f-bce8-d6b1062426c7",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Push completado tras autenticación: main actualizado a fffeeb5 y gh-pages a 557fa5f. La rama gh-pages ya contiene login por rol, app.js nuevo y service worker v3. GitHub Pages reporta build 557fa5f en estado building; falta verificar la URL pública cuando termine la compilación.",
+          "created_at": "2026-11-29T04:05:37.950107229Z"
+        }
+      ]
+    },
+    "JET-JQQ8QP": {
+      "id": "JET-JQQ8QP",
+      "title": "Revalidar prototipo real contra rúbrica oficial",
+      "context": "El usuario exige cumplir lo indicado por el ingeniero y verificar el prototipo real, no solo Figma/Balsamiq. Cotejar la rúbrica oficial de Fase 1 y Fase 2 con el estado actual: documento de 12 páginas, DFD, diccionario, mapa, ocho wireframes, ocho pantallas web, flujos completos, validaciones, dashboard, modelo relacional, manual y defensa. Ejecutar pruebas de navegador/API, revisar persistencia y permisos, y registrar incumplimientos reales. No afirmar cumplimiento total sin evidencia. Archivos sensibles: prototipo/index.html, app.js, server.py, styles.css, tests/smoke.py.",
+      "status": "done",
+      "priority": "urgent",
+      "assignee_id": "ekbfjefbfb",
+      "assignee_name": "ekbfjefbfb",
+      "created_by_id": "ekbfjefbfb",
+      "created_by_name": "ekbfjefbfb",
+      "branch": "main",
+      "files": [
+        "prototipo/MANUAL_USUARIO.md",
+        "prototipo/README.md",
+        "prototipo/UIUX_AUDIT.md",
+        "prototipo/app.js",
+        "prototipo/index.html",
+        "prototipo/server.py",
+        "prototipo/styles.css",
+        "prototipo/sw.js",
+        "prototipo/tests/smoke.py"
+      ],
+      "created_at": "2026-11-29T03:49:24.531780384Z",
+      "updated_at": "2026-11-29T04:05:37.937922981Z",
+      "started_at": "2026-11-29T03:49:27.153507927Z",
+      "completed_at": "2026-11-29T04:05:37.937922981Z",
+      "completed_by_id": "ekbfjefbfb",
+      "completed_by_name": "ekbfjefbfb",
+      "completed_branch": "main",
+      "commit": "fffeeb5",
+      "agent": "opencode",
+      "archived": false,
+      "notes": [
+        {
+          "id": "655aa66b-04e9-4879-bdeb-1a89e46f1f6c",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Verificación del prototipo real contra rúbrica: prueba independiente API+Chromium superada. Corregidos: /api/audit sin sesión ahora 403; compras de cliente se actualizan con cualquier venta; historial de cliente derivado de sales/invoices; segundo método de pago combinado permite efectivo; dashboard heatmap usa rentabilidad real por cliente; indicadores promociones y deltas engañosos ajustados; login cambiado a selección de tipo de usuario (Cajero/Vendedor/Créditos/Gerente/Admin) y luego clave; manual breve creado; service worker v3. Prueba permanente smoke ampliada: rol + pago combinado + factura + historial, créditos sin POS, admin móvil, 0 errores. Sintaxis y diff check OK. El usuario pidió no trabajar más el PDF; se revirtió el cambio parcial en docs/generar_pdf.py. Falta revisar diff, commit/push y entregar texto de estudio.",
+          "created_at": "2026-11-29T04:01:37.266265842Z"
+        },
+        {
+          "id": "10927615-1218-4533-9e7a-58ea4ebc2298",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Cierre de verificación: prototipo real validado contra rúbrica con prueba independiente API+Chromium y smoke permanente, ambos 0 errores. Corregidos login por rol, historial persistente, compras por cualquier venta, pago combinado con efectivo en segundo método, bitácora 403 sin sesión, heatmap real y promociones activas. Manual breve y service worker v3 añadidos. Commit y push completados: main fffeeb5; gh-pages 557fa5f. Contenido de rama verificado; Pages build en curso.",
+          "created_at": "2026-11-29T04:05:37.921734005Z"
+        },
+        {
+          "id": "7b340eec-2341-4199-92f4-27f81b3b2e57",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Resultado: prototipo real revalidado y corregido contra la rúbrica oficial. Login por tipo de usuario, historial de compras persistente, pagos combinados completos, dashboard con rentabilidad real por cliente, seguridad de bitácora y manual breve. Pruebas: API+Chromium independiente OK; smoke permanente login por rol + apertura + pago combinado + factura + historial, créditos sin POS, admin móvil 390, 0 errores; service worker v3 OK; sintaxis y diff check OK. Commit fffeeb5 pusheado a main y gh-pages (557fa5f). GitHub Pages reportó build en curso. Límites: SAR/banco/QR simulados, backend público persistente y Figma/Balsamiq pendientes.",
+          "created_at": "2026-11-29T04:05:37.937922981Z"
+        }
+      ]
+    },
+    "JET-KRXGFP": {
+      "id": "JET-KRXGFP",
+      "title": "Normalizar excedentes de pago en el servidor",
+      "context": "POST /api/sales valida que los pagos cubran el total, pero suma el monto completo de efectivo a shifts.cash_sales aunque exista cambio. Normalizar tender por monto aplicado, calcular cambio, rechazar sobrantes no permitidos y mantener idempotencia. Verificar venta directa con efectivo 100 y tarjeta 153.68 para total 239.26: caja debe sumar solo el efectivo aplicado, no 100 si no corresponde.",
+      "status": "done",
+      "priority": "high",
+      "assignee_id": "ekbfjefbfb",
+      "assignee_name": "ekbfjefbfb",
+      "created_by_id": "ekbfjefbfb",
+      "created_by_name": "ekbfjefbfb",
+      "branch": "main",
+      "files": [
+        "prototipo/server.py"
+      ],
+      "created_at": "2026-11-26T20:58:20.747194084Z",
+      "updated_at": "2026-11-26T21:13:13.081880197Z",
+      "started_at": "2026-11-26T20:58:44.061836478Z",
+      "completed_at": "2026-11-26T21:13:13.081880197Z",
+      "completed_by_id": "ekbfjefbfb",
+      "completed_by_name": "ekbfjefbfb",
+      "completed_branch": "main",
+      "commit": "f42b11a",
+      "agent": "opencode",
+      "archived": false,
+      "notes": [
+        {
+          "id": "4ab529a2-194f-4372-926a-81d713fd2397",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Corregido. El servidor normaliza cada tender al monto aplicado, registra cambio en la referencia y suma a caja solo el efectivo aplicado. Verificado: total 239.26 con tarjeta 153.68 y efectivo 100 deja efectivo aplicado 85.58, cambio 14.42 y cash_sales 85.58. Cinco suites con 0 errores. Commit local f42b11a; push pendiente porque el entorno perdió la autenticación de GitHub.",
+          "created_at": "2026-11-26T21:13:13.081880197Z"
         }
       ]
     },
@@ -270,7 +471,7 @@
         "prototipo/styles.css"
       ],
       "created_at": "2026-11-26T03:35:11.414764292Z",
-      "updated_at": "2026-11-26T12:17:28.842342908Z",
+      "updated_at": "2026-11-29T01:18:20.062270336Z",
       "started_at": "2026-11-26T12:09:07.933719119Z",
       "completed_at": "2026-11-26T12:17:28.842342908Z",
       "completed_by_id": "ekbfjefbfb",
@@ -278,7 +479,8 @@
       "completed_branch": "main",
       "commit": "50bc838",
       "agent": "opencode",
-      "archived": false,
+      "archived": true,
+      "archive_updated_at": "2026-11-29T01:18:20.062270336Z",
       "notes": [
         {
           "id": "d0358066-eb84-46b3-834b-2ecdf32150cc",
@@ -441,7 +643,7 @@
     "JET-TVD6WK": {
       "id": "JET-TVD6WK",
       "title": "Cerrar cumplimiento de entregables Moodle y Figma/Balsamiq",
-      "context": "La consigna pide documento fase 1 de 8–12 páginas; el DOCX actual tiene 16. Pide prototipo Figma/Balsamiq con enlace público; existe prototipo web pero no enlace Figma/Balsamiq ni URL pública verificada. Pide wireframes de baja fidelidad de las pantallas clave; hay 4 bocetos. Ajustar documento, completar bocetos o documentar sustitución aceptada, publicar URL y adjuntar evidencia. Bloqueo: confirmar con el docente si acepta el prototipo web como sustituto de Figma/Balsamiq.",
+      "context": "Documento fase 1 compacto de 12 páginas, ocho wireframes y URL estática GitHub Pages ya verificados. Falta crear y publicar el archivo de prototipo en Figma o Balsamiq, adjuntar evidencia y confirmar con el docente si acepta el prototipo web como sustituto. Bloqueo: no hay credenciales de esas plataformas en el entorno. El backend público con persistencia se registra por separado en JET-84KQKG.",
       "status": "blocked",
       "priority": "high",
       "assignee_id": "ekbfjefbfb",
@@ -455,7 +657,7 @@
         "docs"
       ],
       "created_at": "2026-11-26T03:35:18.801908509Z",
-      "updated_at": "2026-11-26T12:57:36.345298427Z",
+      "updated_at": "2026-11-29T01:16:29.702740536Z",
       "started_at": "2026-11-26T12:36:47.295753123Z",
       "agent": "opencode",
       "archived": false,
@@ -473,6 +675,13 @@
           "author_name": "ekbfjefbfb",
           "body": "Bloqueo: Falta crear y publicar el archivo en Figma o Balsamiq. No hay credenciales de esas plataformas en el entorno. El documento de 12 páginas, ocho wireframes, guía PDF y URL pública web ya están listos. Acción externa: seguir docs/COAGRO_Figma_Checklist.md y confirmar con el docente si acepta el prototipo web como sustituto.",
           "created_at": "2026-11-26T12:57:36.345298427Z"
+        },
+        {
+          "id": "c7ca2f5c-6a05-4e80-b430-68f4ece57653",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "puedes en si mejorar",
+          "created_at": "2026-11-27T04:08:33.719195939Z"
         }
       ]
     },
@@ -557,9 +766,590 @@
           "created_at": "2026-11-25T22:45:52.331844535Z"
         }
       ]
+    },
+    "JET-WZTXPV": {
+      "id": "JET-WZTXPV",
+      "title": "Acceso demo sin PIN obligatorio",
+      "context": "El usuario pide que cualquier contraseña abra el sistema. Mantener la pantalla de acceso, pero en modo demo aceptar cualquier PIN/clave; el número de empleado selecciona rol (1001 cajero, 1002 vendedor, 1003 créditos, 1004 gerente, 1005 admin) y desconocido usa cajero. Backend crea sesión real sin verificar PIN cuando COAGRO_DEMO_OPEN=1 (default); con 0 exige PIN. Actualizar UI, README y smoke. Verificar que 1001/9999 y desconocido/cualquier clave abran, y que roles sigan funcionando.",
+      "status": "done",
+      "priority": "high",
+      "assignee_id": "ekbfjefbfb",
+      "assignee_name": "ekbfjefbfb",
+      "created_by_id": "ekbfjefbfb",
+      "created_by_name": "ekbfjefbfb",
+      "branch": "main",
+      "files": [
+        "prototipo/README.md",
+        "prototipo/UIUX_AUDIT.md",
+        "prototipo/app.js",
+        "prototipo/index.html",
+        "prototipo/server.py",
+        "prototipo/sw.js",
+        "prototipo/tests/smoke.py"
+      ],
+      "created_at": "2026-11-28T23:21:17.593894428Z",
+      "updated_at": "2026-11-28T23:32:54.515099373Z",
+      "started_at": "2026-11-28T23:21:36.007865120Z",
+      "completed_at": "2026-11-28T23:32:54.515099373Z",
+      "completed_by_id": "ekbfjefbfb",
+      "completed_by_name": "ekbfjefbfb",
+      "completed_branch": "main",
+      "commit": "8c2f40d",
+      "agent": "opencode",
+      "archived": false,
+      "notes": [
+        {
+          "id": "3ebd5ffd-6dfa-4b15-a2e4-af500e968fc5",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Acceso demo actualizado: cualquier clave abre con COAGRO_DEMO_OPEN=1 (default), el empleado selecciona rol y desconocido usa cajero; COAGRO_DEMO_OPEN=0 conserva validación PIN. API verificada con 1001/cualquier-clave, 9999/vacía y 1005/0000. Prueba Chromium: login demo + apertura + venta + factura, rol créditos sin POS, admin móvil 390 sin overflow, 0 errores. Modo estricto: 1001/9999=401, 1001/1234=200, 9999/1234=401. Sintaxis JS/Python y git diff --check OK. Falta commit, push y actualizar gh-pages.",
+          "created_at": "2026-11-28T23:29:01.222084491Z"
+        },
+        {
+          "id": "2f16385b-db68-4315-861d-de20a8fcae2c",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Commit final 8c2f40d: cualquier clave abre en modo demo, empleado selecciona rol, desconocido usa cajero y COAGRO_DEMO_OPEN=0 mantiene PIN. Service worker actualizado a coagro-shell-v2 y verificado con app.js nuevo tras recarga. Chromium smoke final: login demo + apertura + venta + factura, créditos sin POS, admin móvil 390 sin overflow, 0 errores. API abierta y modo estricto verificados; node --check, py_compile y git diff --check OK. Push bloqueado por GitHub sin autenticar; publicación registrada en JET-9DQWPF.",
+          "created_at": "2026-11-28T23:32:50.702178234Z"
+        },
+        {
+          "id": "216ce123-bd26-40ec-ad1d-59c387b18919",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Resultado: cualquier PIN o clave abre la demo; el número de empleado selecciona rol y desconocido entra como cajero. COAGRO_DEMO_OPEN=0 conserva validación estricta. Cambios: backend, login UI, documentación, smoke y caché offline v2. Pruebas: API abierta 1001/cualquier-clave, 9999/vacía y 1005/0000; modo estricto 401/200/401; Chromium login+apertura+venta+factura, créditos sin POS, admin móvil 390 sin overflow, 0 errores; service worker v2 con app.js nuevo; sintaxis y diff check OK. Commit: 8c2f40d. Riesgo: acceso abierto es solo demo. Siguiente: publicar main y gh-pages tras autenticar GitHub, tarea JET-9DQWPF bloqueada por credencial externa.",
+          "created_at": "2026-11-28T23:32:54.515099373Z"
+        }
+      ]
+    },
+    "JET-YVXQEN": {
+      "id": "JET-YVXQEN",
+      "title": "Derivar comisiones y metas desde ventas persistentes",
+      "context": "RF-13 exige seguimiento de ventas individuales/equipo y comisiones según metas mensuales. La tarjeta actual usa datos estáticos. Crear metas persistentes, calcular ventas por vendedor desde sales, porcentaje de cumplimiento, tasa y comisión en /api/dashboard, y actualizar la UI sin caché estática. Verificar cuadre con dos vendedores y ventas conocidas.",
+      "status": "done",
+      "priority": "high",
+      "assignee_id": "ekbfjefbfb",
+      "assignee_name": "ekbfjefbfb",
+      "created_by_id": "ekbfjefbfb",
+      "created_by_name": "ekbfjefbfb",
+      "branch": "main",
+      "files": [
+        "prototipo/app.js",
+        "prototipo/server.py"
+      ],
+      "created_at": "2026-11-26T21:14:29.246156260Z",
+      "updated_at": "2026-11-26T21:20:39.932009596Z",
+      "started_at": "2026-11-26T21:14:55.291817704Z",
+      "completed_at": "2026-11-26T21:20:39.932009596Z",
+      "completed_by_id": "ekbfjefbfb",
+      "completed_by_name": "ekbfjefbfb",
+      "completed_branch": "main",
+      "commit": "aa5984c",
+      "agent": "opencode",
+      "archived": false,
+      "notes": [
+        {
+          "id": "8d656f7f-992d-49d1-be77-3cc7b1aa65b8",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Completado. Metas mensuales persistentes en seller_goals. /api/dashboard calcula ventas por vendedor y equipo, cumplimiento, tasa y comisión desde sales. UI y metas usan esos datos, sin caché estática. Verificado: Alberto 89.70/meta 28000/0.3%/2.5%/2.24; Carlos 89.70/meta 24000/0.4%/2.5%/2.24; equipo 179.40 y 4.48. Cinco suites con 0 errores. Commit local aa5984c; push pendiente por autenticación de GitHub perdida.",
+          "created_at": "2026-11-26T21:20:39.932009596Z"
+        }
+      ]
+    },
+    "JET-Z6FQ76": {
+      "id": "JET-Z6FQ76",
+      "title": "Acceso rápido con número de empleado y PIN 1234",
+      "context": "El usuario pide iniciar sesión sin contraseñas largas ni llaves: número de empleado y PIN de 4 dígitos (1234). Cambiar la interfaz y el endpoint de login a employee_code + pin, mantener hash PBKDF2 del PIN en SQLite, roles y sesiones. Actualizar pruebas y documentación del prototipo. Verificar login válido, PIN inválido, acceso por rol y ciclo abrir/cerrar.",
+      "status": "done",
+      "priority": "high",
+      "assignee_id": "ekbfjefbfb",
+      "assignee_name": "ekbfjefbfb",
+      "created_by_id": "ekbfjefbfb",
+      "created_by_name": "ekbfjefbfb",
+      "branch": "main",
+      "files": [
+        "prototipo/README.md",
+        "prototipo/app.js",
+        "prototipo/index.html",
+        "prototipo/server.py"
+      ],
+      "created_at": "2026-11-28T02:06:52.899680520Z",
+      "updated_at": "2026-11-28T03:46:35.213710615Z",
+      "started_at": "2026-11-28T02:07:18.805525146Z",
+      "completed_at": "2026-11-28T03:46:35.213710615Z",
+      "completed_by_id": "ekbfjefbfb",
+      "completed_by_name": "ekbfjefbfb",
+      "completed_branch": "main",
+      "commit": "f15cc76",
+      "agent": "opencode",
+      "archived": false,
+      "notes": [
+        {
+          "id": "6bdb834e-6668-43a5-a405-9272467ba04f",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Acceso cambiado a número de empleado + PIN 1234. Backend migra users con employee_code, mantiene PBKDF2 y sesiones; endpoint acepta employee_code/pin y conserva compatibilidad username/password. UI y documentación actualizadas. API verificada: 1001/1234 → 200, PIN 9999 → 401, admin legacy → 200. Falta ejecutar smoke Playwright tras reinstalar Chromium.",
+          "created_at": "2026-11-28T02:26:14.455265990Z"
+        },
+        {
+          "id": "6ed80a46-8d9e-4094-984c-ddfe15134f26",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Completado. Login con número de empleado y PIN de 4 dígitos; PIN demo 1234 protegido con PBKDF2. Códigos 1001 cajero, 1002 vendedor, 1003 créditos, 1004 gerente, 1005 admin. API acepta employee_code/pin y conserva compatibilidad legacy. UI, ayuda y documentación actualizadas. Prueba persistente prototipo/tests/smoke.py: login válido, PIN inválido, apertura, venta, factura, rol créditos sin POS, admin móvil 390 sin overflow; 0 errores. Commit local f15cc76; push pendiente por autenticación de GitHub.",
+          "created_at": "2026-11-28T03:46:35.213710615Z"
+        }
+      ]
     }
   },
   "events": [
+    {
+      "id": "cff94d7c-8e06-4fbb-ad76-015020dbfa7b",
+      "at": "2026-11-29T04:05:37.950107229Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-9DQWPF",
+      "message": "avanzó «Publicar acceso demo en GitHub»: Push completado tras autenticación: main actualizado a fffeeb5 y gh-pages a 557fa5f. La rama gh-pages ya contiene login por rol, app.js nuevo y service worker v3. GitHub Pages reporta build 557fa5f en estado building; falta verificar la URL pública cuando termine la compilación."
+    },
+    {
+      "id": "c29480b3-1cee-48a7-887a-6fd64d7ed58e",
+      "at": "2026-11-29T04:05:37.937922981Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_completed",
+      "task_id": "JET-JQQ8QP",
+      "message": "completó «Revalidar prototipo real contra rúbrica oficial», rama main, commit fffeeb5"
+    },
+    {
+      "id": "e87d1192-84e3-421e-9c5d-c00a385a5386",
+      "at": "2026-11-29T04:05:37.921734005Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-JQQ8QP",
+      "message": "avanzó «Revalidar prototipo real contra rúbrica oficial»: Cierre de verificación: prototipo real validado contra rúbrica con prueba independiente API+Chromium y smoke permanente, ambos 0 errores. Corregidos login por rol, historial persistente, compras por cualquier venta, pago combinado con efectivo en segundo método, bitácora 403 sin sesión, heatmap real y promociones activas. Manual breve y service worker v3 añadidos. Commit y push completados: main fffeeb5; gh-pages 557fa5f. Contenido de rama verificado; Pages build en curso."
+    },
+    {
+      "id": "e5b00f50-cd9e-4490-a1d8-708ea85a19bd",
+      "at": "2026-11-29T04:01:37.266265842Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-JQQ8QP",
+      "message": "avanzó «Revalidar prototipo real contra rúbrica oficial»: Verificación del prototipo real contra rúbrica: prueba independiente API+Chromium superada. Corregidos: /api/audit sin sesión ahora 403; compras de cliente se actualizan con cualquier venta; historial de cliente derivado de sales/invoices; segundo método de pago combinado permite efectivo; dashboard heatmap usa rentabilidad real por cliente; indicadores promociones y deltas engañosos ajustados; login cambiado a selección de tipo de usuario (Cajero/Vendedor/Créditos/Gerente/Admin) y luego clave; manual breve creado; service worker v3. Prueba permanente smoke ampliada: rol + pago combinado + factura + historial, créditos sin POS, admin móvil, 0 errores. Sintaxis y diff check OK. El usuario pidió no trabajar más el PDF; se revirtió el cambio parcial en docs/generar_pdf.py. Falta revisar diff, commit/push y entregar texto de estudio."
+    },
+    {
+      "id": "bccde3f6-9ff9-4092-9c0a-135a7e39895d",
+      "at": "2026-11-29T03:57:03.382153492Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "system",
+      "task_id": "JET-JQQ8QP",
+      "message": "editó «Revalidar prototipo real contra rúbrica oficial»"
+    },
+    {
+      "id": "39c8db31-4fe9-45de-b665-ddc4f12f8e17",
+      "at": "2026-11-29T03:50:31.367639333Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "system",
+      "task_id": "JET-JQQ8QP",
+      "message": "editó «Revalidar prototipo real contra rúbrica oficial»"
+    },
+    {
+      "id": "a2e6dc46-3264-4024-b786-92a75750ed1d",
+      "at": "2026-11-29T03:49:27.153507927Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_taken",
+      "task_id": "JET-JQQ8QP",
+      "message": "tomó «Revalidar prototipo real contra rúbrica oficial» y comenzó a trabajar"
+    },
+    {
+      "id": "7243e422-4fea-481b-877d-0f416c94a5d7",
+      "at": "2026-11-29T03:49:24.531780384Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_created",
+      "task_id": "JET-JQQ8QP",
+      "message": "creó «Revalidar prototipo real contra rúbrica oficial» para ekbfjefbfb"
+    },
+    {
+      "id": "d8f7a492-d756-455b-a1d2-704d5f3aa96b",
+      "at": "2026-11-29T03:42:31.134557599Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-9DQWPF",
+      "message": "avanzó «Publicar acceso demo en GitHub»: Autenticación resuelta como ekbfjefbfb. Push completado: origin/main actualizado de 1ecb40d a 8c2f40d y origin/gh-pages de d8d1c5c a 6a57c90. Contenido de la rama gh-pages verificado: index.html contiene «cualquier clave abre», app.js contiene la validación nueva y sw.js usa coagro-shell-v2. GitHub Pages reporta build 6a57c90 en estado building; la URL pública aún servía la versión anterior durante la compilación. Falta verificar la URL cuando termine el build."
+    },
+    {
+      "id": "b41cb440-71c8-4405-a6dd-fdca11e75a74",
+      "at": "2026-11-29T03:42:31.116629890Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_unblocked",
+      "task_id": "JET-9DQWPF",
+      "message": "desbloqueó «Publicar acceso demo en GitHub»"
+    },
+    {
+      "id": "d88b710b-e6c8-44c8-9a87-51696d47da1a",
+      "at": "2026-11-29T02:22:25.448135211Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_taken",
+      "task_id": "JET-84KQKG",
+      "message": "tomó «Desplegar backend público COAGRO con persistencia» y comenzó a trabajar"
+    },
+    {
+      "id": "c1d1d84e-7947-4c3c-ae0b-6bddb93e5522",
+      "at": "2026-11-29T02:22:19.624201650Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_unblocked",
+      "task_id": "JET-84KQKG",
+      "message": "desbloqueó «Desplegar backend público COAGRO con persistencia»"
+    },
+    {
+      "id": "94750d66-49b5-443f-bc96-f10d824963d0",
+      "at": "2026-11-29T01:18:20.062270336Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_archived",
+      "task_id": "JET-N2T8HD",
+      "message": "archivó «Completar evaluación crediticia y cobranza automatizada»"
+    },
+    {
+      "id": "5e529ac3-0f9e-4a01-9a02-f079a724d283",
+      "at": "2026-11-29T01:18:15.443347471Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_unarchived",
+      "task_id": "JET-N2T8HD",
+      "message": "restauró «Completar evaluación crediticia y cobranza automatizada»"
+    },
+    {
+      "id": "01cd00fd-b35f-4f0b-ad38-3aed9d128379",
+      "at": "2026-11-29T01:16:29.702740536Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "system",
+      "task_id": "JET-TVD6WK",
+      "message": "editó «Cerrar cumplimiento de entregables Moodle y Figma/Balsamiq»"
+    },
+    {
+      "id": "662f74e2-dfbf-4a72-9348-85a305f1cb82",
+      "at": "2026-11-29T01:16:25.013133793Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "system",
+      "task_id": "JET-TVD6WK",
+      "message": "editó «Cerrar cumplimiento de entregables Moodle y Figma/Balsamiq»"
+    },
+    {
+      "id": "380f9956-e078-4cc4-96f8-76aa2d22b888",
+      "at": "2026-11-29T01:16:25.003368185Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-9DQWPF",
+      "message": "avanzó «Publicar acceso demo en GitHub»: Diagnóstico actualizado: HTTPS devuelve 401 y el helper de gh no tiene sesión. La llave SSH disponible autentica como proyectosdenuevos-alt, pero GitHub deniega permiso sobre ekbfjefbfb/IngenierSystemClassHerarldoPlus; la segunda llave no está registrada. Dos códigos de dispositivo vencieron. Sigue haciendo falta autenticar la cuenta ekbfjefbfb o una llave/autorización con permiso de escritura."
+    },
+    {
+      "id": "e29f8e3b-0dce-4351-a232-6b7607a22757",
+      "at": "2026-11-29T01:16:24.991892711Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_blocked",
+      "task_id": "JET-84KQKG",
+      "message": "bloqueó «Desplegar backend público COAGRO con persistencia»: Falta una cuenta o servicio de hosting con permisos de despliegue y disco persistente. No hay URL pública de backend verificada ni configuración de despliegue; publicar requiere credenciales externas."
+    },
+    {
+      "id": "9cc7916a-80a6-4b3f-9441-35f708dd2c61",
+      "at": "2026-11-29T01:16:19.303131049Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_created",
+      "task_id": "JET-84KQKG",
+      "message": "creó «Desplegar backend público COAGRO con persistencia» para ekbfjefbfb"
+    },
+    {
+      "id": "ab6b67b5-481a-4184-aa69-7dc1b020ad79",
+      "at": "2026-11-29T00:15:08.766453811Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_archived",
+      "task_id": "JET-5THMMC",
+      "message": "archivó «Administrar talonarios fiscales CAI, rangos y fechas límite»"
+    },
+    {
+      "id": "302d4e7a-f58f-46a5-9127-d83b8b552ce1",
+      "at": "2026-11-29T00:15:05.836820246Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_archived",
+      "task_id": "JET-N2T8HD",
+      "message": "archivó «Completar evaluación crediticia y cobranza automatizada»"
+    },
+    {
+      "id": "6a809225-254b-4d41-bcc4-0473a4ad705c",
+      "at": "2026-11-28T23:32:54.515099373Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_completed",
+      "task_id": "JET-WZTXPV",
+      "message": "completó «Acceso demo sin PIN obligatorio», rama main, commit 8c2f40d"
+    },
+    {
+      "id": "92af0e46-0454-4fe7-a81e-ba44a1168323",
+      "at": "2026-11-28T23:32:50.702178234Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-WZTXPV",
+      "message": "avanzó «Acceso demo sin PIN obligatorio»: Commit final 8c2f40d: cualquier clave abre en modo demo, empleado selecciona rol, desconocido usa cajero y COAGRO_DEMO_OPEN=0 mantiene PIN. Service worker actualizado a coagro-shell-v2 y verificado con app.js nuevo tras recarga. Chromium smoke final: login demo + apertura + venta + factura, créditos sin POS, admin móvil 390 sin overflow, 0 errores. API abierta y modo estricto verificados; node --check, py_compile y git diff --check OK. Push bloqueado por GitHub sin autenticar; publicación registrada en JET-9DQWPF."
+    },
+    {
+      "id": "c1c08f42-3b4b-4e5b-8189-c60e0bd67260",
+      "at": "2026-11-28T23:32:50.689620121Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_blocked",
+      "task_id": "JET-9DQWPF",
+      "message": "bloqueó «Publicar acceso demo en GitHub»: Falta autenticación válida de GitHub. gh auth status: no logeado; el código de dispositivo venció y git push origin main agotó el tiempo. Se requiere iniciar sesión y completar el flujo antes de publicar main y gh-pages."
+    },
+    {
+      "id": "9ecf1e25-159d-40aa-ae29-56184b6ab26a",
+      "at": "2026-11-28T23:32:46.774257614Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_created",
+      "task_id": "JET-9DQWPF",
+      "message": "creó «Publicar acceso demo en GitHub» para ekbfjefbfb"
+    },
+    {
+      "id": "git-commit-8c2f40d53611fc1968b506587180c89f73a4e150",
+      "at": "2026-11-28T23:29:33Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "8c2f40d5: Acceso demo sin PIN obligatorio",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/8c2f40d53611fc1968b506587180c89f73a4e150"
+    },
+    {
+      "id": "git-branch-8c2f40d53611fc19-main",
+      "at": "2026-11-28T23:29:33Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_branch",
+      "message": "rama main (8c2f40d5)"
+    },
+    {
+      "id": "2278a0cf-4646-40b6-921a-d227d7686b36",
+      "at": "2026-11-28T23:29:09.013785629Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "system",
+      "task_id": "JET-WZTXPV",
+      "message": "editó «Acceso demo sin PIN obligatorio»"
+    },
+    {
+      "id": "23ff6430-aea6-47b7-b3e5-73a21655a006",
+      "at": "2026-11-28T23:29:01.222084491Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-WZTXPV",
+      "message": "avanzó «Acceso demo sin PIN obligatorio»: Acceso demo actualizado: cualquier clave abre con COAGRO_DEMO_OPEN=1 (default), el empleado selecciona rol y desconocido usa cajero; COAGRO_DEMO_OPEN=0 conserva validación PIN. API verificada con 1001/cualquier-clave, 9999/vacía y 1005/0000. Prueba Chromium: login demo + apertura + venta + factura, rol créditos sin POS, admin móvil 390 sin overflow, 0 errores. Modo estricto: 1001/9999=401, 1001/1234=200, 9999/1234=401. Sintaxis JS/Python y git diff --check OK. Falta commit, push y actualizar gh-pages."
+    },
+    {
+      "id": "abdc2c8a-c929-472c-b4e1-aed7df3091a7",
+      "at": "2026-11-28T23:21:36.007865120Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_taken",
+      "task_id": "JET-WZTXPV",
+      "message": "tomó «Acceso demo sin PIN obligatorio» y comenzó a trabajar"
+    },
+    {
+      "id": "327b7fd2-46b7-4a8d-b1cb-4e69c40a911d",
+      "at": "2026-11-28T23:21:17.593894428Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_created",
+      "task_id": "JET-WZTXPV",
+      "message": "creó «Acceso demo sin PIN obligatorio» para ekbfjefbfb"
+    },
+    {
+      "id": "acdc99ec-a0eb-48b7-9f5b-886293e26925",
+      "at": "2026-11-28T03:46:35.213710615Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_completed",
+      "task_id": "JET-Z6FQ76",
+      "message": "completó «Acceso rápido con número de empleado y PIN 1234», rama main, commit f15cc76"
+    },
+    {
+      "id": "git-commit-f15cc76625352533ffa4708a0fef3ec588d0df13",
+      "at": "2026-11-28T03:46:16Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "f15cc766: Acceso rapido con numero de empleado y PIN 1234",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/f15cc76625352533ffa4708a0fef3ec588d0df13"
+    },
+    {
+      "id": "11189d16-8fb9-4a7d-bc8e-f8ff3d7e0783",
+      "at": "2026-11-28T02:26:14.455265990Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-Z6FQ76",
+      "message": "avanzó «Acceso rápido con número de empleado y PIN 1234»: Acceso cambiado a número de empleado + PIN 1234. Backend migra users con employee_code, mantiene PBKDF2 y sesiones; endpoint acepta employee_code/pin y conserva compatibilidad username/password. UI y documentación actualizadas. API verificada: 1001/1234 → 200, PIN 9999 → 401, admin legacy → 200. Falta ejecutar smoke Playwright tras reinstalar Chromium."
+    },
+    {
+      "id": "048d2942-16c5-48e4-b799-cc24ad21c8e4",
+      "at": "2026-11-28T02:07:18.805525146Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_taken",
+      "task_id": "JET-Z6FQ76",
+      "message": "tomó «Acceso rápido con número de empleado y PIN 1234» y comenzó a trabajar"
+    },
+    {
+      "id": "7d3121ae-a258-46c6-a325-5941aedc8758",
+      "at": "2026-11-28T02:06:52.899680520Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_created",
+      "task_id": "JET-Z6FQ76",
+      "message": "creó «Acceso rápido con número de empleado y PIN 1234» para ekbfjefbfb"
+    },
+    {
+      "id": "2179100d-5caf-4a96-90a7-1730c94ecd3b",
+      "at": "2026-11-27T04:08:33.719195939Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-TVD6WK",
+      "message": "avanzó «Cerrar cumplimiento de entregables Moodle y Figma/Balsamiq»: puedes en si mejorar"
+    },
+    {
+      "id": "f69039f4-b3af-4b4b-a871-9b4a79783e2d",
+      "at": "2026-11-26T21:28:00.622204268Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_completed",
+      "task_id": "JET-6T377W",
+      "message": "completó «Verificación final de cumplimiento de la consigna», rama main, commit 815eeaf"
+    },
+    {
+      "id": "git-commit-815eeaf13c6a9be7bd3d8896f27bada8be553ea8",
+      "at": "2026-11-26T21:27:09Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "815eeaf1: Verificacion final, autoactualizacion y evidencia de cumplimiento",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/815eeaf13c6a9be7bd3d8896f27bada8be553ea8"
+    },
+    {
+      "id": "git-branch-815eeaf13c6a9be7-main",
+      "at": "2026-11-26T21:27:09Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_branch",
+      "message": "rama main (815eeaf1)"
+    },
+    {
+      "id": "4b225e4b-1c7e-4bec-980d-c7b3384cb9cc",
+      "at": "2026-11-26T21:20:39.932009596Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_completed",
+      "task_id": "JET-YVXQEN",
+      "message": "completó «Derivar comisiones y metas desde ventas persistentes», rama main, commit aa5984c"
+    },
+    {
+      "id": "git-commit-aa5984cab7f9a156d4cb181a7e9985f7e2e8285f",
+      "at": "2026-11-26T21:20:24Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "aa5984ca: Derivar comisiones y metas desde ventas persistentes",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/aa5984cab7f9a156d4cb181a7e9985f7e2e8285f"
+    },
+    {
+      "id": "f215f4af-0cfc-427a-a718-898e15655725",
+      "at": "2026-11-26T21:14:55.291817704Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_taken",
+      "task_id": "JET-YVXQEN",
+      "message": "tomó «Derivar comisiones y metas desde ventas persistentes» y comenzó a trabajar"
+    },
+    {
+      "id": "4d763f4d-7bcc-41ae-9725-177f2db0a53b",
+      "at": "2026-11-26T21:14:29.246156260Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_created",
+      "task_id": "JET-YVXQEN",
+      "message": "creó «Derivar comisiones y metas desde ventas persistentes» para ekbfjefbfb"
+    },
+    {
+      "id": "c20a302f-cce1-457e-8231-494afc137151",
+      "at": "2026-11-26T21:13:13.081880197Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_completed",
+      "task_id": "JET-KRXGFP",
+      "message": "completó «Normalizar excedentes de pago en el servidor», rama main, commit f42b11a"
+    },
+    {
+      "id": "git-commit-f42b11a9995ce20a37f2b22cc671183d67033f81",
+      "at": "2026-11-26T21:02:19Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "f42b11a9: Normalizar pagos y cambio en el servidor",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/f42b11a9995ce20a37f2b22cc671183d67033f81"
+    },
+    {
+      "id": "107f588e-18f9-4533-8fb2-9629a562c313",
+      "at": "2026-11-26T20:58:44.061836478Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_taken",
+      "task_id": "JET-KRXGFP",
+      "message": "tomó «Normalizar excedentes de pago en el servidor» y comenzó a trabajar"
+    },
+    {
+      "id": "397bf49d-3043-47e9-8572-c20c20cb67d1",
+      "at": "2026-11-26T20:58:20.747194084Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_created",
+      "task_id": "JET-KRXGFP",
+      "message": "creó «Normalizar excedentes de pago en el servidor» para ekbfjefbfb"
+    },
+    {
+      "id": "51dde84c-ca45-45cb-98e9-eccc056f2d3a",
+      "at": "2026-11-26T20:56:31.877166051Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_taken",
+      "task_id": "JET-6T377W",
+      "message": "tomó «Verificación final de cumplimiento de la consigna» y comenzó a trabajar"
+    },
+    {
+      "id": "9ad28f8b-44f2-4373-85b3-110053e1d7cf",
+      "at": "2026-11-26T20:56:07.354165866Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_created",
+      "task_id": "JET-6T377W",
+      "message": "creó «Verificación final de cumplimiento de la consigna» para ekbfjefbfb"
+    },
     {
       "id": "5f785fec-963b-4f3d-94a1-467aeffbd4b7",
       "at": "2026-11-26T12:57:36.345298427Z",
@@ -577,6 +1367,40 @@
       "kind": "note_added",
       "task_id": "JET-TVD6WK",
       "message": "avanzó «Cerrar cumplimiento de entregables Moodle y Figma/Balsamiq»: Completado lo posible: documento fase 1 compacto de 12 páginas, ocho wireframes, guía PDF actualizada, auditoría al 14/14 RF y 8/8 RNF, URL pública GitHub Pages verificada en Chromium y rama gh-pages actualizada. Falta únicamente crear/publicar el archivo Figma o Balsamiq, lo que requiere una cuenta externa del equipo. Preparé docs/COAGRO_Figma_Checklist.md con los pasos exactos."
+    },
+    {
+      "id": "git-commit-d8d1c5ce01e2fa77ad55abb7054a61c20e31a3b4",
+      "at": "2026-11-26T12:54:53Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "d8d1c5ce: Fase 1 compacta, ocho wireframes, guia actualizada y URL publica",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/d8d1c5ce01e2fa77ad55abb7054a61c20e31a3b4"
+    },
+    {
+      "id": "git-commit-1ecb40d50625934349585e4952d5f555d0419a35",
+      "at": "2026-11-26T12:54:53Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "1ecb40d5: Fase 1 compacta, ocho wireframes, guia actualizada y URL publica",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/1ecb40d50625934349585e4952d5f555d0419a35"
+    },
+    {
+      "id": "git-branch-d8d1c5ce01e2fa77-origin-gh-pages",
+      "at": "2026-11-26T12:54:53Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_branch",
+      "message": "rama origin/gh-pages (d8d1c5ce)"
+    },
+    {
+      "id": "git-branch-1ecb40d506259343-origin-main",
+      "at": "2026-11-26T12:54:53Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_branch",
+      "message": "rama origin/main (1ecb40d5)"
     },
     {
       "id": "14113987-6ac9-4fd3-abab-407e7a666b2c",
@@ -597,6 +1421,24 @@
       "message": "completó «Mejorar disponibilidad y respaldo operativo», rama main, commit 7275471"
     },
     {
+      "id": "git-commit-e8242c5a2c73b2e9c490f46c0f3da7c0f5a1bb05",
+      "at": "2026-11-26T12:35:43Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "e8242c5a: PWA, cola offline de ventas y sincronizacion idempotente",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/e8242c5a2c73b2e9c490f46c0f3da7c0f5a1bb05"
+    },
+    {
+      "id": "git-commit-7275471713b4330203ff9fcc8bc1f00e014bbe2c",
+      "at": "2026-11-26T12:35:43Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "72754717: PWA, cola offline de ventas y sincronizacion idempotente",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/7275471713b4330203ff9fcc8bc1f00e014bbe2c"
+    },
+    {
       "id": "cfab47c5-c589-44c8-b058-7fd9850adc28",
       "at": "2026-11-26T12:24:42.001372936Z",
       "actor_id": "ekbfjefbfb",
@@ -613,6 +1455,24 @@
       "kind": "task_completed",
       "task_id": "JET-WGW2DY",
       "message": "completó «Agregar ventas netas y margen por línea al dashboard», rama main, commit 404b46d"
+    },
+    {
+      "id": "git-commit-af894c2c7a1fe433d888bd453fe38d8d72d50f36",
+      "at": "2026-11-26T12:24:11Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "af894c2c: Dashboard con ventas netas y margen por linea persistente",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/af894c2c7a1fe433d888bd453fe38d8d72d50f36"
+    },
+    {
+      "id": "git-commit-404b46d3901dcef2bc586cc8629946df18df3e15",
+      "at": "2026-11-26T12:24:11Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "404b46d3: Dashboard con ventas netas y margen por linea persistente",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/404b46d3901dcef2bc586cc8629946df18df3e15"
     },
     {
       "id": "2a4ee804-e86e-4ef8-be65-aaeb7a26dae7",
@@ -633,6 +1493,24 @@
       "message": "completó «Completar evaluación crediticia y cobranza automatizada», rama main, commit 50bc838"
     },
     {
+      "id": "git-commit-c1be5561acd1ab63d075a7760cd218310631130a",
+      "at": "2026-11-26T12:17:12Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "c1be5561: Evaluacion crediticia y cobranza automatizada",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/c1be5561acd1ab63d075a7760cd218310631130a"
+    },
+    {
+      "id": "git-commit-50bc838056a77f52be4eef3153a253bbaaf55e0b",
+      "at": "2026-11-26T12:17:12Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "50bc8380: Evaluacion crediticia y cobranza automatizada",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/50bc838056a77f52be4eef3153a253bbaaf55e0b"
+    },
+    {
       "id": "89d36c87-60f7-4b2c-82e7-baa2737c1261",
       "at": "2026-11-26T12:09:07.933719119Z",
       "actor_id": "ekbfjefbfb",
@@ -649,6 +1527,24 @@
       "kind": "task_completed",
       "task_id": "JET-N8HGZE",
       "message": "completó «Implementar promociones temporales, combos y descuentos por vendedor», rama main, commit a1c0278"
+    },
+    {
+      "id": "git-commit-a22a10f97ccb5d36c2cb9f99f0a77fc8100faca7",
+      "at": "2026-11-26T12:08:31Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "a22a10f9: Promociones temporales, combos y limites de descuento",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/a22a10f97ccb5d36c2cb9f99f0a77fc8100faca7"
+    },
+    {
+      "id": "git-commit-a1c02787a43a57b3dce493c40628ad927c959bf5",
+      "at": "2026-11-26T12:08:31Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "a1c02787: Promociones temporales, combos y limites de descuento",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/a1c02787a43a57b3dce493c40628ad927c959bf5"
     },
     {
       "id": "3a90e0d6-e0a5-4bbe-bff4-45e16f5b8e2c",
@@ -669,6 +1565,24 @@
       "message": "completó «Administrar talonarios fiscales CAI, rangos y fechas límite», rama main, commit fc93211"
     },
     {
+      "id": "git-commit-fc93211f5146a117a8bffe5111108b41af028d0f",
+      "at": "2026-11-26T11:55:56Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "fc93211f: Administrar talonarios SAR, rangos y fechas limite",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/fc93211f5146a117a8bffe5111108b41af028d0f"
+    },
+    {
+      "id": "git-commit-1c7946b6ff8785977b70981f6726948beb8f19da",
+      "at": "2026-11-26T11:55:56Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "1c7946b6: Administrar talonarios SAR, rangos y fechas limite",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/1c7946b6ff8785977b70981f6726948beb8f19da"
+    },
+    {
       "id": "7f63d024-b44e-4061-ad77-82ce8b42f3b4",
       "at": "2026-11-26T05:35:26.053359441Z",
       "actor_id": "ekbfjefbfb",
@@ -685,6 +1599,24 @@
       "kind": "task_completed",
       "task_id": "JET-P9VNP9",
       "message": "completó «Implementar autenticación, roles y trazabilidad real», rama main, commit 26e4c72"
+    },
+    {
+      "id": "git-commit-e4416544c90d778c636f1e00bfcd8b2fb9cb7cf2",
+      "at": "2026-11-26T05:34:47Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "e4416544: Autenticacion PBKDF2, sesiones, roles y bitacora",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/e4416544c90d778c636f1e00bfcd8b2fb9cb7cf2"
+    },
+    {
+      "id": "git-commit-26e4c7201212e639970edd28bab4d877829d74e1",
+      "at": "2026-11-26T05:34:47Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "26e4c720: Autenticacion PBKDF2, sesiones, roles y bitacora",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/26e4c7201212e639970edd28bab4d877829d74e1"
     },
     {
       "id": "ff6e49fa-52cf-4335-be1d-025efacc7427",
@@ -705,6 +1637,24 @@
       "message": "completó «Persistir turnos, ventas, detalles y facturas en SQLite», rama main, commit 47ca361"
     },
     {
+      "id": "git-commit-82a4de816b051da5558500a8ff6241a31aa747da",
+      "at": "2026-11-26T04:49:30Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "82a4de81: Persistir turnos, ventas, detalles, tenders y facturas en SQLite",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/82a4de816b051da5558500a8ff6241a31aa747da"
+    },
+    {
+      "id": "git-commit-47ca3615edbe2747af8ce835f31e2b96527af067",
+      "at": "2026-11-26T04:49:30Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "47ca3615: Persistir turnos, ventas, detalles, tenders y facturas en SQLite",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/47ca3615edbe2747af8ce835f31e2b96527af067"
+    },
+    {
       "id": "202ff57f-0f5f-4778-acf4-a9b0a217cffa",
       "at": "2026-11-26T03:52:14.332636416Z",
       "actor_id": "ekbfjefbfb",
@@ -721,6 +1671,24 @@
       "kind": "task_completed",
       "task_id": "JET-LTYA4A",
       "message": "completó «Auditar consigna y generar PDF de defensa», rama main, commit 82bef43"
+    },
+    {
+      "id": "git-commit-acf84dd8c93115ef6ea0df37b170c54714c0528f",
+      "at": "2026-11-26T03:43:07Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "acf84dd8: Auditar consigna oficial y generar guia PDF de defensa",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/acf84dd8c93115ef6ea0df37b170c54714c0528f"
+    },
+    {
+      "id": "git-commit-82bef43b275f22db1e9fd7585c84e94fdb8df171",
+      "at": "2026-11-26T03:43:07Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "82bef43b: Auditar consigna oficial y generar guia PDF de defensa",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/82bef43b275f22db1e9fd7585c84e94fdb8df171"
     },
     {
       "id": "0b52cf33-b863-4a8e-ac57-e0ded36daafa",
@@ -831,6 +1799,24 @@
       "message": "completó «Auditoría HCI por pantalla y aplicación de los 18 agentes», rama main, commit e0012ac"
     },
     {
+      "id": "git-commit-e0012ac6c494c2501075f955e409cdd29aea93a7",
+      "at": "2026-11-25T23:48:01Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "e0012ac6: Auditoria HCI por pantalla, accesibilidad AA y feedback menor a 400ms",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/e0012ac6c494c2501075f955e409cdd29aea93a7"
+    },
+    {
+      "id": "git-commit-1feb960af7a40ae94b7223fdd21a61a408178656",
+      "at": "2026-11-25T23:48:01Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "1feb960a: Auditoria HCI por pantalla, accesibilidad AA y feedback menor a 400ms",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/1feb960af7a40ae94b7223fdd21a61a408178656"
+    },
+    {
       "id": "ef019826-bf02-45f1-a13d-3db02453b728",
       "at": "2026-11-25T23:47:47.873120314Z",
       "actor_id": "ekbfjefbfb",
@@ -876,6 +1862,24 @@
       "message": "avanzó «Aligerar rendimiento y densidad visual de la interfaz»: Optimización validada. Catálogo inicial 8 con carga progresiva, debounce de búsquedas, búsqueda sin acentos, caché de gráfico/tablas del dashboard, renders ocultos eliminados, animaciones y sombras reducidas, blur retirado en móvil. Métricas: dashboard primer render TaskDuration ~0.316→0.267-0.273 s y layouts 55→36-38; repetido 0.141 s y 3 layouts; POS search layouts 16→12-13 y nodos 892→262. 4 suites con 0 errores. Commit y push ea33582."
     },
     {
+      "id": "git-commit-ea33582eaf942f0c41a3a4f545e3030142f91f7e",
+      "at": "2026-11-25T23:18:13Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "ea33582e: Aligerar UI: catalogo progresivo, busqueda fluida y dashboard cacheado",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/ea33582eaf942f0c41a3a4f545e3030142f91f7e"
+    },
+    {
+      "id": "git-commit-dd8acec19cef66bd142e20e0840514d06272dc3a",
+      "at": "2026-11-25T23:18:13Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "dd8acec1: Aligerar UI: catalogo progresivo, busqueda fluida y dashboard cacheado",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/dd8acec19cef66bd142e20e0840514d06272dc3a"
+    },
+    {
       "id": "c1041678-7ce4-429e-9713-88435e970adc",
       "at": "2026-11-25T23:03:43.828755925Z",
       "actor_id": "ekbfjefbfb",
@@ -912,6 +1916,24 @@
       "message": "avanzó «Pulido final de producción y accesibilidad»: Pulido final aplicado y validado: favicon, meta theme-color y descripción, aria-current/aria-live/aria-label, login bloqueado durante arranque, API con AbortController y timeout de 5 s, CSP/Permissions-Policy/nosniff/anti-clickjacking, límite JSON 2 MB, hover táctil y prefers-contrast. 4 suites con 0 errores; /health 200; favicon 200; ciclo mouse login-abrir-cerrar-login OK. Commit y push 53bc88b."
     },
     {
+      "id": "git-commit-53bc88b9b83f0b535c225a5dada6af475bf0ab94",
+      "at": "2026-11-25T22:45:23Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "53bc88b9: Pulido final: favicon, ARIA, timeout API y cabeceras de seguridad",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/53bc88b9b83f0b535c225a5dada6af475bf0ab94"
+    },
+    {
+      "id": "git-commit-3f413b560d7237c1c75edf6434a970b17dc92ee6",
+      "at": "2026-11-25T22:45:23Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "3f413b56: Pulido final: favicon, ARIA, timeout API y cabeceras de seguridad",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/3f413b560d7237c1c75edf6434a970b17dc92ee6"
+    },
+    {
       "id": "ad25acee-3fb3-45b9-9d8a-666a5e3b0675",
       "at": "2026-11-25T22:39:02.071687228Z",
       "actor_id": "ekbfjefbfb",
@@ -946,6 +1968,15 @@
       "kind": "note_added",
       "task_id": "JET-3R9S92",
       "message": "avanzó «Reducir fatiga visual y validar apertura/cierre con mouse»: Validación completa: 4 suites en Chromium con 0 errores de consola; /health responde 200 con cabeceras de seguridad; ciclo mouse login→abrir→cerrar→login OK; SQLite verificado con lectura directa. Cambios commiteados y pusheados en main, commit 5a716f3."
+    },
+    {
+      "id": "git-commit-f2444dd0c7a505b6520b0ec4ac2848cc2ee5aa6c",
+      "at": "2026-11-25T22:31:06Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "f2444dd0: UI marfil-carbon-cobre, login independiente y cierre de turno directo",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/f2444dd0c7a505b6520b0ec4ac2848cc2ee5aa6c"
     },
     {
       "id": "git-commit-5a716f3182a5d9c1c829ab1436a8608a080e439f",
@@ -1017,6 +2048,24 @@
       "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/ab74c02da07a3ffa7b56ab89c8e297b5801d2769"
     },
     {
+      "id": "git-commit-4a0888396b635e1d2ea4626b303dbd0a20a2c61e",
+      "at": "2026-11-25T21:35:25Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "4a088839: Añadir requirements.txt vacío para build de Python en Render",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/4a0888396b635e1d2ea4626b303dbd0a20a2c61e"
+    },
+    {
+      "id": "git-commit-c0b273191592a35c994cd29b41371666a1c098fa",
+      "at": "2026-11-25T21:34:49Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "c0b27319: Backend compatible con Render: usar PORT y escuchar en 0.0.0.0",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/c0b273191592a35c994cd29b41371666a1c098fa"
+    },
+    {
       "id": "git-commit-22c1dd72002cea151d2784937e2b9dd8e13316c7",
       "at": "2026-11-25T21:34:49Z",
       "actor_id": "ekbfjefbfb",
@@ -1033,6 +2082,15 @@
       "kind": "repo_commit",
       "message": "7a5be329: COAGRO POS: prototipo UI/UX con backend SQLite y documentacion del proyecto",
       "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/7a5be32902ef9f17b5477bd2c43c2b5a8de7c3a3"
+    },
+    {
+      "id": "git-commit-0a7b8e693cb765b5e19b361d4c69ee5b93144e9a",
+      "at": "2026-11-25T21:30:27Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "0a7b8e69: COAGRO POS: prototipo UI/UX con backend SQLite y documentacion del proyecto",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/0a7b8e693cb765b5e19b361d4c69ee5b93144e9a"
     }
   ]
 }
