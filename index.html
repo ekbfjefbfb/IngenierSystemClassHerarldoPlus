@@ -55,7 +55,8 @@
   <aside class="sidebar" id="sidebar">
     <div class="brand">
       <div class="brand-mark">C</div>
-      <div class="brand-text"><strong>COAGRO</strong><small>Sistema comercial · Olancho</small></div>
+      <div class="brand-text"><strong>COAGRO</strong><small>POS · Fiscal · CRM</small></div>
+      <button class="side-close icon-btn" id="sideCloseBtn" aria-label="Cerrar menú"><svg class="ico"><use href="#i-x"/></svg></button>
     </div>
 
     <div class="side-scroll">
@@ -76,6 +77,7 @@
 
     <div class="side-foot">
       <div class="shift-mini">
+        <span class="shift-icon"><svg class="ico"><use href="#i-clock"/></svg></span>
         <div><strong id="shiftState">Turno cerrado</strong><small id="shiftMeta">Caja 01 · Catacamas</small></div>
       </div>
       <button class="user-mini" id="userMini" aria-haspopup="dialog">
@@ -396,6 +398,6 @@
 <div class="toast-root" id="toastRoot" aria-live="polite"></div>
 <div class="scan-line" id="scanLine"><div class="scan-bar"></div><span>Leyendo código de barras…</span></div>
 
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

@@ -1360,6 +1360,7 @@ $('#goProducts').addEventListener('click',()=>navTo('productos'));
 
 /* ------------------------------------------------------------------ GLOBALES */
 $('#menuBtn').addEventListener('click', () => setSidebar(!$('#sidebar').classList.contains('open')));
+$('#sideCloseBtn').addEventListener('click', () => { setSidebar(false); $('#menuBtn').focus(); });
 $('#scrim').addEventListener('click', () => setSidebar(false));
 $('#moreBtn').addEventListener('click', () => modal({
   title:'Más módulos', sub:'Acceso rápido',
