@@ -1,9 +1,9 @@
 # JET, Contexto compartido del equipo
 
 > Archivo generado automáticamente por JET. No lo edites a mano.
-> Proyecto: **IngenierSystemClassHerarldoPlus**  Actualizado: `2026-11-29T04:13:08.899285486+00:00`
+> Proyecto: **IngenierSystemClassHerarldoPlus**  Actualizado: `2026-11-29T04:19:09.165714412+00:00`
 
-**Resumen:** 1 abiertas, 1 en curso, 1 bloqueadas, 17 completadas, 1 personas
+**Resumen:** 1 abiertas, 1 en curso, 1 bloqueadas, 18 completadas, 1 personas
 
 ## Reglas obligatorias para agentes de IA
 
@@ -33,7 +33,7 @@
 - **JET-9DQWPF**  Publicar acceso demo en GitHub — `Pendiente`  rama `main`
   - Contexto: El acceso sin PIN quedó implementado y commiteado en main como 8c2f40d; main está 5 commits adelante de origin/main y gh-pages conserva una versión anterior. Bloqueo externo: gh auth status informa que no hay sesión; el intento de dispositivo venció y git push origin main agotó el tiempo incluso sin helper de credenciales. Al autenticar, ejecutar git push origin main, después git subtree push --prefix=prototipo orig…
   - Prioridad: Alta
-  - Último avance: ekbfjefbfb — Nueva publicación 01ae5d1: main actualizado y gh-pages 4e282bb. La rama contiene los cinco roles visibles, app.js?v=3 y service worker v4. Pages build 4e282bb en curso.
+  - Último avance: ekbfjefbfb — Publicación f286e7d: main y gh-pages cd5a53b actualizados. La rama contiene app.js?v=4, service worker v5 y el nuevo cierre de sesión vertical. Pages build cd5a53b en curso.
 
 ## Bloqueos de archivos y ramas
 
@@ -44,6 +44,8 @@
 
 ## Completadas recientemente
 
+- **JET-LV4DP3**  Corregir cierre de sesión vertical y limpiar UI  completada por ekbfjefbfb  rama `main`  commit `f286e7d`
+  - Resultado: Resultado: cierre de sesión vertical, ancho y funcional para los cinco roles; interfaz simplificada sin puntos ni avisos estáticos innecesarios. Pruebas: logout 1001-1005 OK, token eliminado, smoke permanente 0 errores, móvil 390 sin overflow, service worker v5 OK, sintaxis y di…
 - **JET-A4XUAY**  Corregir ingreso visible por roles y caché  completada por ekbfjefbfb  rama `main`  commit `01ae5d1`
   - Resultado: Resultado: ingreso por roles visible y funcional, con cache-busting de app.js y service worker v4. Pruebas: cinco roles acceden a su pantalla/espera de apertura correspondiente, botón habilitado, smoke 0 errores, caché v4 OK, sintaxis y diff check OK. Push main 01ae5d1 y gh-page…
 - **JET-JQQ8QP**  Revalidar prototipo real contra rúbrica oficial  completada por ekbfjefbfb  rama `main`  commit `fffeeb5`
@@ -72,8 +74,6 @@
   - Resultado: Completado. Auditoría contra PDF oficial, DOCX y código: 10/14 RF, 3/8 RNF, 3/7 tablas persistentes; entregables y rúbrica evaluados. Creadas 8 tareas pendientes JET-RJWY8F, JET-P9VNP9, JET-5THMMC, JET-N8HGZE, JET-WGW2DY, JET-N2T8HD, JET-RZNGXE y JET-TVD6WK. PDF de 23 páginas co…
 - **JET-8D88LZ**  Auditoría HCI por pantalla y aplicación de los 18 agentes  completada por ekbfjefbfb  rama `main`  commit `e0012ac`
   - Resultado: Completado y validado. Leídos los 18 agentes y aplicado lo procedente a web; agentes geoespaciales marcados no aplicables. Auditoría por 8 pantallas y secciones en UIUX_AUDIT.md. Corregidos overflow móvil, targets WCAG 2.2, contraste AA, credencial demo, foco, ayuda, confirmacio…
-- **JET-LPSNR9**  Aligerar rendimiento y densidad visual de la interfaz  completada por ekbfjefbfb  rama `main`  commit `ea33582`
-  - Resultado: Completado y validado. Catálogo progresivo de 8, búsquedas con debounce y sin acentos, dashboard cacheado, renders ocultos eliminados, animaciones/sombras reducidas y blur retirado en móvil. Métricas: dashboard 55→36-38 layouts y 0.316→0.267-0.273 s; repetido 0.141 s/3 layouts; …
 
 ## Conversación reciente
 

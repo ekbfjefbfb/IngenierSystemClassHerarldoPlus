@@ -3,7 +3,7 @@
   "project": "IngenierSystemClassHerarldoPlus",
   "project_id": "github:ekbfjefbfb/ingeniersystemclassherarldoplus",
   "created_at": "2026-11-25T22:10:33.400822812Z",
-  "updated_at": "2026-11-29T04:13:08.899285486Z",
+  "updated_at": "2026-11-29T04:19:09.165714412Z",
   "developers": {
     "ekbfjefbfb": {
       "id": "ekbfjefbfb",
@@ -240,7 +240,7 @@
       "branch": "main",
       "files": [],
       "created_at": "2026-11-28T23:32:46.774257614Z",
-      "updated_at": "2026-11-29T04:13:08.899200773Z",
+      "updated_at": "2026-11-29T04:19:09.165635921Z",
       "agent": "opencode",
       "archived": false,
       "notes": [
@@ -278,6 +278,13 @@
           "author_name": "ekbfjefbfb",
           "body": "Nueva publicación 01ae5d1: main actualizado y gh-pages 4e282bb. La rama contiene los cinco roles visibles, app.js?v=3 y service worker v4. Pages build 4e282bb en curso.",
           "created_at": "2026-11-29T04:13:08.899200773Z"
+        },
+        {
+          "id": "92f80852-1945-489c-8859-596e8b56c26d",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Publicación f286e7d: main y gh-pages cd5a53b actualizados. La rama contiene app.js?v=4, service worker v5 y el nuevo cierre de sesión vertical. Pages build cd5a53b en curso.",
+          "created_at": "2026-11-29T04:19:09.165635921Z"
         }
       ]
     },
@@ -502,6 +509,51 @@
           "author_name": "ekbfjefbfb",
           "body": "Completado. Auditoría contra PDF oficial, DOCX y código: 10/14 RF, 3/8 RNF, 3/7 tablas persistentes; entregables y rúbrica evaluados. Creadas 8 tareas pendientes JET-RJWY8F, JET-P9VNP9, JET-5THMMC, JET-N8HGZE, JET-WGW2DY, JET-N2T8HD, JET-RZNGXE y JET-TVD6WK. PDF de 23 páginas con capturas, DFD, arquitectura, guion por integrante, demo, preguntas, evidencia y límites. PDF validado por extracción de texto y renderizado. Push 82bef43.",
           "created_at": "2026-11-26T03:43:28.918945699Z"
+        }
+      ]
+    },
+    "JET-LV4DP3": {
+      "id": "JET-LV4DP3",
+      "title": "Corregir cierre de sesión vertical y limpiar UI",
+      "context": "El usuario reportó que el botón de cierre de sesión estaba horizontal y pidió eliminar puntos, guías y avisos innecesarios. Convertir el menú de sesión en acciones verticales de ancho completo, hacer el logout explícito y robusto, limpiar puntos/notificaciones estáticas y simplificar login. Verificar logout para los cinco roles, smoke, UI móvil y service worker. Archivos: prototipo/index.html, app.js, styles.css, sw.js, tests/smoke.py.",
+      "status": "done",
+      "priority": "urgent",
+      "assignee_id": "ekbfjefbfb",
+      "assignee_name": "ekbfjefbfb",
+      "created_by_id": "ekbfjefbfb",
+      "created_by_name": "ekbfjefbfb",
+      "branch": "main",
+      "files": [
+        "prototipo/app.js",
+        "prototipo/index.html",
+        "prototipo/styles.css",
+        "prototipo/sw.js",
+        "prototipo/tests/smoke.py"
+      ],
+      "created_at": "2026-11-29T04:18:19.539596372Z",
+      "updated_at": "2026-11-29T04:19:09.144427895Z",
+      "started_at": "2026-11-29T04:18:25.170211086Z",
+      "completed_at": "2026-11-29T04:19:09.144427895Z",
+      "completed_by_id": "ekbfjefbfb",
+      "completed_by_name": "ekbfjefbfb",
+      "completed_branch": "main",
+      "commit": "f286e7d",
+      "agent": "opencode",
+      "archived": false,
+      "notes": [
+        {
+          "id": "a3be10b8-8682-424c-a52d-7480512fff56",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Corregido: menú de sesión con acciones verticales de ancho completo; Cerrar sesión grande, funcional y con estado de espera. Logout verificado para Cajero, Vendedor, Créditos, Gerente y Admin; token y carrito se limpian. Eliminados puntos/avisos estáticos: terminal validada, demo hint, badge de notificaciones, dot de mora, dot de sucursal y pulsos decorativos. Service worker v5 y app.js?v=4. Smoke 0 errores y prueba de cinco roles OK. Commit f286e7d; main y gh-pages cd5a53b publicados; Pages build en curso.",
+          "created_at": "2026-11-29T04:19:09.123365265Z"
+        },
+        {
+          "id": "19529c59-4e98-4874-9e2e-ced5e694fa65",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Resultado: cierre de sesión vertical, ancho y funcional para los cinco roles; interfaz simplificada sin puntos ni avisos estáticos innecesarios. Pruebas: logout 1001-1005 OK, token eliminado, smoke permanente 0 errores, móvil 390 sin overflow, service worker v5 OK, sintaxis y diff check OK. Push main f286e7d y gh-pages cd5a53b completado; GitHub Pages compilando.",
+          "created_at": "2026-11-29T04:19:09.144427895Z"
         }
       ]
     },
@@ -954,6 +1006,51 @@
     }
   },
   "events": [
+    {
+      "id": "cfe38580-b7b5-4e5a-9642-6ad240a2d22b",
+      "at": "2026-11-29T04:19:09.165635921Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-9DQWPF",
+      "message": "avanzó «Publicar acceso demo en GitHub»: Publicación f286e7d: main y gh-pages cd5a53b actualizados. La rama contiene app.js?v=4, service worker v5 y el nuevo cierre de sesión vertical. Pages build cd5a53b en curso."
+    },
+    {
+      "id": "9f022c11-3ca6-4ab8-8c35-43a37ff3427a",
+      "at": "2026-11-29T04:19:09.144427895Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_completed",
+      "task_id": "JET-LV4DP3",
+      "message": "completó «Corregir cierre de sesión vertical y limpiar UI», rama main, commit f286e7d"
+    },
+    {
+      "id": "5eb5dc64-78b9-40e9-a558-65fe8c5cc42f",
+      "at": "2026-11-29T04:19:09.123365265Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-LV4DP3",
+      "message": "avanzó «Corregir cierre de sesión vertical y limpiar UI»: Corregido: menú de sesión con acciones verticales de ancho completo; Cerrar sesión grande, funcional y con estado de espera. Logout verificado para Cajero, Vendedor, Créditos, Gerente y Admin; token y carrito se limpian. Eliminados puntos/avisos estáticos: terminal validada, demo hint, badge de notificaciones, dot de mora, dot de sucursal y pulsos decorativos. Service worker v5 y app.js?v=4. Smoke 0 errores y prueba de cinco roles OK. Commit f286e7d; main y gh-pages cd5a53b publicados; Pages build en curso."
+    },
+    {
+      "id": "bf7c7c80-679a-464e-8a62-917ed2f86c06",
+      "at": "2026-11-29T04:18:25.170211086Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_taken",
+      "task_id": "JET-LV4DP3",
+      "message": "tomó «Corregir cierre de sesión vertical y limpiar UI» y comenzó a trabajar"
+    },
+    {
+      "id": "6567c648-1f38-430c-9839-96b1dc418204",
+      "at": "2026-11-29T04:18:19.539596372Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_created",
+      "task_id": "JET-LV4DP3",
+      "message": "creó «Corregir cierre de sesión vertical y limpiar UI» para ekbfjefbfb"
+    },
     {
       "id": "51262aba-de75-40b0-89d0-4c7c46f95d52",
       "at": "2026-11-29T04:13:08.899200773Z",
