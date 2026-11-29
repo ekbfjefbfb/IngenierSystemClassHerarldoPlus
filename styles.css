@@ -625,6 +625,13 @@ kbd{font-family:var(--mono);font-size:10px;color:var(--muted);background:var(--s
 .modal-body{margin-bottom:18px}
 .modal-foot{display:flex;gap:9px;justify-content:flex-end}
 .modal-foot .btn{min-width:110px}
+.session-actions{display:flex;flex-direction:column;gap:8px;width:100%}
+.session-actions .btn{width:100%;min-width:0;justify-content:center}
+.session-summary{display:flex;align-items:center;gap:11px;margin-bottom:14px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.session-summary>div{display:flex;flex-direction:column;line-height:1.35}
+.session-summary strong{font-size:13px;color:var(--ink-deep)}
+.session-summary small{font-size:10.5px;color:var(--muted);text-transform:capitalize}
+.session-danger{color:var(--red)!important}
 .modal-list{display:flex;flex-direction:column;gap:7px;max-height:320px;overflow:auto}
 .modal-list .client-row{border:1px solid var(--line)}
 .pay-confirm{background:var(--surface-2);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}

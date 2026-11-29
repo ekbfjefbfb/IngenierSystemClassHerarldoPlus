@@ -1100,7 +1100,6 @@ function renderCxc() {
   </tr>`).join('') || `<tr class="empty-state-row"><td colspan="8">${emptyState('Sin cuentas', 'No hay registros para el filtro o la búsqueda actuales.', 'cxc', 'Limpiar filtros')}</td></tr>`;
   const events = state.collectionEvents.slice(0,6);
   $('#collectionPanel').innerHTML = `<div class="cp-head"><h3>Cobranza automatizada</h3><span class="badge ${events.some(e=>e.status==='pending')?'promo':'ok'}">${events.filter(e=>e.status==='pending').length} pendientes</span></div><div class="collection-events">${events.length?events.map(e=>`<div class="collection-event"><b>${e.client_name}</b><small>${e.detail}</small><small>${e.scheduled_at} · ${e.status}</small></div>`).join(''):'<div class="empty-state"><b>Sin recordatorios</b><span>Las facturas vencidas generan eventos automáticos.</span></div>'}</div>`;
-  $('#navMoraDot').style.display = overdue > 0 ? '' : 'none';
 }
 $('#cxcTabs').addEventListener('click', e => {
   const t = e.target.closest('[data-tab]'); if (!t) return;
@@ -1384,30 +1383,31 @@ $('#helpBtn').addEventListener('click', () => modal({
   </div>`,
   foot:'<button class="btn btn-primary" data-close>Entendido</button>'
 }));
-$('#notifyBtn').addEventListener('click', () => modal({
-  title:'Alertas del sistema', sub:'3 notificaciones pendientes',
-  body:`<div class="modal-list">
-    <div class="cd-alert" style="margin:0"><svg class="ico"><use href="#i-alert"/></svg><span><b>Cartera vencida</b><br>2 clientes superan los 20 días de mora.</span></div>
-    <div class="cd-alert" style="margin:0;background:var(--neutral-soft);border-color:#D8C9B6;color:#6A4A34"><svg class="ico"><use href="#i-calendar"/></svg><span><b>CAI por vencer</b><br>Rango fiscal vigente hasta el 30/11/2026.</span></div>
-    <div class="cd-alert" style="margin:0;background:var(--amber-soft)"><svg class="ico"><use href="#i-box"/></svg><span><b>Stock bajo</b><br>4 productos requieren reposición.</span></div>
-  </div>`, foot:'<button class="btn btn-primary" data-close>Entendido</button>'
-}));
 $('#userMini').addEventListener('click', () => {
   const user = state.user || { name:'Invitado', role:'—' };
   const canAudit = ['admin','gerente'].includes(user.role);
-  const foot = `${(user.role === 'admin' || !API_ON) ? '<button class="btn btn-ghost" id="resetDemo" style="color:var(--red)">Reiniciar datos</button>' : ''}${canAudit ? '<button class="btn btn-ghost" id="auditBtn">Bitácora</button>' : ''}<button class="btn btn-ghost" data-close>Cancelar</button><button class="btn btn-soft" id="logoutBtn">Cerrar sesión</button>`;
+  const foot = `<div class="session-actions">
+      <button class="btn btn-primary btn-block" id="logoutBtn"><svg class="ico"><use href="#i-logout"/></svg>Cerrar sesión</button>
+      ${canAudit ? '<button class="btn btn-soft btn-block" id="auditBtn">Ver bitácora</button>' : ''}
+      ${(user.role === 'admin' || !API_ON) ? '<button class="btn btn-ghost btn-block session-danger" id="resetDemo">Reiniciar datos demo</button>' : ''}
+    </div>`;
   modal({
-    title:'Sesión activa', sub:user.name + ' · ' + user.role + ' · Caja 01',
-    body:`<div class="receipt-mini"><div class="r-row"><span>Rol</span><b>${user.role}</b></div><div class="r-row"><span>Turno</span><b>${state.shift ? state.shift.id : 'Cerrado'}</b></div><div class="r-row"><span>Permisos</span><b>${(roleAccess[user.role] || []).join(', ')}</b></div></div>`,
+    title:'Tu sesión', sub:'Caja 01 · Terminal activa',
+    body:`<div class="session-summary"><span class="avatar">${initials(user.name)}</span><div><strong>${user.name}</strong><small>${user.role} · Caja 01</small></div></div>
+      <div class="receipt-mini"><div class="r-row"><span>Turno</span><b>${state.shift ? state.shift.id : 'Cerrado'}</b></div><div class="r-row"><span>Acceso</span><b>${(roleAccess[user.role] || []).join(', ')}</b></div></div>`,
     foot,
     onMount(root) {
       $('#logoutBtn',root).addEventListener('click',async ()=>{
-        closeModal();
+        const button = $('#logoutBtn',root);
+        button.disabled = true; button.textContent = 'Cerrando sesión…';
         try { if (useApi && state.token) await api('/api/logout','POST',{}); } catch (_) {}
         state.token = null; state.user = null; state.shift = null;
+        state.cart = []; state.client = null; state.lastSale = null;
         try { sessionStorage.removeItem('coagro_token'); } catch (_) {}
+        $('#loginPass').value = '';
+        renderOpeningDenoms();
         $('#shiftState').textContent = 'Turno cerrado'; $('#shiftMeta').textContent = 'Caja 01 · Catacamas'; $('.shift-mini').classList.add('closed');
-        navTo('login'); toast('Sesión cerrada');
+        closeModal(); navTo('login'); toast('Sesión cerrada');
       });
       if ($('#resetDemo',root)) $('#resetDemo',root).addEventListener('click',()=>confirmDialog('Reiniciar datos de demostración','Se restaurará la semilla original de la base de datos (o el modo local).',async ()=>{
         try { if (useApi) await api('/api/reset','POST'); else localStorage.removeItem(STORE_KEY); }
