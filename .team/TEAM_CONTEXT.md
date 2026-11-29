@@ -1,9 +1,9 @@
 # JET, Contexto compartido del equipo
 
 > Archivo generado automáticamente por JET. No lo edites a mano.
-> Proyecto: **IngenierSystemClassHerarldoPlus**  Actualizado: `2026-11-29T04:32:07.532479639+00:00`
+> Proyecto: **IngenierSystemClassHerarldoPlus**  Actualizado: `2026-11-29T04:56:17.990812370+00:00`
 
-**Resumen:** 1 abiertas, 1 en curso, 1 bloqueadas, 19 completadas, 1 personas
+**Resumen:** 1 abiertas, 1 en curso, 1 bloqueadas, 20 completadas, 1 personas
 
 ## Reglas obligatorias para agentes de IA
 
@@ -33,7 +33,7 @@
 - **JET-9DQWPF**  Publicar acceso demo en GitHub — `Pendiente`  rama `main`
   - Contexto: El acceso sin PIN quedó implementado y commiteado en main como 8c2f40d; main está 5 commits adelante de origin/main y gh-pages conserva una versión anterior. Bloqueo externo: gh auth status informa que no hay sesión; el intento de dispositivo venció y git push origin main agotó el tiempo incluso sin helper de credenciales. Al autenticar, ejecutar git push origin main, después git subtree push --prefix=prototipo orig…
   - Prioridad: Alta
-  - Último avance: ekbfjefbfb — Publicación a9239bd: main y gh-pages f2a3161 actualizados con app.js?v=5, service worker v6 y menú lateral corregido. Pages build f2a3161 en curso.
+  - Último avance: ekbfjefbfb — Publicación 2bb79df: main y gh-pages 6c9e291 actualizados con menú desplegable de usuario, sidebar pulido, app.js?v=6 y service worker v7. Pages build 6c9e291 en curso.
 
 ## Bloqueos de archivos y ramas
 
@@ -44,6 +44,8 @@
 
 ## Completadas recientemente
 
+- **JET-X7828Z**  Pulir sidebar y usar menú de usuario  completada por ekbfjefbfb  rama `main`  commit `2bb79df`
+  - Resultado: Resultado: sidebar más claro y ordenado, tipo de usuario en menú desplegable y sin desenfoque. Pruebas: cinco roles con menú OK, smoke 0 errores, menú lateral móvil OK, filtros de blur none, service worker v7 OK, sintaxis y diff check OK. Push main 2bb79df y gh-pages 6c9e291 com…
 - **JET-KDA64N**  Corregir menú lateral móvil y capas UI  completada por ekbfjefbfb  rama `main`  commit `a9239bd`
   - Resultado: Resultado: menú lateral móvil abre y cierra correctamente; el scrim ya no tapa el sidebar; cierre por botón, outside, navegación y Escape. Pruebas: 390 px con capas 60/50/70, toggle y navegación OK; smoke 0 errores; service worker v6 OK; sintaxis y diff check OK. Push main a9239…
 - **JET-LV4DP3**  Corregir cierre de sesión vertical y limpiar UI  completada por ekbfjefbfb  rama `main`  commit `f286e7d`
@@ -72,8 +74,6 @@
   - Resultado: Completado. Login real con PBKDF2 120000 iteraciones, migración de hash legacy, sesiones de 8 h en SQLite, token en sessionStorage, roles cajero/vendedor/creditos/gerente/admin, navegación y endpoints autorizados por rol, bitácora de login/logout/estado/turno/venta y visor de au…
 - **JET-RJWY8F**  Persistir turnos, ventas, detalles y facturas en SQLite  completada por ekbfjefbfb  rama `main`  commit `47ca361`
   - Resultado: Completado. SQLite ahora persiste users, sessions, audit_log, shifts, sales, sale_items, sale_tenders, invoices, talonarios, promotions, evaluaciones y cobranza. API transaccional de turno y venta con validación, stock, ISV, pagos, factura, CxC y rollback. Front-end abre/restaur…
-- **JET-LTYA4A**  Auditar consigna y generar PDF de defensa  completada por ekbfjefbfb  rama `main`  commit `82bef43`
-  - Resultado: Completado. Auditoría contra PDF oficial, DOCX y código: 10/14 RF, 3/8 RNF, 3/7 tablas persistentes; entregables y rúbrica evaluados. Creadas 8 tareas pendientes JET-RJWY8F, JET-P9VNP9, JET-5THMMC, JET-N8HGZE, JET-WGW2DY, JET-N2T8HD, JET-RZNGXE y JET-TVD6WK. PDF de 23 páginas co…
 
 ## Conversación reciente
 
