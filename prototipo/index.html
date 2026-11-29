@@ -54,7 +54,7 @@
   <!-- ======================= SIDEBAR (DESKTOP) ======================= -->
   <aside class="sidebar" id="sidebar">
     <div class="brand">
-      <div class="brand-mark">C<span>.</span></div>
+      <div class="brand-mark">C</div>
       <div class="brand-text"><strong>COAGRO</strong><small>Sistema comercial · Olancho</small></div>
     </div>
 
@@ -68,7 +68,7 @@
       </nav>
       <p class="side-label">GESTIÓN</p>
       <nav class="side-nav" aria-label="Navegación de gestión">
-        <button class="nav-item" data-go="cxc"><svg class="ico"><use href="#i-wallet"/></svg><span>Cuentas por cobrar</span><span class="nav-dot" id="navMoraDot"></span></button>
+        <button class="nav-item" data-go="cxc"><svg class="ico"><use href="#i-wallet"/></svg><span>Cuentas por cobrar</span></button>
         <button class="nav-item" data-go="cierre"><svg class="ico"><use href="#i-cash"/></svg><span>Caja y cierres</span></button>
         <button class="nav-item" data-go="dashboard"><svg class="ico"><use href="#i-chart"/></svg><span>Reportes</span></button>
       </nav>
@@ -76,7 +76,6 @@
 
     <div class="side-foot">
       <div class="shift-mini">
-        <span class="pulse-dot"></span>
         <div><strong id="shiftState">Turno cerrado</strong><small id="shiftMeta">Caja 01 · Catacamas</small></div>
       </div>
       <button class="user-mini" id="userMini">
@@ -95,9 +94,8 @@
       <div class="top-actions">
         <span class="api-chip" id="apiChip" aria-live="polite">Comprobando…</span>
         <button class="btn btn-soft top-shift-close" id="topCloseShift" hidden aria-label="Cerrar turno"><svg class="ico"><use href="#i-lock"/></svg><span>Cerrar turno</span></button>
-        <span class="branch-chip"><span class="branch-dot"></span> Catacamas · Matriz</span>
+        <span class="branch-chip">Catacamas · Matriz</span>
         <button class="icon-btn" id="helpBtn" aria-label="Ayuda rápida"><svg class="ico"><use href="#i-help"/></svg></button>
-        <button class="icon-btn notify" id="notifyBtn" aria-label="Notificaciones"><svg class="ico"><use href="#i-bell"/></svg><span class="badge" id="notifyBadge">3</span></button>
         <span class="clock" id="liveClock">--:--</span>
         <span class="avatar avatar-top">AC</span>
       </div>
@@ -112,7 +110,7 @@
             <div class="art-grid"></div>
             <div class="art-orb art-orb-1"></div><div class="art-orb art-orb-2"></div>
             <div class="art-content">
-              <div class="art-brand"><span class="brand-mark small">C<span>.</span></span><strong>COAGRO</strong></div>
+              <div class="art-brand"><span class="brand-mark small">C</span><strong>COAGRO</strong></div>
               <h1>Vender más rápido.<br><em>Cobrar con confianza.</em></h1>
               <p>Punto de venta, facturación fiscal SAR y fidelización en una sola operación. Diseñado para el mostrador de Catacamas.</p>
               <div class="art-stats">
@@ -156,8 +154,7 @@
                 <button class="btn btn-primary btn-block ripple" type="submit" id="loginSubmit" disabled><span>Ingresar</span><svg class="ico"><use href="#i-chev"/></svg></button>
               </form>
 
-              <div class="terminal-note"><svg class="ico"><use href="#i-scan"/></svg><span>Terminal asignada <strong>Caja 01</strong> · validada</span><span class="ok-dot"></span></div>
-              <p class="demo-hint">Demo: seleccione Cajero o Admin · cualquier clave abre</p>
+
             </div>
 
             <div class="login-card" id="openingCard" hidden>
@@ -183,7 +180,7 @@
       <section class="screen" data-screen="pos">
         <div class="page-head">
           <div><span class="eyebrow">MÓDULO 01 · TPS</span><h1>Punto de venta</h1><p>Búsqueda predictiva, cálculo fiscal automático y cobro en un solo flujo.</p></div>
-          <div class="head-actions"><span class="pill pill-live"><span class="pulse-dot"></span> Turno activo</span><button class="btn btn-soft" id="posScanTop"><svg class="ico"><use href="#i-scan"/></svg> Escanear</button></div>
+          <div class="head-actions"><span class="pill pill-live">Turno activo</span><button class="btn btn-soft" id="posScanTop"><svg class="ico"><use href="#i-scan"/></svg> Escanear</button></div>
         </div>
 
         <div class="pos-grid">
@@ -342,7 +339,7 @@
       <section class="screen" data-screen="cierre">
         <div class="page-head">
           <div><span class="eyebrow">MÓDULO 01 · ARQUEO CIEGO</span><h1>Cierre de turno</h1><p>El cajero cuenta el efectivo físico sin ver el saldo teórico del sistema.</p></div>
-          <span class="pill pill-live"><span class="pulse-dot"></span> Turno T-00428 activo</span>
+          <span class="pill pill-live">Turno activo</span>
         </div>
         <div class="closing-grid">
           <div class="panel blind-panel">
@@ -399,6 +396,6 @@
 <div class="toast-root" id="toastRoot" aria-live="polite"></div>
 <div class="scan-line" id="scanLine"><div class="scan-bar"></div><span>Leyendo código de barras…</span></div>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
-const CACHE = 'coagro-shell-v4';
-const SHELL = ['/', '/index.html', '/styles.css', '/app.js?v=3', '/favicon.svg', '/manifest.webmanifest'];
+const CACHE = 'coagro-shell-v5';
+const SHELL = ['/', '/index.html', '/styles.css', '/app.js?v=4', '/favicon.svg', '/manifest.webmanifest'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));

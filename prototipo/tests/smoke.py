@@ -27,6 +27,7 @@ with sync_playwright() as p:
     page.goto(BASE)
     page.wait_for_timeout(300)
     assert page.locator("#loginRoles .chip").count() == 5
+    assert page.locator(".terminal-note, .demo-hint, #notifyBadge").count() == 0
 
     login(page, "1001", "cualquier-clave")
     page.wait_for_timeout(200)
@@ -60,7 +61,14 @@ with sync_playwright() as p:
     page.wait_for_timeout(200)
     assert page.locator('[data-screen="cxc"]').get_attribute("class").find("active") >= 0
     assert page.locator('.side-nav [data-go="pos"]').is_hidden()
-    print("rol créditos sin acceso a POS: OK")
+    page.click("#userMini")
+    assert page.locator(".session-actions").is_visible()
+    logout_box = page.locator("#logoutBtn").bounding_box()
+    assert logout_box and logout_box["width"] > 200
+    page.click("#logoutBtn")
+    page.wait_for_selector('[data-screen="login"].active', timeout=10000)
+    assert page.locator("#loginCard").is_visible()
+    print("rol créditos sin POS + cierre de sesión vertical: OK")
 
     mobile = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
     mobile.on("pageerror", lambda e: errors.append(str(e)))
