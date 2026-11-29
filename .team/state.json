@@ -3,7 +3,7 @@
   "project": "IngenierSystemClassHerarldoPlus",
   "project_id": "github:ekbfjefbfb/ingeniersystemclassherarldoplus",
   "created_at": "2026-11-25T22:10:33.400822812Z",
-  "updated_at": "2026-11-29T05:40:50.855660014Z",
+  "updated_at": "2026-11-29T06:56:32.629947168Z",
   "developers": {
     "ekbfjefbfb": {
       "id": "ekbfjefbfb",
@@ -230,8 +230,8 @@
     "JET-9DQWPF": {
       "id": "JET-9DQWPF",
       "title": "Publicar acceso demo en GitHub",
-      "context": "El acceso sin PIN quedó implementado y commiteado en main como 8c2f40d; main está 5 commits adelante de origin/main y gh-pages conserva una versión anterior. Bloqueo externo: gh auth status informa que no hay sesión; el intento de dispositivo venció y git push origin main agotó el tiempo incluso sin helper de credenciales. Al autenticar, ejecutar git push origin main, después git subtree push --prefix=prototipo origin gh-pages y verificar en https://ekbfjefbfb.github.io/IngenierSystemClassHerarldoPlus/ que el login acepte cualquier clave y que el service worker v2 cargue el app.js nuevo. No usar force.",
-      "status": "open",
+      "context": "Publicar el prototipo final en GitHub: push de main y gh-pages, verificar que la URL pública cargue el login por rol, el sidebar premium, app.js?v=7 y service worker v8. La autenticación de GitHub ya está resuelta.",
+      "status": "done",
       "priority": "high",
       "assignee_id": "ekbfjefbfb",
       "assignee_name": "ekbfjefbfb",
@@ -240,7 +240,12 @@
       "branch": "main",
       "files": [],
       "created_at": "2026-11-28T23:32:46.774257614Z",
-      "updated_at": "2026-11-29T05:40:50.855630775Z",
+      "updated_at": "2026-11-29T06:56:32.629902273Z",
+      "completed_at": "2026-11-29T06:56:32.629902273Z",
+      "completed_by_id": "ekbfjefbfb",
+      "completed_by_name": "ekbfjefbfb",
+      "completed_branch": "main",
+      "commit": "86d39e3",
       "agent": "opencode",
       "archived": false,
       "notes": [
@@ -306,6 +311,20 @@
           "author_name": "ekbfjefbfb",
           "body": "Publicación 86d39e3: main y gh-pages 99b89ba actualizados con sidebar premium, app.js?v=7 y service worker v8. Pages build 99b89ba en curso.",
           "created_at": "2026-11-29T05:40:50.855630775Z"
+        },
+        {
+          "id": "b890d924-cade-40f5-84d7-ee858711f710",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Verificación final completada: GitHub Pages build 99b89ba estado built. URL pública responde 200 y contiene Tipo de usuario, app.js?v=7 y service worker v8. main y gh-pages sincronizados; working tree limpio.",
+          "created_at": "2026-11-29T06:56:32.564988120Z"
+        },
+        {
+          "id": "0b7a0165-01e1-4707-bb70-c203e8541d77",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Resultado: prototipo final publicado y verificado en https://ekbfjefbfb.github.io/IngenierSystemClassHerarldoPlus/. GitHub Pages build 99b89ba completado; index, app.js?v=7 y sw v8 responden 200 con el contenido correcto. Push main 86d39e3 y gh-pages 99b89ba; working tree limpio.",
+          "created_at": "2026-11-29T06:56:32.629902273Z"
         }
       ]
     },
@@ -1162,6 +1181,33 @@
     }
   },
   "events": [
+    {
+      "id": "1fe6a346-2ab6-428a-bd2a-ab674cf0636b",
+      "at": "2026-11-29T06:56:32.629902273Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_completed",
+      "task_id": "JET-9DQWPF",
+      "message": "completó «Publicar acceso demo en GitHub», rama main, commit 86d39e3"
+    },
+    {
+      "id": "48e73f8d-1a44-4959-8caf-78cda6658c92",
+      "at": "2026-11-29T06:56:32.564988120Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-9DQWPF",
+      "message": "avanzó «Publicar acceso demo en GitHub»: Verificación final completada: GitHub Pages build 99b89ba estado built. URL pública responde 200 y contiene Tipo de usuario, app.js?v=7 y service worker v8. main y gh-pages sincronizados; working tree limpio."
+    },
+    {
+      "id": "c23c62f6-7fe9-44a3-b0fd-98f88a00be9d",
+      "at": "2026-11-29T06:56:32.498734676Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "system",
+      "task_id": "JET-9DQWPF",
+      "message": "editó «Publicar acceso demo en GitHub»"
+    },
     {
       "id": "7c2f9d7e-7bb4-47c1-8ce9-a06388a55471",
       "at": "2026-11-29T05:40:50.855630775Z",

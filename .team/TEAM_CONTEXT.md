@@ -1,9 +1,9 @@
 # JET, Contexto compartido del equipo
 
 > Archivo generado automáticamente por JET. No lo edites a mano.
-> Proyecto: **IngenierSystemClassHerarldoPlus**  Actualizado: `2026-11-29T05:40:50.855660014+00:00`
+> Proyecto: **IngenierSystemClassHerarldoPlus**  Actualizado: `2026-11-29T06:56:32.629947168+00:00`
 
-**Resumen:** 1 abiertas, 1 en curso, 1 bloqueadas, 21 completadas, 1 personas
+**Resumen:** 0 abiertas, 1 en curso, 1 bloqueadas, 22 completadas, 1 personas
 
 ## Reglas obligatorias para agentes de IA
 
@@ -30,10 +30,6 @@
   - Prioridad: Alta
   - Archivos sensibles: README.md, UNIVERSIDAD CRISTIANA EVANGÉLICA NUEVO MILENIO(1).docx, docs
   - Último avance: ekbfjefbfb — puedes en si mejorar
-- **JET-9DQWPF**  Publicar acceso demo en GitHub — `Pendiente`  rama `main`
-  - Contexto: El acceso sin PIN quedó implementado y commiteado en main como 8c2f40d; main está 5 commits adelante de origin/main y gh-pages conserva una versión anterior. Bloqueo externo: gh auth status informa que no hay sesión; el intento de dispositivo venció y git push origin main agotó el tiempo incluso sin helper de credenciales. Al autenticar, ejecutar git push origin main, después git subtree push --prefix=prototipo orig…
-  - Prioridad: Alta
-  - Último avance: ekbfjefbfb — Publicación 86d39e3: main y gh-pages 99b89ba actualizados con sidebar premium, app.js?v=7 y service worker v8. Pages build 99b89ba en curso.
 
 ## Bloqueos de archivos y ramas
 
@@ -44,6 +40,8 @@
 
 ## Completadas recientemente
 
+- **JET-9DQWPF**  Publicar acceso demo en GitHub  completada por ekbfjefbfb  rama `main`  commit `86d39e3`
+  - Resultado: Resultado: prototipo final publicado y verificado en https://ekbfjefbfb.github.io/IngenierSystemClassHerarldoPlus/. GitHub Pages build 99b89ba completado; index, app.js?v=7 y sw v8 responden 200 con el contenido correcto. Push main 86d39e3 y gh-pages 99b89ba; working tree limpio.
 - **JET-TE3NR9**  Dar acabado premium al sidebar  completada por ekbfjefbfb  rama `main`  commit `86d39e3`
   - Resultado: Resultado: sidebar con acabado premium, nítido y minimalista; cierre interno y microinteracciones funcionales. Pruebas: smoke 0 errores, menú móvil 390, botón interno, toggle, navegación y service worker v8 OK; sintaxis y diff check OK. Push main 86d39e3 y gh-pages 99b89ba compl…
 - **JET-X7828Z**  Pulir sidebar y usar menú de usuario  completada por ekbfjefbfb  rama `main`  commit `2bb79df`
@@ -72,8 +70,6 @@
   - Resultado: Completado. Endpoint /api/dashboard calcula brutas, descuentos, netas, ticket, margen por línea/categoría, series y top 10 desde ventas persistentes. UI muestra netas con desglose de brutas/descuentos, ticket, margen y card de rentabilidad por categoría; filtro hoy/7d/mes. Verif…
 - **JET-N8HGZE**  Implementar promociones temporales, combos y descuentos por vendedor  completada por ekbfjefbfb  rama `main`  commit `a1c0278`
   - Resultado: Completado. Promociones persistentes con tipo porcentaje/monto/combo, vigencia, producto y estado. POS y servidor aplican la misma promoción. Límite de descuento por vendedor persistente y validado en UI/API. Verificado: Aceite 5% 87.40 base; Frijol 2x125 subtotal 125; promoción…
-- **JET-P9VNP9**  Implementar autenticación, roles y trazabilidad real  completada por ekbfjefbfb  rama `main`  commit `26e4c72`
-  - Resultado: Completado. Login real con PBKDF2 120000 iteraciones, migración de hash legacy, sesiones de 8 h en SQLite, token en sessionStorage, roles cajero/vendedor/creditos/gerente/admin, navegación y endpoints autorizados por rol, bitácora de login/logout/estado/turno/venta y visor de au…
 
 ## Conversación reciente
 
