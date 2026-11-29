@@ -3,7 +3,7 @@
   "project": "IngenierSystemClassHerarldoPlus",
   "project_id": "github:ekbfjefbfb/ingeniersystemclassherarldoplus",
   "created_at": "2026-11-25T22:10:33.400822812Z",
-  "updated_at": "2026-11-29T04:05:37.950126780Z",
+  "updated_at": "2026-11-29T04:13:08.899285486Z",
   "developers": {
     "ekbfjefbfb": {
       "id": "ekbfjefbfb",
@@ -240,7 +240,7 @@
       "branch": "main",
       "files": [],
       "created_at": "2026-11-28T23:32:46.774257614Z",
-      "updated_at": "2026-11-29T04:05:37.950107229Z",
+      "updated_at": "2026-11-29T04:13:08.899200773Z",
       "agent": "opencode",
       "archived": false,
       "notes": [
@@ -271,6 +271,58 @@
           "author_name": "ekbfjefbfb",
           "body": "Push completado tras autenticación: main actualizado a fffeeb5 y gh-pages a 557fa5f. La rama gh-pages ya contiene login por rol, app.js nuevo y service worker v3. GitHub Pages reporta build 557fa5f en estado building; falta verificar la URL pública cuando termine la compilación.",
           "created_at": "2026-11-29T04:05:37.950107229Z"
+        },
+        {
+          "id": "473d34bc-09a2-4245-bcbb-97d0205e6f3d",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Nueva publicación 01ae5d1: main actualizado y gh-pages 4e282bb. La rama contiene los cinco roles visibles, app.js?v=3 y service worker v4. Pages build 4e282bb en curso.",
+          "created_at": "2026-11-29T04:13:08.899200773Z"
+        }
+      ]
+    },
+    "JET-A4XUAY": {
+      "id": "JET-A4XUAY",
+      "title": "Corregir ingreso visible por roles y caché",
+      "context": "El usuario no podía ingresar y pidió que cada tipo de usuario fuera visible. Causa probable: app.js viejo en service worker. Cambiar login a botones visibles de Cajero/Vendedor/Créditos/Gerente/Admin, cargar app.js con query de versión y actualizar service worker a v4. Verificar los cinco roles, botón habilitado, smoke y caché. Archivos: prototipo/index.html, app.js, styles.css, sw.js, tests/smoke.py.",
+      "status": "done",
+      "priority": "urgent",
+      "assignee_id": "ekbfjefbfb",
+      "assignee_name": "ekbfjefbfb",
+      "created_by_id": "ekbfjefbfb",
+      "created_by_name": "ekbfjefbfb",
+      "branch": "main",
+      "files": [
+        "prototipo/app.js",
+        "prototipo/index.html",
+        "prototipo/styles.css",
+        "prototipo/sw.js",
+        "prototipo/tests/smoke.py"
+      ],
+      "created_at": "2026-11-29T04:12:34.043933544Z",
+      "updated_at": "2026-11-29T04:13:08.862954027Z",
+      "started_at": "2026-11-29T04:12:38.774980571Z",
+      "completed_at": "2026-11-29T04:13:08.862954027Z",
+      "completed_by_id": "ekbfjefbfb",
+      "completed_by_name": "ekbfjefbfb",
+      "completed_branch": "main",
+      "commit": "01ae5d1",
+      "agent": "opencode",
+      "archived": false,
+      "notes": [
+        {
+          "id": "95d1b382-57ab-4b1f-9885-698e9430e010",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Corregido: login muestra cinco botones visibles (Cajero, Vendedor, Créditos, Gerente, Admin), app.js se carga con ?v=3 para evitar caché vieja y service worker actualizado a v4. Verificado en Chromium: cinco roles visibles, botón habilitado y acceso correcto para 1001-1005; smoke permanente 0 errores; service worker v4 OK. Commit 01ae5d1 pusheado a main y gh-pages 4e282bb; Pages build en curso.",
+          "created_at": "2026-11-29T04:13:08.824086273Z"
+        },
+        {
+          "id": "769268d2-0f48-41e0-a2b0-a88fd115de76",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Resultado: ingreso por roles visible y funcional, con cache-busting de app.js y service worker v4. Pruebas: cinco roles acceden a su pantalla/espera de apertura correspondiente, botón habilitado, smoke 0 errores, caché v4 OK, sintaxis y diff check OK. Push main 01ae5d1 y gh-pages 4e282bb completado; GitHub Pages compilando.",
+          "created_at": "2026-11-29T04:13:08.862954027Z"
         }
       ]
     },
@@ -902,6 +954,51 @@
     }
   },
   "events": [
+    {
+      "id": "51262aba-de75-40b0-89d0-4c7c46f95d52",
+      "at": "2026-11-29T04:13:08.899200773Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-9DQWPF",
+      "message": "avanzó «Publicar acceso demo en GitHub»: Nueva publicación 01ae5d1: main actualizado y gh-pages 4e282bb. La rama contiene los cinco roles visibles, app.js?v=3 y service worker v4. Pages build 4e282bb en curso."
+    },
+    {
+      "id": "dc099397-94bf-4411-805d-2bb1fce0c91f",
+      "at": "2026-11-29T04:13:08.862954027Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_completed",
+      "task_id": "JET-A4XUAY",
+      "message": "completó «Corregir ingreso visible por roles y caché», rama main, commit 01ae5d1"
+    },
+    {
+      "id": "9765989f-1720-4085-9f84-8c9c257d8535",
+      "at": "2026-11-29T04:13:08.824086273Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-A4XUAY",
+      "message": "avanzó «Corregir ingreso visible por roles y caché»: Corregido: login muestra cinco botones visibles (Cajero, Vendedor, Créditos, Gerente, Admin), app.js se carga con ?v=3 para evitar caché vieja y service worker actualizado a v4. Verificado en Chromium: cinco roles visibles, botón habilitado y acceso correcto para 1001-1005; smoke permanente 0 errores; service worker v4 OK. Commit 01ae5d1 pusheado a main y gh-pages 4e282bb; Pages build en curso."
+    },
+    {
+      "id": "610fb0ea-aec6-49c8-8d07-6df97d212daf",
+      "at": "2026-11-29T04:12:38.774980571Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_taken",
+      "task_id": "JET-A4XUAY",
+      "message": "tomó «Corregir ingreso visible por roles y caché» y comenzó a trabajar"
+    },
+    {
+      "id": "f37681ea-20a0-4356-9616-88670b38c02c",
+      "at": "2026-11-29T04:12:34.043933544Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_created",
+      "task_id": "JET-A4XUAY",
+      "message": "creó «Corregir ingreso visible por roles y caché» para ekbfjefbfb"
+    },
     {
       "id": "cff94d7c-8e06-4fbb-ad76-015020dbfa7b",
       "at": "2026-11-29T04:05:37.950107229Z",

@@ -1,9 +1,9 @@
 # JET, Contexto compartido del equipo
 
 > Archivo generado automáticamente por JET. No lo edites a mano.
-> Proyecto: **IngenierSystemClassHerarldoPlus**  Actualizado: `2026-11-29T04:05:37.950126780+00:00`
+> Proyecto: **IngenierSystemClassHerarldoPlus**  Actualizado: `2026-11-29T04:13:08.899285486+00:00`
 
-**Resumen:** 1 abiertas, 1 en curso, 1 bloqueadas, 16 completadas, 1 personas
+**Resumen:** 1 abiertas, 1 en curso, 1 bloqueadas, 17 completadas, 1 personas
 
 ## Reglas obligatorias para agentes de IA
 
@@ -33,7 +33,7 @@
 - **JET-9DQWPF**  Publicar acceso demo en GitHub — `Pendiente`  rama `main`
   - Contexto: El acceso sin PIN quedó implementado y commiteado en main como 8c2f40d; main está 5 commits adelante de origin/main y gh-pages conserva una versión anterior. Bloqueo externo: gh auth status informa que no hay sesión; el intento de dispositivo venció y git push origin main agotó el tiempo incluso sin helper de credenciales. Al autenticar, ejecutar git push origin main, después git subtree push --prefix=prototipo orig…
   - Prioridad: Alta
-  - Último avance: ekbfjefbfb — Push completado tras autenticación: main actualizado a fffeeb5 y gh-pages a 557fa5f. La rama gh-pages ya contiene login por rol, app.js nuevo y service worker v3. GitHub Pages reporta build 557fa5f en estado building; falta verificar la URL pública cuando termine la compilación.
+  - Último avance: ekbfjefbfb — Nueva publicación 01ae5d1: main actualizado y gh-pages 4e282bb. La rama contiene los cinco roles visibles, app.js?v=3 y service worker v4. Pages build 4e282bb en curso.
 
 ## Bloqueos de archivos y ramas
 
@@ -44,6 +44,8 @@
 
 ## Completadas recientemente
 
+- **JET-A4XUAY**  Corregir ingreso visible por roles y caché  completada por ekbfjefbfb  rama `main`  commit `01ae5d1`
+  - Resultado: Resultado: ingreso por roles visible y funcional, con cache-busting de app.js y service worker v4. Pruebas: cinco roles acceden a su pantalla/espera de apertura correspondiente, botón habilitado, smoke 0 errores, caché v4 OK, sintaxis y diff check OK. Push main 01ae5d1 y gh-page…
 - **JET-JQQ8QP**  Revalidar prototipo real contra rúbrica oficial  completada por ekbfjefbfb  rama `main`  commit `fffeeb5`
   - Resultado: Resultado: prototipo real revalidado y corregido contra la rúbrica oficial. Login por tipo de usuario, historial de compras persistente, pagos combinados completos, dashboard con rentabilidad real por cliente, seguridad de bitácora y manual breve. Pruebas: API+Chromium independi…
 - **JET-WZTXPV**  Acceso demo sin PIN obligatorio  completada por ekbfjefbfb  rama `main`  commit `8c2f40d`
@@ -72,8 +74,6 @@
   - Resultado: Completado y validado. Leídos los 18 agentes y aplicado lo procedente a web; agentes geoespaciales marcados no aplicables. Auditoría por 8 pantallas y secciones en UIUX_AUDIT.md. Corregidos overflow móvil, targets WCAG 2.2, contraste AA, credencial demo, foco, ayuda, confirmacio…
 - **JET-LPSNR9**  Aligerar rendimiento y densidad visual de la interfaz  completada por ekbfjefbfb  rama `main`  commit `ea33582`
   - Resultado: Completado y validado. Catálogo progresivo de 8, búsquedas con debounce y sin acentos, dashboard cacheado, renders ocultos eliminados, animaciones/sombras reducidas y blur retirado en móvil. Métricas: dashboard 55→36-38 layouts y 0.316→0.267-0.273 s; repetido 0.141 s/3 layouts; …
-- **JET-WP7RDV**  Pulido final de producción y accesibilidad  completada por ekbfjefbfb  rama `main`  commit `53bc88b`
-  - Resultado: Completado y validado. Pulido de producción: favicon y metadatos, ARIA, arranque seguro, timeout/aborto API, CSP y Permissions-Policy, límite de cuerpo, hover táctil y contraste preferido. Pruebas: 4 suites Chromium 0 errores, /health 200, favicon 200, ciclo mouse login-abrir-ce…
 
 ## Conversación reciente
 
