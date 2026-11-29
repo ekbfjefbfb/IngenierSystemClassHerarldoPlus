@@ -61,7 +61,7 @@
     <div class="side-scroll">
       <p class="side-label">OPERACIÓN</p>
       <nav class="side-nav" aria-label="Navegación principal">
-        <button class="nav-item" data-go="pos"><svg class="ico"><use href="#i-grid"/></svg><span>Punto de venta</span><kbd>/</kbd></button>
+        <button class="nav-item" data-go="pos"><svg class="ico"><use href="#i-grid"/></svg><span>Punto de venta</span></button>
         <button class="nav-item" data-go="clientes"><svg class="ico"><use href="#i-users"/></svg><span>Clientes y crédito</span></button>
         <button class="nav-item" data-go="factura"><svg class="ico"><use href="#i-receipt"/></svg><span>Facturación SAR</span></button>
         <button class="nav-item" data-go="productos"><svg class="ico"><use href="#i-box"/></svg><span>Productos y precios</span></button>
@@ -78,10 +78,10 @@
       <div class="shift-mini">
         <div><strong id="shiftState">Turno cerrado</strong><small id="shiftMeta">Caja 01 · Catacamas</small></div>
       </div>
-      <button class="user-mini" id="userMini">
+      <button class="user-mini" id="userMini" aria-haspopup="dialog">
         <span class="avatar">AC</span>
         <span class="user-mini-text"><strong id="userMiniName">Alberto C.</strong><small id="userMiniRole">Cajero · Terminal 01</small></span>
-        <svg class="ico"><use href="#i-more"/></svg>
+        <svg class="ico"><use href="#i-chev"/></svg>
       </button>
     </div>
   </aside>
@@ -131,17 +131,17 @@
               </div>
 
               <form id="loginForm" novalidate>
-                <div class="field">
+                <label class="field">
                   <span>Tipo de usuario</span>
-                  <div class="chips login-chips" id="loginRoles" role="radiogroup" aria-label="Seleccione su tipo de usuario">
-                    <button type="button" class="chip active" data-login-role="1001" aria-pressed="true">Cajero</button>
-                    <button type="button" class="chip" data-login-role="1002" aria-pressed="false">Vendedor</button>
-                    <button type="button" class="chip" data-login-role="1003" aria-pressed="false">Créditos</button>
-                    <button type="button" class="chip" data-login-role="1004" aria-pressed="false">Gerente</button>
-                    <button type="button" class="chip" data-login-role="1005" aria-pressed="false">Admin</button>
-                  </div>
+                  <select id="loginRole" class="select login-role-select" aria-label="Seleccione su tipo de usuario">
+                    <option value="1001">Cajero</option>
+                    <option value="1002">Vendedor</option>
+                    <option value="1003">Créditos</option>
+                    <option value="1004">Gerente</option>
+                    <option value="1005">Administrador</option>
+                  </select>
                   <small class="field-error" id="userError"></small>
-                </div>
+                </label>
                 <label class="field">
                   <span>PIN o clave</span>
                   <div class="input-wrap"><svg class="ico"><use href="#i-lock"/></svg><input id="loginPass" type="password" autocomplete="off" placeholder="Cualquier clave en modo demo"><button type="button" class="in-btn" id="togglePass" aria-label="Mostrar clave"><svg class="ico"><use href="#i-eye"/></svg></button></div>
@@ -396,6 +396,6 @@
 <div class="toast-root" id="toastRoot" aria-live="polite"></div>
 <div class="scan-line" id="scanLine"><div class="scan-bar"></div><span>Leyendo código de barras…</span></div>
 
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>
