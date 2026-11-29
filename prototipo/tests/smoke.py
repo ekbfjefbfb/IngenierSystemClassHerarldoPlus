@@ -77,7 +77,19 @@ with sync_playwright() as p:
     mobile.wait_for_timeout(200)
     assert mobile.locator('[data-screen="dashboard"]').get_attribute("class").find("active") >= 0
     assert mobile.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
-    print("rol admin + móvil 390 sin overflow: OK")
+    mobile.click("#menuBtn")
+    assert "open" in mobile.locator("#sidebar").get_attribute("class")
+    assert mobile.locator("#menuBtn").get_attribute("aria-expanded") == "true"
+    mobile.click("#menuBtn")
+    assert "open" not in mobile.locator("#sidebar").get_attribute("class")
+    mobile.click("#menuBtn")
+    mobile.click('.side-nav [data-go="clientes"]')
+    mobile.wait_for_selector('[data-screen="clientes"].active')
+    assert "open" not in mobile.locator("#sidebar").get_attribute("class")
+    mobile.click("#menuBtn")
+    mobile.keyboard.press("Escape")
+    assert "open" not in mobile.locator("#sidebar").get_attribute("class")
+    print("rol admin + móvil 390 + menú lateral abre/cierra: OK")
 
     browser.close()
 
