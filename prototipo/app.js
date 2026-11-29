@@ -69,7 +69,7 @@ const sellers = [
 
 /* ------------------------------------------------------------------ ESTADO */
 const state = {
-  screen:'login', shift:null, cart:[], client:null, payMethod:'efectivo',
+  screen:'login', loginRole:'1001', shift:null, cart:[], client:null, payMethod:'efectivo',
   user:null, token:null, talonarios:[], promotions:[], sellerLimits:{}, creditEvaluations:[], collectionEvents:[], pendingSales:[], clientHistory:[],
   category:'Todas', productFilter:'', productLimit:8, selectedClient:'C001', cxcTab:'todas',
   cxcFilter:'', promosOnly:false, revealed:false, lastSale:null,
@@ -353,12 +353,22 @@ $('#togglePass').addEventListener('click', () => {
   p.type = p.type === 'password' ? 'text' : 'password';
   $('#togglePass').style.color = p.type === 'text' ? 'var(--accent)' : '';
 });
+$('#loginRoles').addEventListener('click', e => {
+  const role = e.target.closest('[data-login-role]');
+  if (!role) return;
+  state.loginRole = role.dataset.loginRole;
+  $$('#loginRoles .chip').forEach(chip => {
+    const active = chip === role;
+    chip.classList.toggle('active', active);
+    chip.setAttribute('aria-pressed', String(active));
+  });
+});
 $('#loginForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const u = $('#loginRole').value, p = $('#loginPass').value.trim();
+  const u = state.loginRole, p = $('#loginPass').value.trim();
   $('#userError').textContent = !u ? 'Seleccione su tipo de usuario.' : '';
   $('#passError').textContent = '';
-  if (!u) { $('#loginRole').focus(); return; }
+  if (!u) { $('#loginRoles .chip').focus(); return; }
   $('#loginSubmit').disabled = true;
   try {
     if (useApi) {

@@ -133,17 +133,17 @@
               </div>
 
               <form id="loginForm" novalidate>
-                <label class="field">
+                <div class="field">
                   <span>Tipo de usuario</span>
-                  <select id="loginRole" class="select" aria-label="Seleccione su tipo de usuario">
-                    <option value="1001">Cajero</option>
-                    <option value="1002">Vendedor</option>
-                    <option value="1003">Créditos</option>
-                    <option value="1004">Gerente</option>
-                    <option value="1005">Administrador</option>
-                  </select>
+                  <div class="chips login-chips" id="loginRoles" role="radiogroup" aria-label="Seleccione su tipo de usuario">
+                    <button type="button" class="chip active" data-login-role="1001" aria-pressed="true">Cajero</button>
+                    <button type="button" class="chip" data-login-role="1002" aria-pressed="false">Vendedor</button>
+                    <button type="button" class="chip" data-login-role="1003" aria-pressed="false">Créditos</button>
+                    <button type="button" class="chip" data-login-role="1004" aria-pressed="false">Gerente</button>
+                    <button type="button" class="chip" data-login-role="1005" aria-pressed="false">Admin</button>
+                  </div>
                   <small class="field-error" id="userError"></small>
-                </label>
+                </div>
                 <label class="field">
                   <span>PIN o clave</span>
                   <div class="input-wrap"><svg class="ico"><use href="#i-lock"/></svg><input id="loginPass" type="password" autocomplete="off" placeholder="Cualquier clave en modo demo"><button type="button" class="in-btn" id="togglePass" aria-label="Mostrar clave"><svg class="ico"><use href="#i-eye"/></svg></button></div>
@@ -399,6 +399,6 @@
 <div class="toast-root" id="toastRoot" aria-live="polite"></div>
 <div class="scan-line" id="scanLine"><div class="scan-bar"></div><span>Leyendo código de barras…</span></div>
 
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
