@@ -1,9 +1,9 @@
 # JET, Contexto compartido del equipo
 
 > Archivo generado automáticamente por JET. No lo edites a mano.
-> Proyecto: **IngenierSystemClassHerarldoPlus**  Actualizado: `2026-11-29T04:19:09.165714412+00:00`
+> Proyecto: **IngenierSystemClassHerarldoPlus**  Actualizado: `2026-11-29T04:32:07.532479639+00:00`
 
-**Resumen:** 1 abiertas, 1 en curso, 1 bloqueadas, 18 completadas, 1 personas
+**Resumen:** 1 abiertas, 1 en curso, 1 bloqueadas, 19 completadas, 1 personas
 
 ## Reglas obligatorias para agentes de IA
 
@@ -33,7 +33,7 @@
 - **JET-9DQWPF**  Publicar acceso demo en GitHub — `Pendiente`  rama `main`
   - Contexto: El acceso sin PIN quedó implementado y commiteado en main como 8c2f40d; main está 5 commits adelante de origin/main y gh-pages conserva una versión anterior. Bloqueo externo: gh auth status informa que no hay sesión; el intento de dispositivo venció y git push origin main agotó el tiempo incluso sin helper de credenciales. Al autenticar, ejecutar git push origin main, después git subtree push --prefix=prototipo orig…
   - Prioridad: Alta
-  - Último avance: ekbfjefbfb — Publicación f286e7d: main y gh-pages cd5a53b actualizados. La rama contiene app.js?v=4, service worker v5 y el nuevo cierre de sesión vertical. Pages build cd5a53b en curso.
+  - Último avance: ekbfjefbfb — Publicación a9239bd: main y gh-pages f2a3161 actualizados con app.js?v=5, service worker v6 y menú lateral corregido. Pages build f2a3161 en curso.
 
 ## Bloqueos de archivos y ramas
 
@@ -44,6 +44,8 @@
 
 ## Completadas recientemente
 
+- **JET-KDA64N**  Corregir menú lateral móvil y capas UI  completada por ekbfjefbfb  rama `main`  commit `a9239bd`
+  - Resultado: Resultado: menú lateral móvil abre y cierra correctamente; el scrim ya no tapa el sidebar; cierre por botón, outside, navegación y Escape. Pruebas: 390 px con capas 60/50/70, toggle y navegación OK; smoke 0 errores; service worker v6 OK; sintaxis y diff check OK. Push main a9239…
 - **JET-LV4DP3**  Corregir cierre de sesión vertical y limpiar UI  completada por ekbfjefbfb  rama `main`  commit `f286e7d`
   - Resultado: Resultado: cierre de sesión vertical, ancho y funcional para los cinco roles; interfaz simplificada sin puntos ni avisos estáticos innecesarios. Pruebas: logout 1001-1005 OK, token eliminado, smoke permanente 0 errores, móvil 390 sin overflow, service worker v5 OK, sintaxis y di…
 - **JET-A4XUAY**  Corregir ingreso visible por roles y caché  completada por ekbfjefbfb  rama `main`  commit `01ae5d1`
@@ -72,8 +74,6 @@
   - Resultado: Completado. SQLite ahora persiste users, sessions, audit_log, shifts, sales, sale_items, sale_tenders, invoices, talonarios, promotions, evaluaciones y cobranza. API transaccional de turno y venta con validación, stock, ISV, pagos, factura, CxC y rollback. Front-end abre/restaur…
 - **JET-LTYA4A**  Auditar consigna y generar PDF de defensa  completada por ekbfjefbfb  rama `main`  commit `82bef43`
   - Resultado: Completado. Auditoría contra PDF oficial, DOCX y código: 10/14 RF, 3/8 RNF, 3/7 tablas persistentes; entregables y rúbrica evaluados. Creadas 8 tareas pendientes JET-RJWY8F, JET-P9VNP9, JET-5THMMC, JET-N8HGZE, JET-WGW2DY, JET-N2T8HD, JET-RZNGXE y JET-TVD6WK. PDF de 23 páginas co…
-- **JET-8D88LZ**  Auditoría HCI por pantalla y aplicación de los 18 agentes  completada por ekbfjefbfb  rama `main`  commit `e0012ac`
-  - Resultado: Completado y validado. Leídos los 18 agentes y aplicado lo procedente a web; agentes geoespaciales marcados no aplicables. Auditoría por 8 pantallas y secciones en UIUX_AUDIT.md. Corregidos overflow móvil, targets WCAG 2.2, contraste AA, credencial demo, foco, ayuda, confirmacio…
 
 ## Conversación reciente
 

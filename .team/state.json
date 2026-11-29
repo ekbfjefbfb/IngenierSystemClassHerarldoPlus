@@ -3,7 +3,7 @@
   "project": "IngenierSystemClassHerarldoPlus",
   "project_id": "github:ekbfjefbfb/ingeniersystemclassherarldoplus",
   "created_at": "2026-11-25T22:10:33.400822812Z",
-  "updated_at": "2026-11-29T04:19:09.165714412Z",
+  "updated_at": "2026-11-29T04:32:07.532479639Z",
   "developers": {
     "ekbfjefbfb": {
       "id": "ekbfjefbfb",
@@ -240,7 +240,7 @@
       "branch": "main",
       "files": [],
       "created_at": "2026-11-28T23:32:46.774257614Z",
-      "updated_at": "2026-11-29T04:19:09.165635921Z",
+      "updated_at": "2026-11-29T04:32:07.532452899Z",
       "agent": "opencode",
       "archived": false,
       "notes": [
@@ -285,6 +285,13 @@
           "author_name": "ekbfjefbfb",
           "body": "Publicación f286e7d: main y gh-pages cd5a53b actualizados. La rama contiene app.js?v=4, service worker v5 y el nuevo cierre de sesión vertical. Pages build cd5a53b en curso.",
           "created_at": "2026-11-29T04:19:09.165635921Z"
+        },
+        {
+          "id": "cc13bc86-f96d-4f4e-9093-1ecdc4966b9b",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Publicación a9239bd: main y gh-pages f2a3161 actualizados con app.js?v=5, service worker v6 y menú lateral corregido. Pages build f2a3161 en curso.",
+          "created_at": "2026-11-29T04:32:07.532452899Z"
         }
       ]
     },
@@ -386,6 +393,51 @@
           "author_name": "ekbfjefbfb",
           "body": "Resultado: prototipo real revalidado y corregido contra la rúbrica oficial. Login por tipo de usuario, historial de compras persistente, pagos combinados completos, dashboard con rentabilidad real por cliente, seguridad de bitácora y manual breve. Pruebas: API+Chromium independiente OK; smoke permanente login por rol + apertura + pago combinado + factura + historial, créditos sin POS, admin móvil 390, 0 errores; service worker v3 OK; sintaxis y diff check OK. Commit fffeeb5 pusheado a main y gh-pages (557fa5f). GitHub Pages reportó build en curso. Límites: SAR/banco/QR simulados, backend público persistente y Figma/Balsamiq pendientes.",
           "created_at": "2026-11-29T04:05:37.937922981Z"
+        }
+      ]
+    },
+    "JET-KDA64N": {
+      "id": "JET-KDA64N",
+      "title": "Corregir menú lateral móvil y capas UI",
+      "context": "El usuario reportó que el sidebar lateral no funcionaba al presionar el menú. La causa era el scrim con z-index superior al sidebar y el botón solo abría. Corregir capas, toggle abrir/cerrar, cierre por scrim/navegación/Escape, aria-expanded e icono, bloqueo de scroll y caché. Verificar en 390 px y smoke. Archivos: prototipo/index.html, app.js, styles.css, sw.js, tests/smoke.py.",
+      "status": "done",
+      "priority": "urgent",
+      "assignee_id": "ekbfjefbfb",
+      "assignee_name": "ekbfjefbfb",
+      "created_by_id": "ekbfjefbfb",
+      "created_by_name": "ekbfjefbfb",
+      "branch": "main",
+      "files": [
+        "prototipo/app.js",
+        "prototipo/index.html",
+        "prototipo/styles.css",
+        "prototipo/sw.js",
+        "prototipo/tests/smoke.py"
+      ],
+      "created_at": "2026-11-29T04:31:23.080679078Z",
+      "updated_at": "2026-11-29T04:32:07.510602634Z",
+      "started_at": "2026-11-29T04:31:29.065094703Z",
+      "completed_at": "2026-11-29T04:32:07.510602634Z",
+      "completed_by_id": "ekbfjefbfb",
+      "completed_by_name": "ekbfjefbfb",
+      "completed_branch": "main",
+      "commit": "a9239bd",
+      "agent": "opencode",
+      "archived": false,
+      "notes": [
+        {
+          "id": "a503a708-cd1d-4192-9eb8-a8d1b12d5bda",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Corregido: scrim baja a z-index 50, sidebar sube a 60 y topbar a 70; el botón de menú ahora alterna abrir/cerrar, actualiza aria-expanded e icono, bloquea scroll y cierra por scrim, navegación, Escape o usuario. Verificado en 390 px: toggle, clic en navegación, clic fuera, Escape, capas y service worker v6. Smoke permanente 0 errores. Commit a9239bd; main y gh-pages f2a3161 publicados; Pages build en curso.",
+          "created_at": "2026-11-29T04:32:07.493363840Z"
+        },
+        {
+          "id": "33ef71db-c4bb-49ba-825d-4aa284134a44",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Resultado: menú lateral móvil abre y cierra correctamente; el scrim ya no tapa el sidebar; cierre por botón, outside, navegación y Escape. Pruebas: 390 px con capas 60/50/70, toggle y navegación OK; smoke 0 errores; service worker v6 OK; sintaxis y diff check OK. Push main a9239bd y gh-pages f2a3161 completado; GitHub Pages compilando.",
+          "created_at": "2026-11-29T04:32:07.510602634Z"
         }
       ]
     },
@@ -1006,6 +1058,51 @@
     }
   },
   "events": [
+    {
+      "id": "c965eb78-49ee-4434-8824-46ae1e756cbc",
+      "at": "2026-11-29T04:32:07.532452899Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-9DQWPF",
+      "message": "avanzó «Publicar acceso demo en GitHub»: Publicación a9239bd: main y gh-pages f2a3161 actualizados con app.js?v=5, service worker v6 y menú lateral corregido. Pages build f2a3161 en curso."
+    },
+    {
+      "id": "75f4b232-c2be-435e-bbfa-66ea3aaffc9b",
+      "at": "2026-11-29T04:32:07.510602634Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_completed",
+      "task_id": "JET-KDA64N",
+      "message": "completó «Corregir menú lateral móvil y capas UI», rama main, commit a9239bd"
+    },
+    {
+      "id": "41ac9c47-23f7-4403-ba62-fa4711ce8955",
+      "at": "2026-11-29T04:32:07.493363840Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-KDA64N",
+      "message": "avanzó «Corregir menú lateral móvil y capas UI»: Corregido: scrim baja a z-index 50, sidebar sube a 60 y topbar a 70; el botón de menú ahora alterna abrir/cerrar, actualiza aria-expanded e icono, bloquea scroll y cierra por scrim, navegación, Escape o usuario. Verificado en 390 px: toggle, clic en navegación, clic fuera, Escape, capas y service worker v6. Smoke permanente 0 errores. Commit a9239bd; main y gh-pages f2a3161 publicados; Pages build en curso."
+    },
+    {
+      "id": "13c1b843-741b-4f47-87fb-2c54dcbd9ac0",
+      "at": "2026-11-29T04:31:29.065094703Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_taken",
+      "task_id": "JET-KDA64N",
+      "message": "tomó «Corregir menú lateral móvil y capas UI» y comenzó a trabajar"
+    },
+    {
+      "id": "56d5b577-9418-45fc-8e8a-31ed00e9ac9e",
+      "at": "2026-11-29T04:31:23.080679078Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_created",
+      "task_id": "JET-KDA64N",
+      "message": "creó «Corregir menú lateral móvil y capas UI» para ekbfjefbfb"
+    },
     {
       "id": "cfe38580-b7b5-4e5a-9642-6ad240a2d22b",
       "at": "2026-11-29T04:19:09.165635921Z",
