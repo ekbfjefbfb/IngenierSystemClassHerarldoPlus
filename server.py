@@ -578,7 +578,7 @@ def create_sale(con, payload):
                 raise ValueError("Pago excedente no permitido en " + method)
             continue
         if method == "Efectivo" and amount > applied:
-            reference = (reference + " · " if reference else "") + f"Cambio {amount-applied:.2f}"
+            reference = (reference + " " if reference else "") + f"Cambio {amount-applied:.2f}"
         elif amount > applied:
             raise ValueError("Pago excedente no permitido en " + method)
         normalized.append((method, applied, reference))
@@ -781,7 +781,7 @@ def ensure_collections(con, user_id="U003"):
                 continue
             con.execute(
                 "INSERT INTO collection_events(client_id,invoice_id,kind,scheduled_at,status,detail) VALUES (?,?,?,?,?,?)",
-                (client_id, None, "recordatorio", now_iso(), "pending", f"{row['doc']} · Recordatorio por saldo vencido {row['balance']:.2f}"),
+                (client_id, None, "recordatorio", now_iso(), "pending", f"{row['doc']} Recordatorio por saldo vencido {row['balance']:.2f}"),
             )
             created += 1
         if created:
@@ -794,7 +794,7 @@ def process_collections(con, user_id="U003"):
     rows = con.execute("SELECT * FROM collection_events WHERE status='pending'").fetchall()
     with con:
         for row in rows:
-            con.execute("UPDATE collection_events SET status='sent',sent_at=?,detail=? WHERE id=?", (now_iso(), row["detail"] + " · generado automáticamente", row["id"]))
+            con.execute("UPDATE collection_events SET status='sent',sent_at=?,detail=? WHERE id=?", (now_iso(), row["detail"] + " generado automáticamente", row["id"]))
         if rows:
             audit(con, user_id, "send_collections", "collection", None, {"sent":len(rows)})
     return len(rows)

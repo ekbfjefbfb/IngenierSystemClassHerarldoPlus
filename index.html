@@ -150,7 +150,6 @@
                 </label>
                 <div class="form-row">
                   <label class="check"><input type="checkbox" id="remember" checked><span></span> Recordar terminal</label>
-                  <button type="button" class="link-btn" id="forgotBtn">¿Olvidó su PIN?</button>
                 </div>
                 <button class="btn btn-primary btn-block ripple" type="submit" id="loginSubmit" disabled><span>Ingresar</span><svg class="ico"><use href="#i-chev"/></svg></button>
               </form>
@@ -308,11 +307,11 @@
           <button class="btn btn-primary" id="newProductBtn"><svg class="ico"><use href="#i-plus"/></svg> Nuevo producto</button>
         </div>
         <div class="stat-strip" id="productStats"></div>
-        <div class="panel promotion-panel" id="promotionPanel"><div class="card-title"><div><span class="eyebrow">PROMOCIONES Y COMBOS</span><h3>Ofertas por vigencia</h3></div><button class="btn btn-soft" id="newPromotionBtn"><svg class="ico"><use href="#i-plus"/></svg> Nueva promoción</button></div><div id="promotionList" class="promotion-list"></div><div class="seller-limit-box"><span>Límite de descuento de <b id="sellerLimitName">este vendedor</b></span><div class="discount-input"><span>%</span><input id="sellerLimitInput" type="number" min="0" max="100" step="0.5" value="5"></div><button class="btn btn-soft" id="saveSellerLimit">Guardar</button></div></div>
+        <div class="panel promotion-panel" id="promotionPanel"><div class="card-title"><div><span class="eyebrow">PROMOCIONES Y COMBOS</span><h3>Ofertas por vigencia</h3></div><button class="btn btn-soft" id="newPromotionBtn"><svg class="ico"><use href="#i-plus"/></svg> Nueva promoción</button></div><div id="promotionList" class="promotion-list"></div><div class="seller-limit-box"><span>Límite de descuento de <b id="sellerLimitName">este vendedor</b></span><div class="discount-input"><span>%</span><input id="sellerLimitInput" type="number" min="0" max="100" step="0.5" value="5" aria-label="Límite máximo de descuento del vendedor en porcentaje"></div><button class="btn btn-soft" id="saveSellerLimit">Guardar</button></div></div>
         <div class="panel table-panel">
           <div class="table-toolbar">
             <div class="search-field compact"><svg class="ico"><use href="#i-search"/></svg><input id="productTableSearch" placeholder="Buscar producto o código…"></div>
-            <select id="categoryFilter" class="select"><option value="todas">Todas las categorías</option></select>
+            <select id="categoryFilter" class="select" aria-label="Filtrar productos por categoría"><option value="todas">Todas las categorías</option></select>
             <button class="btn btn-soft" id="filterPromos"><svg class="ico"><use href="#i-tag"/></svg> Solo promociones</button>
           </div>
           <div class="table-scroll"><table class="data-table" id="productTable"><thead><tr><th>PRODUCTO</th><th>CATEGORÍA</th><th>MOSTRADOR</th><th>DISTRIBUIDOR</th><th>MAYOR</th><th>STOCK</th><th>PROMOCIÓN</th><th></th></tr></thead><tbody id="productTableBody"></tbody></table></div>
@@ -397,6 +396,6 @@
 <div class="toast-root" id="toastRoot" aria-live="polite"></div>
 <div class="scan-line" id="scanLine"><div class="scan-bar"></div><span>Leyendo código de barras…</span></div>
 
-<script src="app.js?v=9"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

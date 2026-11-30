@@ -386,11 +386,6 @@ $('#loginForm').addEventListener('submit', async e => {
   finally { $('#loginSubmit').disabled = false; }
 });
 $('#backLogin').addEventListener('click', () => { $('#openingCard').hidden = true; $('#loginCard').hidden = false; });
-$('#forgotBtn').addEventListener('click', () => modal({
-  title:'Restablecer PIN', sub:'Demostración del flujo de seguridad',
-  body:'<p style="font-size:12px;color:var(--muted);line-height:1.6;margin:0">El administrador recibe la solicitud y genera un PIN temporal de 4 dígitos para el empleado. (Mock funcional)</p>',
-  foot:'<button class="btn btn-primary" data-close>Enviar solicitud</button>'
-}));
 $('#openShiftBtn').addEventListener('click', async () => {
   const total = updateOpening();
   if (total <= 0) { $('#openingError').textContent = 'Registre un fondo inicial mayor a cero para abrir el turno.'; return; }
