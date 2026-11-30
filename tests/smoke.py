@@ -82,6 +82,15 @@ with sync_playwright() as p:
     assert "open" in mobile.locator("#sidebar").get_attribute("class")
     assert mobile.locator("#menuBtn").get_attribute("aria-expanded") == "true"
     assert mobile.locator("#sideCloseBtn").is_visible()
+    mobile.mouse.move(340, 500)
+    mobile.wait_for_timeout(250)
+    same_button_style = mobile.evaluate("""() => {
+      const menu = getComputedStyle(document.querySelector('#menuBtn'));
+      const close = getComputedStyle(document.querySelector('#sideCloseBtn'));
+      return menu.color === close.color && menu.backgroundColor === close.backgroundColor &&
+        menu.borderColor === close.borderColor && menu.width === close.width && menu.height === close.height;
+    }""")
+    assert same_button_style
     mobile.click("#menuBtn")
     assert "open" not in mobile.locator("#sidebar").get_attribute("class")
     mobile.click("#menuBtn")
