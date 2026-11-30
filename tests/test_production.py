@@ -65,12 +65,27 @@ def test_no_decorative_processing_dots():
         assert dead_dot not in css
 
 
+def test_form_controls_have_accessible_names():
+    html = read("prototipo/index.html")
+    assert 'id="sellerLimitInput"' in html
+    assert 'aria-label="Límite máximo de descuento' in html
+    assert 'id="categoryFilter"' in html
+    assert 'aria-label="Filtrar productos por categoría"' in html
+
+
+def test_fitts_target_scale():
+    css = read("prototipo/styles.css")
+    assert "height:46px;padding:0 15px" in css
+    assert ".icon-btn{width:46px;height:46px" in css
+    assert ".chip{height:44px" in css
+
+
 def test_offline_cache_is_versioned():
     sw = read("prototipo/sw.js")
     html = read("prototipo/index.html")
-    assert "coagro-shell-v10" in sw
-    assert "app.js?v=9" in sw
-    assert "app.js?v=9" in html
+    assert "coagro-shell-v12" in sw
+    assert "app.js?v=11" in sw
+    assert "app.js?v=11" in html
 
 
 def test_production_docs_and_health_endpoint_exist():

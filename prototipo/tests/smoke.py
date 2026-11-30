@@ -18,6 +18,16 @@ def login(page, code="1001", pin="1234"):
     page.fill("#loginPass", pin)
     page.click("#loginSubmit")
 
+SMALL_TARGETS = """() => {
+  const nodes = [...document.querySelectorAll('button, input, select, textarea, a[href], [tabindex]:not([tabindex="-1"])')];
+  return nodes.filter(el => {
+    const s = getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden' || el.disabled) return false;
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && (r.width < 44 || r.height < 44);
+  }).map(el => ({ id: el.id, text: (el.innerText || el.getAttribute('aria-label') || '').trim().slice(0, 30) }));
+}"""
+
 api("/api/reset", "POST")
 
 with sync_playwright() as p:
@@ -73,8 +83,10 @@ with sync_playwright() as p:
     mobile = browser.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
     mobile.on("pageerror", lambda e: errors.append(str(e)))
     mobile.goto(BASE)
+    assert not mobile.evaluate(SMALL_TARGETS)
     login(mobile, "1005")
-    mobile.wait_for_timeout(200)
+    mobile.wait_for_timeout(500)
+    assert not mobile.evaluate(SMALL_TARGETS)
     assert mobile.locator('[data-screen="dashboard"]').get_attribute("class").find("active") >= 0
     assert mobile.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
     assert mobile.evaluate("getComputedStyle(document.querySelector('.topbar')).backdropFilter") == "none"
