@@ -28,22 +28,29 @@ def test_login_uses_single_role_menu():
     assert "#loginUser" not in app
 
 
-def test_sidebar_has_two_working_toggle_controls():
+def test_sidebar_has_one_working_toggle_control():
     html = read("prototipo/index.html")
     app = read("prototipo/app.js")
     assert 'id="menuBtn"' in html
-    assert 'id="sideCloseBtn"' in html
+    assert 'id="sideCloseBtn"' not in html
     assert "function setSidebar(open)" in app
     assert "$('#menuBtn').addEventListener('click'" in app
-    assert "$('#sideCloseBtn').addEventListener('click'" in app
+    assert "$('#sideCloseBtn').addEventListener" not in app
 
 
-def test_toggle_buttons_share_one_visual_style():
+def test_menu_button_uses_inverse_style():
     css = read("prototipo/styles.css")
-    assert ".menu-btn.icon-btn,.side-close.icon-btn{" in css
-    block = css.split(".menu-btn.icon-btn,.side-close.icon-btn{", 1)[1].split("}", 1)[0]
-    for prop in ("background:var(--surface)", "border:1px solid var(--line-strong)", "color:var(--accent)"):
+    assert ".menu-btn.icon-btn{" in css
+    block = css.split(".menu-btn.icon-btn{", 1)[1].split("}", 1)[0]
+    for prop in ("background:var(--ink-deep)", "border:1px solid var(--ink-deep)", "color:#fff"):
         assert prop in block
+
+
+def test_no_middot_separators():
+    html = read("prototipo/index.html")
+    app = read("prototipo/app.js")
+    assert " · " not in html
+    assert " · " not in app
 
 
 def test_no_decorative_processing_dots():
@@ -61,9 +68,9 @@ def test_no_decorative_processing_dots():
 def test_offline_cache_is_versioned():
     sw = read("prototipo/sw.js")
     html = read("prototipo/index.html")
-    assert "coagro-shell-v9" in sw
-    assert "app.js?v=8" in sw
-    assert "app.js?v=8" in html
+    assert "coagro-shell-v10" in sw
+    assert "app.js?v=9" in sw
+    assert "app.js?v=9" in html
 
 
 def test_production_docs_and_health_endpoint_exist():
