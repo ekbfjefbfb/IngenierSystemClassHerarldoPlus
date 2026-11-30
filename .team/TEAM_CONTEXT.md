@@ -1,9 +1,9 @@
 # JET, Contexto compartido del equipo
 
 > Archivo generado automáticamente por JET. No lo edites a mano.
-> Proyecto: **IngenierSystemClassHerarldoPlus**  Actualizado: `2026-11-30T17:37:46.389722773+00:00`
+> Proyecto: **IngenierSystemClassHerarldoPlus**  Actualizado: `2026-11-30T17:48:29.849082845+00:00`
 
-**Resumen:** 0 abiertas, 1 en curso, 1 bloqueadas, 27 completadas, 1 personas
+**Resumen:** 0 abiertas, 1 en curso, 1 bloqueadas, 28 completadas, 1 personas
 
 ## Reglas obligatorias para agentes de IA
 
@@ -40,6 +40,8 @@
 
 ## Completadas recientemente
 
+- **JET-H7PCSL**  Limpieza absoluta del sidebar y un solo cierre  completada por ekbfjefbfb  rama `main`  commit `884ffc2`
+  - Resultado: Resultado: sidebar inverso y limpio, un solo control para abrir/cerrar, sin puntos ni separadores innecesarios. Pruebas: pytest 8/8, smoke Chromium 0 errores, jet_verify passed, jet_audit sin hallazgos, service worker v10. Push main 884ffc2 y gh-pages 6d5afeb completado.
 - **JET-WHTDYL**  Unificar botones de menú y producción ready  completada por ekbfjefbfb  rama `main`  commit `d0e5d81`
   - Resultado: Resultado: botones de menú unificados, funcionales y sin estilo café raro; interfaz limpia y lista para producción en frontend. Pruebas: pytest 7/7, smoke Chromium 0 errores, node/py syntax OK, jet_verify passed, jet_audit sin hallazgos. Push main d0e5d81 y gh-pages 83d4d32; Pag…
 - **JET-FKLSBR**  Consolidar fase 1, ocho wireframes y URL pública  completada por ekbfjefbfb  rama `main`  commit `1ecb40d`
@@ -68,8 +70,6 @@
   - Resultado: Resultado: cualquier PIN o clave abre la demo; el número de empleado selecciona rol y desconocido entra como cajero. COAGRO_DEMO_OPEN=0 conserva validación estricta. Cambios: backend, login UI, documentación, smoke y caché offline v2. Pruebas: API abierta 1001/cualquier-clave, 9…
 - **JET-Z6FQ76**  Acceso rápido con número de empleado y PIN 1234  completada por ekbfjefbfb  rama `main`  commit `f15cc76`
   - Resultado: Completado. Login con número de empleado y PIN de 4 dígitos; PIN demo 1234 protegido con PBKDF2. Códigos 1001 cajero, 1002 vendedor, 1003 créditos, 1004 gerente, 1005 admin. API acepta employee_code/pin y conserva compatibilidad legacy. UI, ayuda y documentación actualizadas. Pr…
-- **JET-6T377W**  Verificación final de cumplimiento de la consigna  completada por ekbfjefbfb  rama `main`  commit `815eeaf`
-  - Resultado: Verificación completada. 14/14 RF, 8/8 RNF, 6/6 módulos y 7/7 tablas. Documento fase 1 de 12 páginas, 8 wireframes, guía de 23 páginas y URL pública verificada. Cinco suites con 0 errores; API, ACID, idempotencia, promociones, crédito, cobranza, dashboard, comisiones, PWA/offlin…
 
 ## Conversación reciente
 
