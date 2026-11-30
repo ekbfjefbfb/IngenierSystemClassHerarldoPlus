@@ -259,7 +259,7 @@ function confirmDialog(title, text, onYes, yesLabel='Confirmar', danger=false) {
   });
 }
 function processing(text, done) {
-  modal({ title:'Procesando…', body:`<div class="processing"><div class="dots"><i></i><i></i><i></i></div><span>${text}</span></div>`, dismissible:false });
+  modal({ title:'Procesando…', body:`<div class="processing"><span>${text}</span></div>`, dismissible:false });
   setTimeout(() => { closeModal(); done(); }, 300);
 }
 function emptyState(title, hint, action='', label='') {
