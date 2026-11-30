@@ -81,21 +81,20 @@ with sync_playwright() as p:
     mobile.click("#menuBtn")
     assert "open" in mobile.locator("#sidebar").get_attribute("class")
     assert mobile.locator("#menuBtn").get_attribute("aria-expanded") == "true"
-    assert mobile.locator("#sideCloseBtn").is_visible()
+    assert mobile.locator("#sideCloseBtn").count() == 0
+    assert mobile.locator("#menuBtn use").get_attribute("href") == "#i-x"
     mobile.mouse.move(340, 500)
     mobile.wait_for_timeout(250)
-    same_button_style = mobile.evaluate("""() => {
+    inverse = mobile.evaluate("""() => {
+      const sidebar = getComputedStyle(document.querySelector('#sidebar'));
       const menu = getComputedStyle(document.querySelector('#menuBtn'));
-      const close = getComputedStyle(document.querySelector('#sideCloseBtn'));
-      return menu.color === close.color && menu.backgroundColor === close.backgroundColor &&
-        menu.borderColor === close.borderColor && menu.width === close.width && menu.height === close.height;
+      return { sidebarBg: sidebar.backgroundColor, sidebarText: sidebar.color, menuBg: menu.backgroundColor, menuText: menu.color };
     }""")
-    assert same_button_style
+    assert inverse["sidebarBg"] == "rgb(255, 255, 255)", inverse
+    assert inverse["menuBg"] == "rgb(35, 30, 26)", inverse
     mobile.click("#menuBtn")
     assert "open" not in mobile.locator("#sidebar").get_attribute("class")
-    mobile.click("#menuBtn")
-    mobile.click("#sideCloseBtn")
-    assert "open" not in mobile.locator("#sidebar").get_attribute("class")
+    assert mobile.locator("#menuBtn use").get_attribute("href") == "#i-menu"
     mobile.click("#menuBtn")
     mobile.click('.side-nav [data-go="clientes"]')
     mobile.wait_for_selector('[data-screen="clientes"].active')

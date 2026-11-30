@@ -7,7 +7,7 @@
 <meta name="description" content="COAGRO POS: punto de venta, facturación fiscal SAR, CRM, créditos y analítica comercial.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="manifest" href="manifest.webmanifest">
-<title>COAGRO POS · Sistema comercial</title>
+<title>COAGRO POS Sistema comercial</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -55,8 +55,7 @@
   <aside class="sidebar" id="sidebar">
     <div class="brand">
       <div class="brand-mark">C</div>
-      <div class="brand-text"><strong>COAGRO</strong><small>POS · Fiscal · CRM</small></div>
-      <button class="side-close icon-btn" id="sideCloseBtn" aria-label="Cerrar menú"><svg class="ico"><use href="#i-x"/></svg></button>
+      <div class="brand-text"><strong>COAGRO</strong><small>POS Fiscal CRM</small></div>
     </div>
 
     <div class="side-scroll">
@@ -78,11 +77,11 @@
     <div class="side-foot">
       <div class="shift-mini">
         <span class="shift-icon"><svg class="ico"><use href="#i-clock"/></svg></span>
-        <div><strong id="shiftState">Turno cerrado</strong><small id="shiftMeta">Caja 01 · Catacamas</small></div>
+        <div><strong id="shiftState">Turno cerrado</strong><small id="shiftMeta">Caja 01 Catacamas</small></div>
       </div>
       <button class="user-mini" id="userMini" aria-haspopup="dialog">
         <span class="avatar">AC</span>
-        <span class="user-mini-text"><strong id="userMiniName">Alberto C.</strong><small id="userMiniRole">Cajero · Terminal 01</small></span>
+        <span class="user-mini-text"><strong id="userMiniName">Alberto C.</strong><small id="userMiniRole">Cajero Terminal 01</small></span>
         <svg class="ico"><use href="#i-chev"/></svg>
       </button>
     </div>
@@ -96,7 +95,7 @@
       <div class="top-actions">
         <span class="api-chip" id="apiChip" aria-live="polite">Comprobando…</span>
         <button class="btn btn-soft top-shift-close" id="topCloseShift" hidden aria-label="Cerrar turno"><svg class="ico"><use href="#i-lock"/></svg><span>Cerrar turno</span></button>
-        <span class="branch-chip">Catacamas · Matriz</span>
+        <span class="branch-chip">Catacamas Matriz</span>
         <button class="icon-btn" id="helpBtn" aria-label="Ayuda rápida"><svg class="ico"><use href="#i-help"/></svg></button>
         <span class="clock" id="liveClock">--:--</span>
         <span class="avatar avatar-top">AC</span>
@@ -105,7 +104,7 @@
 
     <main class="content" id="content">
 
-      <!-- ==================== 01 · LOGIN / APERTURA ==================== -->
+      <!-- ==================== 01 LOGIN / APERTURA ==================== -->
       <section class="screen active" data-screen="login">
         <div class="login-shell">
           <div class="login-art">
@@ -121,7 +120,7 @@
                 <div class="art-stat"><b data-count="3">0</b><small>sucursales conectadas</small></div>
               </div>
             </div>
-            <div class="art-foot">ISC-302 · Proyecto integrador · Opción B</div>
+            <div class="art-foot">ISC-302 Proyecto integrador Opción B</div>
           </div>
 
           <div class="login-panel">
@@ -178,10 +177,10 @@
         </div>
       </section>
 
-      <!-- ==================== 02 · POS ==================== -->
+      <!-- ==================== 02 POS ==================== -->
       <section class="screen" data-screen="pos">
         <div class="page-head">
-          <div><span class="eyebrow">MÓDULO 01 · TPS</span><h1>Punto de venta</h1><p>Búsqueda predictiva, cálculo fiscal automático y cobro en un solo flujo.</p></div>
+          <div><span class="eyebrow">MÓDULO 01 TPS</span><h1>Punto de venta</h1><p>Búsqueda predictiva, cálculo fiscal automático y cobro en un solo flujo.</p></div>
           <div class="head-actions"><span class="pill pill-live">Turno activo</span><button class="btn btn-soft" id="posScanTop"><svg class="ico"><use href="#i-scan"/></svg> Escanear</button></div>
         </div>
 
@@ -235,10 +234,10 @@
         </div>
       </section>
 
-      <!-- ==================== 03 · CLIENTES ==================== -->
+      <!-- ==================== 03 CLIENTES ==================== -->
       <section class="screen" data-screen="clientes">
         <div class="page-head">
-          <div><span class="eyebrow">MÓDULO 04 · CRM</span><h1>Clientes y crédito</h1><p>Ficha 360°, historial de consumo y evaluación de crédito en tiempo real.</p></div>
+          <div><span class="eyebrow">MÓDULO 04 CRM</span><h1>Clientes y crédito</h1><p>Ficha 360°, historial de consumo y evaluación de crédito en tiempo real.</p></div>
           <button class="btn btn-soft" id="newClientBtn"><svg class="ico"><use href="#i-plus"/></svg> Nuevo cliente</button>
         </div>
         <div class="clients-grid">
@@ -250,10 +249,10 @@
         </div>
       </section>
 
-      <!-- ==================== 04 · FACTURA SAR ==================== -->
+      <!-- ==================== 04 FACTURA SAR ==================== -->
       <section class="screen" data-screen="factura">
         <div class="page-head">
-          <div><span class="eyebrow">MÓDULO 02 · FACTURACIÓN FISCAL</span><h1>Comprobante fiscal SAR</h1><p>Vista previa oficial antes de la emisión. CAI, rangos y QR de autenticidad.</p></div>
+          <div><span class="eyebrow">MÓDULO 02 FACTURACIÓN FISCAL</span><h1>Comprobante fiscal SAR</h1><p>Vista previa oficial antes de la emisión. CAI, rangos y QR de autenticidad.</p></div>
           <div class="head-actions">
             <button class="btn btn-soft" id="printInvoice"><svg class="ico"><use href="#i-print"/></svg> Imprimir</button>
             <button class="btn btn-primary ripple" id="emitInvoice"><svg class="ico"><use href="#i-check"/></svg> Emitir factura</button>
@@ -262,18 +261,18 @@
         <div class="invoice-wrap">
           <div class="invoice-paper" id="invoicePaper">
             <div class="inv-top">
-              <div class="inv-brand"><span class="brand-mark small">C<span>.</span></span><div><strong>COMERCIALIZADORA AGROPECUARIA Y FERRETERA DE CATACAMAS</strong><span>COAGRO · RTN 0801-1990-1234567</span><span>Calle Central #85, Catacamas, Olancho · Tel. 2792-4455</span></div></div>
-              <div class="inv-stamp"><span>FACTURA</span><strong id="invNumber">001-001-01-00045231</strong><small>Régimen SAR · Honduras</small></div>
+              <div class="inv-brand"><span class="brand-mark small">C</span><div><strong>COMERCIALIZADORA AGROPECUARIA Y FERRETERA DE CATACAMAS</strong><span>COAGRO RTN 0801-1990-1234567</span><span>Calle Central #85, Catacamas, Olancho Tel. 2792-4455</span></div></div>
+              <div class="inv-stamp"><span>FACTURA</span><strong id="invNumber">001-001-01-00045231</strong><small>Régimen SAR Honduras</small></div>
             </div>
             <div class="inv-meta">
               <div><small>FECHA DE EMISIÓN</small><strong id="invDate">25/11/2026</strong></div>
               <div><small>FECHA LÍMITE SAR</small><strong id="invLimit">25/12/2026</strong></div>
               <div><small>CAI VINCULADO</small><strong class="mono" id="invCai">A1B2-C3D4-E5F6-G7H8-I9J0-K1L2</strong></div>
-              <div><small>TURNO / CAJERO</small><strong id="invTurno">T-00428 · Alberto C.</strong></div>
+              <div><small>TURNO / CAJERO</small><strong id="invTurno">T-00428 Alberto C.</strong></div>
             </div>
             <div class="inv-parties">
               <div><small>ADQUIRENTE</small><strong id="invClient">María Fernanda López</strong><span id="invClientDoc">RTN 0801-1990-12345</span><span id="invClientAddr">Catacamas, Olancho</span></div>
-              <div><small>CONDICIÓN DE PAGO</small><strong id="invPay">Efectivo · Contado</strong><span id="invExento">Cliente no exonerado</span></div>
+              <div><small>CONDICIÓN DE PAGO</small><strong id="invPay">Efectivo Contado</strong><span id="invExento">Cliente no exonerado</span></div>
             </div>
             <div class="table-scroll inv-table-scroll">
               <table class="inv-table">
@@ -292,20 +291,20 @@
                 <div class="inv-grand"><span>TOTAL A PAGAR</span><strong id="invTotal">L 0.00</strong></div>
               </div>
             </div>
-            <div class="inv-foot"><span>001-001-01-00045231</span><span>Autorizado CAI vigente · Generado por COAGRO POS</span><span>Liberado en SAR: <b id="invReleased">Pendiente</b></span></div>
+            <div class="inv-foot"><span>001-001-01-00045231</span><span>Autorizado CAI vigente Generado por COAGRO POS</span><span>Liberado en SAR: <b id="invReleased">Pendiente</b></span></div>
           </div>
           <div class="invoice-side">
-            <div class="panel side-card"><span class="eyebrow">ESTADO DEL COMPROBANTE</span><h3 id="invStatusTitle">Borrador</h3><p id="invStatusText">Revise los importes y datos del adquirente antes de emitir.</p><div class="status-steps" id="invSteps"><span class="done"></span><span class="done"></span><span></span><span></span></div><small>1. Datos · 2. Cálculo · 3. Emisión · 4. Reporte SAR</small></div>
+            <div class="panel side-card"><span class="eyebrow">ESTADO DEL COMPROBANTE</span><h3 id="invStatusTitle">Borrador</h3><p id="invStatusText">Revise los importes y datos del adquirente antes de emitir.</p><div class="status-steps" id="invSteps"><span class="done"></span><span class="done"></span><span></span><span></span></div><small>1. Datos 2. Cálculo 3. Emisión 4. Reporte SAR</small></div>
             <div class="panel side-card"><span class="eyebrow">CONTROL FISCAL</span><ul class="check-list"><li><svg class="ico"><use href="#i-check"/></svg> CAI dentro de vigencia</li><li><svg class="ico"><use href="#i-check"/></svg> Correlativo en rango autorizado</li><li><svg class="ico"><use href="#i-check"/></svg> ISV calculado por sistema</li><li><svg class="ico"><use href="#i-check"/></svg> QR de autenticidad generado</li></ul></div>
             <div class="panel side-card" id="talonarioCard"><div class="card-title"><div><span class="eyebrow">TALONARIOS SAR</span><h3>CAI y rangos</h3></div><button class="link-btn" id="newTalonarioBtn">Nuevo</button></div><div id="talonarioList"></div></div>
           </div>
         </div>
       </section>
 
-      <!-- ==================== 05 · PRODUCTOS ==================== -->
+      <!-- ==================== 05 PRODUCTOS ==================== -->
       <section class="screen" data-screen="productos">
         <div class="page-head">
-          <div><span class="eyebrow">MÓDULO 03 · CATÁLOGO</span><h1>Productos y precios</h1><p>Listas segmentadas, combos y descuentos máximos por vendedor.</p></div>
+          <div><span class="eyebrow">MÓDULO 03 CATÁLOGO</span><h1>Productos y precios</h1><p>Listas segmentadas, combos y descuentos máximos por vendedor.</p></div>
           <button class="btn btn-primary" id="newProductBtn"><svg class="ico"><use href="#i-plus"/></svg> Nuevo producto</button>
         </div>
         <div class="stat-strip" id="productStats"></div>
@@ -320,10 +319,10 @@
         </div>
       </section>
 
-      <!-- ==================== 06 · CUENTAS POR COBRAR ==================== -->
+      <!-- ==================== 06 CUENTAS POR COBRAR ==================== -->
       <section class="screen" data-screen="cxc">
         <div class="page-head">
-          <div><span class="eyebrow">MÓDULO 04 · CRM / CxC</span><h1>Cuentas por cobrar</h1><p>Saldos, vencimientos y registro de abonos con recálculo automático.</p></div>
+          <div><span class="eyebrow">MÓDULO 04 CRM / CxC</span><h1>Cuentas por cobrar</h1><p>Saldos, vencimientos y registro de abonos con recálculo automático.</p></div>
           <div class="head-actions"><button class="btn btn-soft" id="runCollectionsBtn"><svg class="ico"><use href="#i-bell"/></svg> Ejecutar cobranza</button><button class="btn btn-soft" id="statementBtn"><svg class="ico"><use href="#i-receipt"/></svg> Estado de cuenta</button><button class="btn btn-primary" id="newPaymentBtn"><svg class="ico"><use href="#i-plus"/></svg> Registrar abono</button></div>
         </div>
         <div class="cxc-summary" id="cxcSummary"></div>
@@ -337,10 +336,10 @@
         </div>
       </section>
 
-      <!-- ==================== 07 · CIERRE DE CAJA ==================== -->
+      <!-- ==================== 07 CIERRE DE CAJA ==================== -->
       <section class="screen" data-screen="cierre">
         <div class="page-head">
-          <div><span class="eyebrow">MÓDULO 01 · ARQUEO CIEGO</span><h1>Cierre de turno</h1><p>El cajero cuenta el efectivo físico sin ver el saldo teórico del sistema.</p></div>
+          <div><span class="eyebrow">MÓDULO 01 ARQUEO CIEGO</span><h1>Cierre de turno</h1><p>El cajero cuenta el efectivo físico sin ver el saldo teórico del sistema.</p></div>
           <span class="pill pill-live">Turno activo</span>
         </div>
         <div class="closing-grid">
@@ -356,10 +355,10 @@
         </div>
       </section>
 
-      <!-- ==================== 08 · DASHBOARD ==================== -->
+      <!-- ==================== 08 DASHBOARD ==================== -->
       <section class="screen" data-screen="dashboard">
         <div class="page-head">
-          <div><span class="eyebrow">MÓDULO 06 · DSS / EIS</span><h1>Panel comercial</h1><p>Indicadores accionables para dirección: ventas, margen, cartera y metas.</p></div>
+          <div><span class="eyebrow">MÓDULO 06 DSS / EIS</span><h1>Panel comercial</h1><p>Indicadores accionables para dirección: ventas, margen, cartera y metas.</p></div>
           <div class="head-actions"><div class="segmented" id="rangeChips"><button class="active" data-range="hoy">Hoy</button><button data-range="semana">7 días</button><button data-range="mes">Mes</button></div><button class="btn btn-soft" id="exportDash"><svg class="ico"><use href="#i-download"/></svg> Exportar</button></div>
         </div>
         <div class="kpi-grid" id="kpiGrid"></div>
@@ -398,6 +397,6 @@
 <div class="toast-root" id="toastRoot" aria-live="polite"></div>
 <div class="scan-line" id="scanLine"><div class="scan-bar"></div><span>Leyendo código de barras…</span></div>
 
-<script src="app.js?v=8"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

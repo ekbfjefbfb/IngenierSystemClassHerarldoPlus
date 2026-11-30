@@ -1,5 +1,5 @@
 /* =====================================================================
-   COAGRO POS · Prototipo interactivo funcional
+   COAGRO POS Prototipo interactivo funcional
    Sin dependencias. Vanilla JS. Todo corre abriendo index.html.
    ===================================================================== */
 (() => {
@@ -79,10 +79,10 @@ const state = {
 try { state.pendingSales = JSON.parse(localStorage.getItem('coagro_pending_sales') || '[]'); } catch (_) { state.pendingSales = []; }
 
 const titles = {
-  login:['Operación','Inicio de sesión'], pos:['Módulo 01 · TPS','Punto de venta'],
-  clientes:['Módulo 04 · CRM','Clientes y crédito'], factura:['Módulo 02 · SAR','Factura fiscal'],
-  productos:['Módulo 03 · Catálogo','Productos y precios'], cxc:['Módulo 04 · CxC','Cuentas por cobrar'],
-  cierre:['Módulo 01 · Caja','Cierre de turno'], dashboard:['Módulo 06 · DSS','Panel comercial']
+  login:['Operación','Inicio de sesión'], pos:['Módulo 01 TPS','Punto de venta'],
+  clientes:['Módulo 04 CRM','Clientes y crédito'], factura:['Módulo 02 SAR','Factura fiscal'],
+  productos:['Módulo 03 Catálogo','Productos y precios'], cxc:['Módulo 04 CxC','Cuentas por cobrar'],
+  cierre:['Módulo 01 Caja','Cierre de turno'], dashboard:['Módulo 06 DSS','Panel comercial']
 };
 const roleAccess = {
   cajero:['pos','factura','cierre'],
@@ -103,7 +103,7 @@ function canAccess(name) { return !API_ON || name === 'login' || !state.user || 
 function applyRole() {
   const user = state.user || { name:'Invitado', role:'—' };
   $('#userMiniName').textContent = user.name;
-  $('#userMiniRole').textContent = user.role + ' · Terminal 01';
+  $('#userMiniRole').textContent = user.role + ' Terminal 01';
   $$('.avatar-top,.user-mini .avatar').forEach(el => el.textContent = user.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase());
   $$('[data-go]').forEach(b => { if (b.dataset.go !== 'login') b.hidden = !canAccess(b.dataset.go); });
 }
@@ -173,7 +173,7 @@ function applyRemote(d) {
 function updateApiChip() {
   const el = $('#apiChip'); if (!el) return;
   const offline = !navigator.onLine || state.pendingSales.length > 0;
-  el.textContent = offline ? `Offline · ${state.pendingSales.length}` : useApi ? 'SQLite · API' : 'Modo local';
+  el.textContent = offline ? `Offline ${state.pendingSales.length}` : useApi ? 'SQLite API' : 'Modo local';
   el.classList.toggle('local', offline || !useApi);
 }
 function savePendingSales() { try { localStorage.setItem('coagro_pending_sales', JSON.stringify(state.pendingSales)); } catch (_) {} updateApiChip(); }
@@ -187,7 +187,7 @@ async function syncPendingSales() {
       applyRemote(res.state);
       state.pendingSales = state.pendingSales.filter(x=>x.key!==item.key);
       savePendingSales();
-      toast('Venta offline sincronizada · ' + res.sale.invoice);
+      toast('Venta offline sincronizada ' + res.sale.invoice);
     } catch (err) { if (err.status) break; }
   }
 }
@@ -198,7 +198,7 @@ function persist() {
     try { applyRemote(await api('/api/state','PUT',snapshot())); }
     catch (err) {
       useApi = false; saveData(); updateApiChip();
-      toast('API no disponible (' + err.message + ') · modo local', 'warn');
+      toast('API no disponible (' + err.message + ') modo local', 'warn');
     }
   }, 60);
 }
@@ -316,7 +316,7 @@ function navTo(name) {
 $('#topCloseShift').addEventListener('click', () => {
   if (!state.shift) return;
   navTo('cierre');
-  toast('Cierre de turno · complete el conteo ciego', 'warn');
+  toast('Cierre de turno complete el conteo ciego', 'warn');
 });
 document.addEventListener('click', e => {
   const go = e.target.closest('[data-go]');
@@ -376,12 +376,12 @@ $('#loginForm').addEventListener('submit', async e => {
       try { sessionStorage.setItem('coagro_token', res.token); } catch (_) {}
     } else state.user = demoUsers[u] || demoUsers['1001'];
     applyRole();
-    if (['creditos','gerente','admin'].includes(state.user.role)) { navTo(defaultScreen[state.user.role]); toast('Sesión iniciada · ' + state.user.name); return; }
+    if (['creditos','gerente','admin'].includes(state.user.role)) { navTo(defaultScreen[state.user.role]); toast('Sesión iniciada ' + state.user.name); return; }
     $('#loginCard').hidden = true;
     $('#openingCard').hidden = false;
     $('#openingDate').textContent = today();
     updateOpening();
-    toast('Acceso verificado · terminal Caja 01');
+    toast('Acceso verificado terminal Caja 01');
   } catch (err) { $('#passError').textContent = err.message; $('#loginPass').focus(); }
   finally { $('#loginSubmit').disabled = false; }
 });
@@ -407,7 +407,7 @@ $('#openShiftBtn').addEventListener('click', async () => {
     $('#shiftState').textContent = 'Turno ' + state.shift.id + ' activo';
     $('#shiftMeta').textContent = 'Fondo: ' + money(total);
     $('.shift-mini').classList.remove('closed');
-    toast('Turno abierto · fondo ' + money(total));
+    toast('Turno abierto fondo ' + money(total));
     navTo('pos');
   } catch (err) { $('#openingError').textContent = 'No se pudo abrir el turno: ' + err.message; }
   finally { $('#openShiftBtn').disabled = false; }
@@ -431,7 +431,7 @@ function renderProducts() {
       ${p.promo ? `<span class="p-promo">${p.promo}</span>` : ''}
       <span class="p-icon"><svg class="ico"><use href="#i-box"/></svg></span>
       <span class="p-name">${p.name}</span>
-      <span class="p-code">${p.id} · ${p.cat}</span>
+      <span class="p-code">${p.id} ${p.cat}</span>
       <span class="p-bottom"><span class="p-price">${money(p.price)}</span><span class="p-stock">${p.stock === 0 ? 'Agotado' : p.stock + ' und'}</span></span>
     </button>`).join('') : `<div class="catalog-empty"><svg class="ico"><use href="#i-search"/></svg><div>No se encontraron productos</div><small>Intente con otro código o categoría</small></div>`;
   if (list.length > visible.length) $('#productGrid').insertAdjacentHTML('beforeend', `<button class="catalog-more" id="showMoreProducts">Mostrar ${Math.min(8, list.length - visible.length)} productos más</button>`);
@@ -499,7 +499,7 @@ function renderCart() {
   $('#cartLines').innerHTML = state.cart.length ? state.cart.map((l, i) => {
     const p = products.find(x => x.id === l.id);
     return `<div class="cart-row">
-      <div><div class="c-name">${p.name}</div><div class="c-sub">${p.id} · ${money(p.price)} · ISV ${p.isv || 'exento'}%${activePromotion(p.id) ? ' · ' + activePromotion(p.id).name : ''}</div></div>
+      <div><div class="c-name">${p.name}</div><div class="c-sub">${p.id} ${money(p.price)} ISV ${p.isv || 'exento'}%${activePromotion(p.id) ? ' ' + activePromotion(p.id).name : ''}</div></div>
       <div class="qty-ctrl"><button data-q="dec" data-i="${i}" aria-label="Restar"><svg class="ico"><use href="#i-minus"/></svg></button><b>${l.qty}</b><button data-q="inc" data-i="${i}" aria-label="Sumar"><svg class="ico"><use href="#i-plus"/></svg></button></div>
       <div class="c-amount">${money(lineSubtotal(p, l.qty))}</div>
     </div>`;
@@ -541,10 +541,10 @@ $('#clientSelect').addEventListener('click', () => {
     body:`<div class="modal-list">${clients.map(c => `
       <button class="client-row ${state.client && state.client.id === c.id ? 'active' : ''}" data-pick="${c.id}">
         <span class="avatar">${c.name.split(' ').map(w=>w[0]).slice(0,2).join('')}</span>
-        <span class="cr-body"><strong>${c.name}</strong><small>${c.doc} · ${c.cat}</small></span>
+        <span class="cr-body"><strong>${c.name}</strong><small>${c.doc} ${c.cat}</small></span>
         <span class="cr-badge ${c.status === 'Vencido' ? 'warn' : ''}">${c.status}</span>
       </button>`).join('')}
-      <button class="client-row" data-pick="final"><span class="avatar">CF</span><span class="cr-body"><strong>Consumidor final</strong><small>Sin crédito · factura a nombre del adquirente</small></span></button></div>`,
+      <button class="client-row" data-pick="final"><span class="avatar">CF</span><span class="cr-body"><strong>Consumidor final</strong><small>Sin crédito factura a nombre del adquirente</small></span></button></div>`,
     onMount(root) {
       $$('[data-pick]', root).forEach(b => b.addEventListener('click', () => {
         const id = b.dataset.pick;
@@ -561,7 +561,7 @@ $('#payMethods').addEventListener('click', e => {
   state.payMethod = chip.dataset.pay;
   $$('.pay-chip').forEach(c => { c.classList.toggle('active', c === chip); c.setAttribute('aria-pressed', String(c === chip)); });
 });
-$('#holdBtn').addEventListener('click', () => toast('Venta guardada en espera · referencia ESP-' + state.ticketNo, 'warn'));
+$('#holdBtn').addEventListener('click', () => toast('Venta guardada en espera referencia ESP-' + state.ticketNo, 'warn'));
 $('#posScanTop').addEventListener('click', () => $('#scanBtn').click());
 $('#scanBtn').addEventListener('click', () => {
   const line = $('#scanLine'); line.classList.add('show');
@@ -580,9 +580,9 @@ $('#chargeBtn').addEventListener('click', () => {
   }
   const methodLabel = payLabels[state.payMethod];
   modal({
-    title:'Confirmar cobro', sub:methodLabel + ' · Ticket #' + state.ticketNo,
+    title:'Confirmar cobro', sub:methodLabel + ' Ticket #' + state.ticketNo,
     body:`<div class="pay-confirm"><div class="big">${money(t.total)}</div>
-      <div style="text-align:center;font-size:10.5px;color:var(--muted);margin-top:4px">Total a cobrar · ISV incluido ${money(t.isv)}</div></div>
+      <div style="text-align:center;font-size:10.5px;color:var(--muted);margin-top:4px">Total a cobrar ISV incluido ${money(t.isv)}</div></div>
       <div id="singlePay">${state.payMethod === 'efectivo' ? `
         <label class="field"><span>Monto recibido</span><div class="input-wrap"><span style="font-family:var(--mono)">L</span><input id="payAmount" type="number" min="0" step="0.01" value="${Math.ceil(t.total)}" inputmode="decimal"></div><small class="field-error" id="payError"></small></label>
         <div class="quick-amounts"><button type="button" data-amt="${t.total}">Exacto</button><button type="button" data-amt="500">L 500</button><button type="button" data-amt="1000">L 1,000</button><button type="button" data-amt="2000">L 2,000</button></div>
@@ -611,7 +611,7 @@ $('#chargeBtn').addEventListener('click', () => {
         const a1 = parseFloat($('#splitA1', root).value || 0), a2 = parseFloat($('#splitA2', root).value || 0);
         const diff = round(a1 + a2 - t.total), box = $('#splitStatus', root);
         box.classList.toggle('ok', Math.abs(diff) < .005);
-        box.textContent = `Suma: ${money(a1 + a2)} · ${Math.abs(diff) < .005 ? 'exacto' : diff > 0 ? 'sobrante ' + money(diff) : 'faltan ' + money(-diff)}`;
+        box.textContent = `Suma: ${money(a1 + a2)} ${Math.abs(diff) < .005 ? 'exacto' : diff > 0 ? 'sobrante ' + money(diff) : 'faltan ' + money(-diff)}`;
       };
       $('#splitToggle', root).addEventListener('click', () => {
         const box = $('#splitBox', root), single = $('#singlePay', root), opening = box.hidden;
@@ -675,12 +675,12 @@ async function finalizeSale(t, tenders) {
       sale = res.sale;
       applyRemote(res.state);
     } catch (err) {
-      if (!err.status && navigator.onLine === false) { queueSale(payload); queued = true; useApi = false; updateApiChip(); toast('Venta guardada offline · se sincronizará al reconectar', 'warn'); }
-      else if (!err.status) { queueSale(payload); queued = true; useApi = false; updateApiChip(); toast('Sin respuesta del servidor · venta en cola', 'warn'); }
+      if (!err.status && navigator.onLine === false) { queueSale(payload); queued = true; useApi = false; updateApiChip(); toast('Venta guardada offline se sincronizará al reconectar', 'warn'); }
+      else if (!err.status) { queueSale(payload); queued = true; useApi = false; updateApiChip(); toast('Sin respuesta del servidor venta en cola', 'warn'); }
       else { toast('No se pudo registrar la venta: ' + err.message, 'error'); return; }
     }
   }
-  if (!sale && !queued && API_ON && !useApi && state.token) { queueSale(payload); queued = true; toast('Venta guardada offline · se sincronizará al reconectar', 'warn'); }
+  if (!sale && !queued && API_ON && !useApi && state.token) { queueSale(payload); queued = true; toast('Venta guardada offline se sincronizará al reconectar', 'warn'); }
   if (!sale) {
     const creditPart = apiTenders.filter(x => x.method === 'Crédito autorizado').reduce((s,x) => s + x.amount, 0);
     sale = {
@@ -759,7 +759,7 @@ function renderInvoice(sale) {
   $('#invClient').textContent = sale.client ? sale.client.name : 'Consumidor final';
   $('#invClientDoc').textContent = sale.client ? 'RTN ' + sale.client.doc : 'RTN 0000-0000-000000';
   $('#invClientAddr').textContent = sale.client ? sale.client.addr : 'Catacamas, Olancho';
-  $('#invPay').textContent = sale.method + ' · ' + (sale.method.includes('Crédito') ? 'Crédito' : 'Contado');
+  $('#invPay').textContent = sale.method + ' ' + (sale.method.includes('Crédito') ? 'Crédito' : 'Contado');
   $('#invExento').textContent = t.ex > 0 ? `Exonerado: ${money(t.ex)}` : 'Cliente no exonerado';
   $('#invLines').innerHTML = sale.lines.map(l => `<tr><td>${l.qty}</td><td>${l.name}</td><td>${l.isv === 15 ? money(l.subtotal) : '—'}</td><td>${l.isv === 18 ? money(l.subtotal) : '—'}</td><td>${l.isv === 0 ? money(l.subtotal) : '—'}</td><td>${money(l.subtotal * l.isv / 100)}</td><td>${money(l.subtotal * (1 + l.isv / 100))}</td></tr>`).join('');
   $('#invSubtotal').textContent = money(t.b15 + t.b18);
@@ -770,7 +770,7 @@ function renderInvoice(sale) {
   $('#invTotal').textContent = money(t.total);
   $('#invQr').innerHTML = makeQR(sale.invoice + '|' + t.total + '|' + sale.date);
   $('#invHash').textContent = 'SAR-' + (sale.invoice.slice(-4) + '9F3B').slice(0,8);
-  $('#invTurno').textContent = (state.shift ? state.shift.id : 'T-00428') + ' · Alberto C.';
+  $('#invTurno').textContent = (state.shift ? state.shift.id : 'T-00428') + ' Alberto C.';
   $('#invStatusTitle').textContent = 'Borrador';
   $('#invStatusText').textContent = 'Revise los importes y datos del adquirente antes de emitir.';
   $('#invReleased').textContent = 'Pendiente';
@@ -844,7 +844,7 @@ function renderClientList() {
   $('#clientList').innerHTML = list.map(c => `
     <button class="client-row ${c.id === state.selectedClient ? 'active' : ''}" data-client="${c.id}">
       <span class="avatar">${initials(c.name)}</span>
-      <span class="cr-body"><strong>${c.name}</strong><small>${c.doc} · ${c.cat}</small></span>
+      <span class="cr-body"><strong>${c.name}</strong><small>${c.doc} ${c.cat}</small></span>
       <span class="cr-badge ${c.status === 'Vencido' ? 'warn' : ''}">${c.status}</span>
     </button>`).join('') || emptyState('Sin clientes', 'No hay coincidencias con la búsqueda actual.', 'clients', 'Limpiar búsqueda');
 }
@@ -859,7 +859,7 @@ function renderClientDetail() {
   const used = Math.min(100, c.balance / c.limit * 100);
   const latestEval = state.creditEvaluations.find(e => e.client_id === c.id);
   const hist = state.clientHistory.filter(h => h.client_id === c.id).map(h => ({
-    date:h.created_at.slice(0,10), doc:h.doc, text:'Compra POS · ' + h.sale_id, total:h.total, state:h.status
+    date:h.created_at.slice(0,10), doc:h.doc, text:'Compra POS ' + h.sale_id, total:h.total, state:h.status
   }));
   if (!hist.length) {
     hist.push(...cxc.filter(k => k.client === c.name).map(k => ({
@@ -868,7 +868,7 @@ function renderClientDetail() {
   }
   $('#clientDetail').innerHTML = `
     <div class="cd-head"><span class="avatar" style="background:linear-gradient(145deg,${c.status === 'Vencido' ? '#9E4139,#7A3430' : '#7A4A2E,#2C211B'})">${initials(c.name)}</span>
-      <div class="cd-id"><h2>${c.name}</h2><p>Identidad: ${c.doc} · Tel. ${c.phone} · ${c.addr}</p></div>
+      <div class="cd-id"><h2>${c.name}</h2><p>Identidad: ${c.doc} Tel. ${c.phone} ${c.addr}</p></div>
       <div class="cd-tags"><span class="tag ${c.status === 'Vencido' ? 'warn' : 'good'}">${c.status}</span><span class="tag">${c.cat}</span></div>
     </div>
     <div class="cd-kpis">
@@ -880,9 +880,9 @@ function renderClientDetail() {
     <div class="credit-block">
       <div class="credit-top"><strong>Uso de línea de crédito</strong><span>${used.toFixed(0)}% consumido</span></div>
       <div class="progress ${used > 75 ? 'warn' : ''}"><i style="width:${used}%"></i></div>
-      <div class="credit-foot"><span>Disponible ${money(available)}</span><span>Plazo 30 días · SAR al día</span></div>
+      <div class="credit-foot"><span>Disponible ${money(available)}</span><span>Plazo 30 días SAR al día</span></div>
     </div>
-    ${latestEval ? `<div class="credit-eval ${latestEval.decision === 'Aprobado' ? 'ok' : 'warn'}"><div><small>EVALUACIÓN CREDITICIA</small><b>${latestEval.score}/100 · ${latestEval.decision}</b></div><span>${latestEval.reason}</span></div>` : ''}
+    ${latestEval ? `<div class="credit-eval ${latestEval.decision === 'Aprobado' ? 'ok' : 'warn'}"><div><small>EVALUACIÓN CREDITICIA</small><b>${latestEval.score}/100 ${latestEval.decision}</b></div><span>${latestEval.reason}</span></div>` : ''}
     ${c.status === 'Vencido' ? `<div class="cd-alert"><svg class="ico"><use href="#i-alert"/></svg><span>Cliente con facturas vencidas. Crédito en revisión; requiere autorización del encargado para nuevas ventas.</span></div>` : ''}
     <div class="cd-actions">
       <button class="btn btn-primary" id="saleToClient"><svg class="ico"><use href="#i-grid"/></svg> Nueva venta</button>
@@ -893,7 +893,7 @@ function renderClientDetail() {
     <h4 class="section-title">Historial reciente <button class="link-btn" id="statementMini">Ver estado completo →</button></h4>
     <div class="timeline">${hist.map(h => `
       <div class="tl-item ${h.state === 'Vencido' || h.state === 'Crédito' ? 'warn' : ''}">
-        <span class="mono">${money(h.total)}</span><b>${h.text}</b><small>${h.date} · ${h.doc} · ${h.state}</small>
+        <span class="mono">${money(h.total)}</span><b>${h.text}</b><small>${h.date} ${h.doc} ${h.state}</small>
       </div>`).join('')}</div>`;
   $('#saleToClient').addEventListener('click', () => { state.client = c; $('#ticketClient').textContent = c.name; navTo('pos'); toast('Cliente cargado en el ticket: ' + c.name); });
   $('#evaluateCreditBtn').addEventListener('click', async () => {
@@ -903,7 +903,7 @@ function renderClientDetail() {
       else state.creditEvaluations.unshift(res.evaluation);
       renderClientDetail();
       const ev = res.evaluation;
-      modal({ title:'Evaluación crediticia', sub:c.name, body:`<div class="credit-eval ${ev.decision==='Aprobado'?'ok':'warn'}"><div><small>SCORE EXPLICABLE</small><b>${ev.score}/100 · ${ev.decision}</b></div><span>${ev.reason}</span></div>`, foot:'<button class="btn btn-primary" data-close>Entendido</button>' });
+      modal({ title:'Evaluación crediticia', sub:c.name, body:`<div class="credit-eval ${ev.decision==='Aprobado'?'ok':'warn'}"><div><small>SCORE EXPLICABLE</small><b>${ev.score}/100 ${ev.decision}</b></div><span>${ev.reason}</span></div>`, foot:'<button class="btn btn-primary" data-close>Entendido</button>' });
     } catch (err) { toast('No se pudo evaluar: ' + err.message, 'error'); }
   });
   $('#collectBtn').addEventListener('click', () => { navTo('cxc'); openPayment(c.name); });
@@ -911,7 +911,7 @@ function renderClientDetail() {
   $('#statementMini').addEventListener('click', () => openStatement(c));
 }
 $('#newClientBtn').addEventListener('click', () => modal({
-  title:'Nuevo cliente', sub:'Ficha maestre · CRM',
+  title:'Nuevo cliente', sub:'Ficha maestre CRM',
   body:`<label class="field"><span>Nombre o razón social</span><div class="input-wrap"><input id="ncName" placeholder="Ej. Juan Pérez"></div><small class="field-error" id="ncNameErr"></small></label>
     <label class="field"><span>RTN / Identidad</span><div class="input-wrap"><input id="ncDoc" placeholder="0000-0000-00000"></div><small class="field-error" id="ncDocErr"></small></label>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
@@ -933,7 +933,7 @@ $('#newClientBtn').addEventListener('click', () => modal({
 }));
 function openStatement(c) {
   modal({
-    title:'Estado de cuenta', sub:c.name + ' · ' + c.doc, wide:true,
+    title:'Estado de cuenta', sub:c.name + ' ' + c.doc, wide:true,
     body:`<div class="receipt-mini"><div class="r-row"><span>Saldo actual</span><b>${money(c.balance)}</b></div><div class="r-row"><span>Límite</span><b>${money(c.limit)}</b></div><div class="r-row"><span>Disponible</span><b>${money(c.limit - c.balance)}</b></div></div>
       <table class="data-table" style="min-width:0;margin-top:12px"><thead><tr><th>FACTURA</th><th>FECHA</th><th>SALDO</th><th>ESTADO</th></tr></thead><tbody>
       ${cxc.filter(k => k.client === c.name).map(k => `<tr><td class="mono">${k.doc}</td><td>${k.due}</td><td class="mono">${money(k.balance)}</td><td><span class="badge ${k.status === 'Vencido' ? 'bad' : 'ok'}">${k.status}</span></td></tr>`).join('') || '<tr><td colspan="4" style="text-align:center;color:var(--muted)">Sin movimientos pendientes</td></tr>'}
@@ -957,7 +957,7 @@ function renderProductTable() {
   const q = norm($('#productTableSearch').value.trim()), cat = $('#categoryFilter').value;
   const list = products.filter(p => (!q || norm(p.name).includes(q) || norm(p.id).includes(q) || p.code.includes(q)) && (cat === 'todas' || p.cat === cat) && (!state.promosOnly || p.promo));
   $('#productTableBody').innerHTML = list.map(p => `<tr>
-    <td><div class="p-name-cell"><span class="p-dot"><svg class="ico"><use href="#i-box"/></svg></span><div><div>${p.name}</div><small class="mono" style="color:var(--muted);font-size:9px">${p.id} · ${p.code}</small></div></div></td>
+    <td><div class="p-name-cell"><span class="p-dot"><svg class="ico"><use href="#i-box"/></svg></span><div><div>${p.name}</div><small class="mono" style="color:var(--muted);font-size:9px">${p.id} ${p.code}</small></div></div></td>
     <td>${p.cat}</td><td class="mono">${money(p.price)}</td><td class="mono">${money(p.dist)}</td><td class="mono">${money(p.mayor)}</td>
     <td class="mono ${p.stock < 15 ? 'stock-low' : ''}">${p.stock}</td>
     <td>${p.promo ? `<span class="badge promo">${p.promo}</span>` : '<span class="badge">Sin promoción</span>'}</td>
@@ -985,7 +985,7 @@ $('#productTableBody').addEventListener('click', e => {
 });
 function openProductEditor(p) {
   modal({
-    title:'Editar producto', sub:p.name + ' · ' + p.id, wide:true,
+    title:'Editar producto', sub:p.name + ' ' + p.id, wide:true,
     body:`<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
       <label class="field"><span>Precio mostrador</span><div class="input-wrap"><input id="ePrice" type="number" min="0.01" step="0.01" value="${p.price}"></div></label>
       <label class="field"><span>Precio distribuidor</span><div class="input-wrap"><input id="eDist" type="number" min="0" step="0.01" value="${p.dist}"></div></label>
@@ -1008,7 +1008,7 @@ function openProductEditor(p) {
   });
 }
 $('#newProductBtn').addEventListener('click', () => modal({
-  title:'Nuevo producto', sub:'Catálogo maestro · precios segmentados',
+  title:'Nuevo producto', sub:'Catálogo maestro precios segmentados',
   body:`<label class="field"><span>Nombre del producto</span><div class="input-wrap"><input id="npName" placeholder="Ej. Herbicida 1 L"></div><small class="field-error" id="npErr"></small></label>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
       <label class="field"><span>Código</span><div class="input-wrap"><input id="npCode" value="P${products.length + 140}"></div></label>
@@ -1041,7 +1041,7 @@ function renderPromotions() {
     const product = products.find(p=>p.id===pr.product_id);
     const expired = pr.ends_at < todayISO, future = pr.starts_at > todayISO;
     const detail = pr.kind === 'combo' ? `Combo ${JSON.parse(pr.combo_json||'{}').qty||'?'} por L ${JSON.parse(pr.combo_json||'{}').price||'?'}` : pr.kind === 'percent' ? `${pr.value}% de descuento` : `L ${pr.value} de descuento`;
-    return `<div class="promo-item"><div class="pi-top"><b>${pr.name}</b><span class="badge ${!pr.active||expired?'bad':future?'promo':'ok'}">${!pr.active?'Inactiva':expired?'Vencida':future?'Programada':'Activa'}</span></div><small>${product?.name || pr.product_id} · ${detail}</small><small>${pr.starts_at} a ${pr.ends_at}</small><div class="pi-actions"><span class="mono" style="font-size:9px;color:var(--muted)">${pr.id}</span>${canManage?`<button class="link-btn" data-promo="${pr.id}">Editar</button>`:''}</div></div>`;
+    return `<div class="promo-item"><div class="pi-top"><b>${pr.name}</b><span class="badge ${!pr.active||expired?'bad':future?'promo':'ok'}">${!pr.active?'Inactiva':expired?'Vencida':future?'Programada':'Activa'}</span></div><small>${product?.name || pr.product_id} ${detail}</small><small>${pr.starts_at} a ${pr.ends_at}</small><div class="pi-actions"><span class="mono" style="font-size:9px;color:var(--muted)">${pr.id}</span>${canManage?`<button class="link-btn" data-promo="${pr.id}">Editar</button>`:''}</div></div>`;
   }).join('') || '<div class="empty-state"><b>Sin promociones</b><span>Cree una oferta temporal o un combo.</span></div>';
 }
 function openPromotion(pr=null) {
@@ -1088,7 +1088,7 @@ function renderCxc() {
     <div class="cxc-card"><small>Saldo total de cartera</small><b>${money(total)}</b><div class="progress"><i style="width:100%"></i></div></div>
     <div class="cxc-card"><small>Al corriente</small><b>${money(current)}</b><div class="progress"><i style="width:${(current/total*100).toFixed(0)}%"></i></div></div>
     <div class="cxc-card"><small>Por vencer (≤ 15 días)</small><b>${money(soon)}</b><div class="progress"><i style="width:${(soon/total*100).toFixed(0)}%"></i></div></div>
-    <div class="cxc-card warn"><small>Vencido · ${(overdue/total*100).toFixed(1)}% morosidad</small><b>${money(overdue)}</b><div class="progress warn"><i style="width:${(overdue/total*100).toFixed(0)}%"></i></div></div>`;
+    <div class="cxc-card warn"><small>Vencido ${(overdue/total*100).toFixed(1)}% morosidad</small><b>${money(overdue)}</b><div class="progress warn"><i style="width:${(overdue/total*100).toFixed(0)}%"></i></div></div>`;
   const q = norm(state.cxcFilter.trim());
   const list = cxc.filter(k => (state.cxcTab==='todas'||norm(k.status)===state.cxcTab) && (!q||norm(k.client).includes(q)||norm(k.doc).includes(q)));
   $('#cxcTableBody').innerHTML = list.map(k => `<tr>
@@ -1098,7 +1098,7 @@ function renderCxc() {
     <td><div class="row-actions"><button class="mini-btn" data-payrow="${k.client}" title="Registrar abono" aria-label="Registrar abono de ${k.client}"><svg class="ico"><use href="#i-plus"/></svg></button><button class="mini-btn" data-stmt="${k.client}" title="Estado de cuenta" aria-label="Estado de cuenta de ${k.client}"><svg class="ico"><use href="#i-receipt"/></svg></button></div></td>
   </tr>`).join('') || `<tr class="empty-state-row"><td colspan="8">${emptyState('Sin cuentas', 'No hay registros para el filtro o la búsqueda actuales.', 'cxc', 'Limpiar filtros')}</td></tr>`;
   const events = state.collectionEvents.slice(0,6);
-  $('#collectionPanel').innerHTML = `<div class="cp-head"><h3>Cobranza automatizada</h3><span class="badge ${events.some(e=>e.status==='pending')?'promo':'ok'}">${events.filter(e=>e.status==='pending').length} pendientes</span></div><div class="collection-events">${events.length?events.map(e=>`<div class="collection-event"><b>${e.client_name}</b><small>${e.detail}</small><small>${e.scheduled_at} · ${e.status}</small></div>`).join(''):'<div class="empty-state"><b>Sin recordatorios</b><span>Las facturas vencidas generan eventos automáticos.</span></div>'}</div>`;
+  $('#collectionPanel').innerHTML = `<div class="cp-head"><h3>Cobranza automatizada</h3><span class="badge ${events.some(e=>e.status==='pending')?'promo':'ok'}">${events.filter(e=>e.status==='pending').length} pendientes</span></div><div class="collection-events">${events.length?events.map(e=>`<div class="collection-event"><b>${e.client_name}</b><small>${e.detail}</small><small>${e.scheduled_at} ${e.status}</small></div>`).join(''):'<div class="empty-state"><b>Sin recordatorios</b><span>Las facturas vencidas generan eventos automáticos.</span></div>'}</div>`;
 }
 $('#cxcTabs').addEventListener('click', e => {
   const t = e.target.closest('[data-tab]'); if (!t) return;
@@ -1123,7 +1123,7 @@ $('#statementBtn').addEventListener('click', () => openStatement(clients.find(c=
 function openPayment(clientName) {
   const k = cxc.find(x=>x.client===clientName) || cxc[0];
   modal({
-    title:'Registrar abono', sub:k.client + ' · ' + k.doc,
+    title:'Registrar abono', sub:k.client + ' ' + k.doc,
     body:`<div class="pay-confirm"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;color:var(--muted)">Saldo pendiente</span><b class="mono" style="font-size:20px">${money(k.balance)}</b></div></div>
       <label class="field"><span>Monto del abono</span><div class="input-wrap"><span style="font-family:var(--mono)">L</span><input id="abonoAmount" type="number" min="0.01" step="0.01" value="${Math.min(k.balance,100)}" inputmode="decimal"></div><small class="field-error" id="abonoErr"></small></label>
       <label class="field"><span>Método de pago</span><select id="abonoMethod" class="select" style="width:100%;height:45px"><option>Efectivo</option><option>Transferencia ACH</option><option>Tarjeta</option></select></label>
@@ -1184,7 +1184,7 @@ $('#fillDemo').addEventListener('click', () => {
   if (remaining > 0) counts[7] += 1; // tolerancia de centavos para el cuadre
   $$('[data-denom]').forEach((inp,i) => inp.value = counts[i]);
   $('#blindTotal').textContent = 'L ••••••';
-  toast('Conteo demo cuadrado · listo para revelar');
+  toast('Conteo demo cuadrado listo para revelar');
 });
 $('#withdrawBtn').addEventListener('click', () => {
   const sh = state.shift;
@@ -1194,7 +1194,7 @@ $('#withdrawBtn').addEventListener('click', () => {
     title:'Registrar retiro parcial', sub:'Efectivo retirado de caja durante el turno',
     body:`<div class="pay-confirm"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:11px;color:var(--muted)">Efectivo disponible en caja</span><b class="mono" style="font-size:18px">${money(available)}</b></div></div>
       <label class="field"><span>Monto a retirar</span><div class="input-wrap"><span style="font-family:var(--mono)">L</span><input id="withdrawAmount" type="number" min="0.01" step="0.01" value="100" inputmode="decimal"></div><small class="field-error" id="withdrawError"></small></label>
-      <label class="field"><span>Motivo / autorizado por</span><div class="input-wrap"><input id="withdrawReason" placeholder="Ej. Pago a proveedor · Autoriza gerencia"></div></label>`,
+      <label class="field"><span>Motivo / autorizado por</span><div class="input-wrap"><input id="withdrawReason" placeholder="Ej. Pago a proveedor Autoriza gerencia"></div></label>`,
     foot:'<button class="btn btn-ghost" data-close>Cancelar</button><button class="btn btn-primary" id="doWithdraw">Registrar retiro</button>',
     onMount(root) {
       $('#doWithdraw', root).addEventListener('click', async () => {
@@ -1207,7 +1207,7 @@ $('#withdrawBtn').addEventListener('click', () => {
             state.shift = normalizeShift(res.shift); applyRemote(res.state);
           } else sh.withdrawals = round(sh.withdrawals + amt);
           closeModal();
-          toast('Retiro de ' + money(amt) + ' registrado · ' + reason);
+          toast('Retiro de ' + money(amt) + ' registrado ' + reason);
         } catch (err) { $('#withdrawError', root).textContent = err.message; }
       });
     }
@@ -1239,11 +1239,11 @@ $('#revealBtn').addEventListener('click', () => {
           applyRemote(res.state);
         }
         state.shift = null; state.revealed = false;
-        $('#shiftState').textContent = 'Turno cerrado'; $('#shiftMeta').textContent = 'Caja 01 · Catacamas';
+        $('#shiftState').textContent = 'Turno cerrado'; $('#shiftMeta').textContent = 'Caja 01 Catacamas';
         $('.shift-mini').classList.add('closed');
         renderClosingDenoms();
         $('#reconcilePanel').innerHTML = '<div class="empty-reconcile"><svg class="ico"><use href="#i-lock"/></svg><h3>Cuadre protegido</h3><p>Complete el conteo ciego y presione <b>Revelar cuadre</b> para comparar contra el saldo del sistema.</p></div>';
-        toast('Turno cerrado · reporte de cuadre generado');
+        toast('Turno cerrado reporte de cuadre generado');
         navTo('login');
       } catch (err) { toast('No se pudo cerrar el turno: ' + err.message, 'error'); }
     });
@@ -1279,14 +1279,14 @@ function renderCommissions(apiSellers=null) {
   const totalPay = round(rows.reduce((sum,x)=>sum+Number(x.pay||0),0));
   const teamSales = round(rows.reduce((sum,x)=>sum+Number(x.sales||0),0));
   $('#commissionsCard').innerHTML = `
-    <div class="card-title"><div><span class="eyebrow">MÓDULO 05 · COMISIONES</span><h3>Ventas y liquidación por vendedor</h3></div><button class="link-btn" id="liquidateBtn">Liquidar <svg class="ico"><use href="#i-chev"/></svg></button></div>
+    <div class="card-title"><div><span class="eyebrow">MÓDULO 05 COMISIONES</span><h3>Ventas y liquidación por vendedor</h3></div><button class="link-btn" id="liquidateBtn">Liquidar <svg class="ico"><use href="#i-chev"/></svg></button></div>
     <div class="comm-list">${rows.map(r => `<div class="comm-row"><span class="avatar">${initials(r.name)}</span>
-      <span class="comm-name"><b>${r.name}</b><small>Ventas ${money(r.sales)} · meta ${money(r.goal)} · cumplimiento ${Number(r.pct||0).toFixed(1)}%</small></span>
+      <span class="comm-name"><b>${r.name}</b><small>Ventas ${money(r.sales)} meta ${money(r.goal)} cumplimiento ${Number(r.pct||0).toFixed(1)}%</small></span>
       <span class="comm-pay">${money(r.pay)}<small>tasa ${(Number(r.rate||0)*100).toFixed(1)}%</small></span></div>`).join('')}</div>
-    <div class="recon-row" style="border-top:1px solid var(--line);margin-top:4px"><span>Equipo · ventas ${money(teamSales)}</span><b>${money(totalPay)}</b></div>`;
+    <div class="recon-row" style="border-top:1px solid var(--line);margin-top:4px"><span>Equipo ventas ${money(teamSales)}</span><b>${money(totalPay)}</b></div>`;
   $('#liquidateBtn').addEventListener('click', () => confirmDialog(
     'Liquidar comisiones', 'Se generará el reporte del periodo para ' + rows.length + ' vendedores. Ventas del equipo: ' + money(teamSales) + '. Comisión total: ' + money(totalPay) + '.',
-    () => toast('Liquidación generada · ' + money(totalPay)), 'Liquidar'
+    () => toast('Liquidación generada ' + money(totalPay)), 'Liquidar'
   ));
 }
 let dashboardSeq = 0;
@@ -1305,7 +1305,7 @@ async function renderDashboard() {
   const discounts = apiData ? apiData.discounts : 2000, ticket = apiData ? apiData.ticketAvg : 415;
   const marginPct = apiData ? apiData.marginPct : 24.6;
   const cards = [
-    {label:'Ventas netas',value:net,pre:'L ',dec:2,delta:apiData ? 'Actual' : '+8.4%',sub:'Brutas ' + money(gross) + ' · Desc. ' + money(discounts)},
+    {label:'Ventas netas',value:net,pre:'L ',dec:2,delta:apiData ? 'Actual' : '+8.4%',sub:'Brutas ' + money(gross) + ' Desc. ' + money(discounts)},
     {label:'Ticket promedio',value:ticket,pre:'L ',dec:2,delta:apiData ? 'Actual' : '+3.1%',sub:apiData ? apiData.salesCount + ' ventas en el periodo' : 'Meta diaria L 450'},
     {label:'Margen por línea',value:marginPct,pre:'',dec:1,suf:'%',delta:apiData ? 'Actual' : '+2.1%',sub:'Ventas menos costo de productos'},
     {label:'Morosidad cartera',value:morosidad,pre:'',dec:1,suf:'%',delta:apiData ? 'Actual' : '−1.2%',warn:true,sub:'Saldo vencido / saldo total'}
@@ -1342,7 +1342,7 @@ async function renderDashboard() {
 
   const categories=apiData?apiData.byCategory:[{cat:'Abarrotes',sales:18450,margin:4520},{cat:'Agro',sales:12400,margin:3980},{cat:'Ferretería',sales:15800,margin:4210},{cat:'Limpieza',sales:3200,margin:960}];
   const maxMargin=Math.max(...categories.map(c=>Number(c.margin)||0),1);
-  $('#marginCard').innerHTML=`<div class="card-title"><div><span class="eyebrow">RENTABILIDAD REAL</span><h3>Margen por línea comercial</h3></div><span class="legend">Ventas netas · costo descontado</span></div><div class="margin-grid">${categories.map(c=>{const pct=Number(c.sales)?Number(c.margin)/Number(c.sales)*100:0;return `<div class="margin-item" title="Margen ${pct.toFixed(1)}%"><div class="mi-top"><span>${c.cat}</span><b>${money(c.margin)}</b></div><div class="mi-bar"><i style="width:${Number(c.margin)/maxMargin*100}%"></i></div><small>Ventas ${money(c.sales)} · margen ${pct.toFixed(1)}%</small></div>`;}).join('')}</div>`;
+  $('#marginCard').innerHTML=`<div class="card-title"><div><span class="eyebrow">RENTABILIDAD REAL</span><h3>Margen por línea comercial</h3></div><span class="legend">Ventas netas costo descontado</span></div><div class="margin-grid">${categories.map(c=>{const pct=Number(c.sales)?Number(c.margin)/Number(c.sales)*100:0;return `<div class="margin-item" title="Margen ${pct.toFixed(1)}%"><div class="mi-top"><span>${c.cat}</span><b>${money(c.margin)}</b></div><div class="mi-bar"><i style="width:${Number(c.margin)/maxMargin*100}%"></i></div><small>Ventas ${money(c.sales)} margen ${pct.toFixed(1)}%</small></div>`;}).join('')}</div>`;
 
   const top=apiData?apiData.topProducts:topProducts;
   if(apiData||$('#topProducts').dataset.ready!=='1'){
@@ -1360,7 +1360,6 @@ $('#goProducts').addEventListener('click',()=>navTo('productos'));
 
 /* ------------------------------------------------------------------ GLOBALES */
 $('#menuBtn').addEventListener('click', () => setSidebar(!$('#sidebar').classList.contains('open')));
-$('#sideCloseBtn').addEventListener('click', () => { setSidebar(false); $('#menuBtn').focus(); });
 $('#scrim').addEventListener('click', () => setSidebar(false));
 $('#moreBtn').addEventListener('click', () => modal({
   title:'Más módulos', sub:'Acceso rápido',
@@ -1368,7 +1367,7 @@ $('#moreBtn').addEventListener('click', () => modal({
   onMount(root) { $$('[data-more]',root).forEach(b=>b.addEventListener('click',()=>{closeModal();navTo(b.dataset.more);})); }
 }));
 $('#helpBtn').addEventListener('click', () => modal({
-  title:'Guía rápida', sub:'COAGRO POS · flujo de mostrador',
+  title:'Guía rápida', sub:'COAGRO POS flujo de mostrador',
   body:`<div class="receipt-mini">
     <div class="r-row"><span>1</span><b>Ingresar y registrar el fondo inicial</b></div>
     <div class="r-row"><span>2</span><b>Abrir turno y vender desde el POS</b></div>
@@ -1379,7 +1378,7 @@ $('#helpBtn').addEventListener('click', () => modal({
     <div class="r-row"><span>Buscar producto</span><b><kbd>/</kbd></b></div>
     <div class="r-row"><span>Agregar primer resultado</span><b><kbd>Enter</kbd></b></div>
     <div class="r-row"><span>Cerrar diálogo</span><b><kbd>Esc</kbd></b></div>
-    <div class="r-row"><span>Persistencia</span><b>SQLite · API</b></div>
+    <div class="r-row"><span>Persistencia</span><b>SQLite API</b></div>
   </div>`,
   foot:'<button class="btn btn-primary" data-close>Entendido</button>'
 }));
@@ -1393,8 +1392,8 @@ $('#userMini').addEventListener('click', () => {
       ${(user.role === 'admin' || !API_ON) ? '<button class="btn btn-ghost btn-block session-danger" id="resetDemo">Reiniciar datos demo</button>' : ''}
     </div>`;
   modal({
-    title:'Tu sesión', sub:'Caja 01 · Terminal activa',
-    body:`<div class="session-summary"><span class="avatar">${initials(user.name)}</span><div><strong>${user.name}</strong><small>${user.role} · Caja 01</small></div></div>
+    title:'Tu sesión', sub:'Caja 01 Terminal activa',
+    body:`<div class="session-summary"><span class="avatar">${initials(user.name)}</span><div><strong>${user.name}</strong><small>${user.role} Caja 01</small></div></div>
       <div class="receipt-mini"><div class="r-row"><span>Turno</span><b>${state.shift ? state.shift.id : 'Cerrado'}</b></div><div class="r-row"><span>Acceso</span><b>${(roleAccess[user.role] || []).join(', ')}</b></div></div>`,
     foot,
     onMount(root) {
@@ -1407,7 +1406,7 @@ $('#userMini').addEventListener('click', () => {
         try { sessionStorage.removeItem('coagro_token'); } catch (_) {}
         $('#loginPass').value = '';
         renderOpeningDenoms();
-        $('#shiftState').textContent = 'Turno cerrado'; $('#shiftMeta').textContent = 'Caja 01 · Catacamas'; $('.shift-mini').classList.add('closed');
+        $('#shiftState').textContent = 'Turno cerrado'; $('#shiftMeta').textContent = 'Caja 01 Catacamas'; $('.shift-mini').classList.add('closed');
         closeModal(); navTo('login'); toast('Sesión cerrada');
       });
       if ($('#resetDemo',root)) $('#resetDemo',root).addEventListener('click',()=>confirmDialog('Reiniciar datos de demostración','Se restaurará la semilla original de la base de datos (o el modo local).',async ()=>{
@@ -1456,7 +1455,7 @@ function tick() {
     const [h,m] = state.shift.opened.split(':').map(Number);
     const now = new Date();
     const mins = Math.max(0, (now.getHours()*60 + now.getMinutes()) - (h*60 + m));
-    $('#shiftMeta').textContent = `Fondo ${money(state.shift.fund)} · ${Math.floor(mins/60)}h ${String(mins%60).padStart(2,'0')}m`;
+    $('#shiftMeta').textContent = `Fondo ${money(state.shift.fund)} ${Math.floor(mins/60)}h ${String(mins%60).padStart(2,'0')}m`;
   }
 }
 setInterval(tick, 30000); tick();
@@ -1465,7 +1464,7 @@ function renderAll() {
   if (state.screen === 'pos') { renderProducts(); renderCart(); }
   if (state.screen === 'clientes') { renderClientList(); renderClientDetail(); }
   if (state.screen === 'factura' && !state.lastSale) {
-    state.lastSale = { no:428, date:today(), client:clients[0], method:'Efectivo · Contado', invoice:'001-001-01-00045231',
+    state.lastSale = { no:428, date:today(), client:clients[0], method:'Efectivo Contado', invoice:'001-001-01-00045231',
       lines:[{name:'Arroz 5 lb',qty:2,price:78,isv:15,subtotal:156},{name:'Aceite 1 L',qty:1,price:92,isv:15,subtotal:92},{name:'Frijol rojo 2 lb',qty:1,price:68,isv:15,subtotal:68}],
       totals:{b15:316,b18:0,ex:0,isv:round(316*.15),disc:0,total:round(316*1.15)} };
     renderInvoice(state.lastSale);
@@ -1493,7 +1492,7 @@ async function reconnect() {
   } catch (_) { useApi = false; updateApiChip(); }
 }
 window.addEventListener('online', reconnect);
-window.addEventListener('offline', () => { useApi = false; updateApiChip(); toast('Sin conexión · las ventas se guardarán en cola', 'warn'); });
+window.addEventListener('offline', () => { useApi = false; updateApiChip(); toast('Sin conexión las ventas se guardarán en cola', 'warn'); });
 setInterval(syncPendingSales, 15000);
 setInterval(() => { if (state.screen === 'dashboard' && useApi && navigator.onLine) renderDashboard(); }, 30000);
 if (API_ON && 'serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
@@ -1513,7 +1512,7 @@ async function boot() {
       try {
         const d = await api('/api/state');
         if (d && Array.isArray(d.products) && d.products.length) { applyRemote(d); useApi = true; }
-      } catch (err) { toast('API no disponible (' + err.message + ') · modo local', 'warn'); }
+      } catch (err) { toast('API no disponible (' + err.message + ') modo local', 'warn'); }
     }
     if (!useApi) loadData();
     if (state.shift) {
