@@ -1,9 +1,9 @@
 # JET, Contexto compartido del equipo
 
 > Archivo generado automáticamente por JET. No lo edites a mano.
-> Proyecto: **IngenierSystemClassHerarldoPlus**  Actualizado: `2026-11-30T17:48:29.849082845+00:00`
+> Proyecto: **IngenierSystemClassHerarldoPlus**  Actualizado: `2026-11-30T18:32:51.717889937+00:00`
 
-**Resumen:** 0 abiertas, 1 en curso, 1 bloqueadas, 28 completadas, 1 personas
+**Resumen:** 0 abiertas, 1 en curso, 1 bloqueadas, 29 completadas, 1 personas
 
 ## Reglas obligatorias para agentes de IA
 
@@ -40,6 +40,8 @@
 
 ## Completadas recientemente
 
+- **JET-KARNS4**  Auditoría UX/WCAG 2.2 nivel AA para producción  completada por ekbfjefbfb  rama `main`  commit `c4554ab`
+  - Resultado: Resultado: prototipo auditado bajo Laws of UX, Nielsen, Baymard, WCAG 2.2 AA, Apple HIG, Material 3 y Refactoring UI. Corregidos labels, contraste, targets Fitts, limpieza visual y enlace innecesario. Pruebas: axe 0 violaciones, 0 targets pequeños, smoke 0 errores, pytest 10/10,…
 - **JET-H7PCSL**  Limpieza absoluta del sidebar y un solo cierre  completada por ekbfjefbfb  rama `main`  commit `884ffc2`
   - Resultado: Resultado: sidebar inverso y limpio, un solo control para abrir/cerrar, sin puntos ni separadores innecesarios. Pruebas: pytest 8/8, smoke Chromium 0 errores, jet_verify passed, jet_audit sin hallazgos, service worker v10. Push main 884ffc2 y gh-pages 6d5afeb completado.
 - **JET-WHTDYL**  Unificar botones de menú y producción ready  completada por ekbfjefbfb  rama `main`  commit `d0e5d81`
@@ -68,8 +70,6 @@
   - Resultado: Resultado: prototipo real revalidado y corregido contra la rúbrica oficial. Login por tipo de usuario, historial de compras persistente, pagos combinados completos, dashboard con rentabilidad real por cliente, seguridad de bitácora y manual breve. Pruebas: API+Chromium independi…
 - **JET-WZTXPV**  Acceso demo sin PIN obligatorio  completada por ekbfjefbfb  rama `main`  commit `8c2f40d`
   - Resultado: Resultado: cualquier PIN o clave abre la demo; el número de empleado selecciona rol y desconocido entra como cajero. COAGRO_DEMO_OPEN=0 conserva validación estricta. Cambios: backend, login UI, documentación, smoke y caché offline v2. Pruebas: API abierta 1001/cualquier-clave, 9…
-- **JET-Z6FQ76**  Acceso rápido con número de empleado y PIN 1234  completada por ekbfjefbfb  rama `main`  commit `f15cc76`
-  - Resultado: Completado. Login con número de empleado y PIN de 4 dígitos; PIN demo 1234 protegido con PBKDF2. Códigos 1001 cajero, 1002 vendedor, 1003 créditos, 1004 gerente, 1005 admin. API acepta employee_code/pin y conserva compatibilidad legacy. UI, ayuda y documentación actualizadas. Pr…
 
 ## Conversación reciente
 

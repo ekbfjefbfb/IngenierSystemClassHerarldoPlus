@@ -3,7 +3,7 @@
   "project": "IngenierSystemClassHerarldoPlus",
   "project_id": "github:ekbfjefbfb/ingeniersystemclassherarldoplus",
   "created_at": "2026-11-25T22:10:33.400822812Z",
-  "updated_at": "2026-11-30T17:48:29.849082845Z",
+  "updated_at": "2026-11-30T18:32:51.717889937Z",
   "developers": {
     "ekbfjefbfb": {
       "id": "ekbfjefbfb",
@@ -551,6 +551,67 @@
           "author_name": "ekbfjefbfb",
           "body": "Resultado: prototipo real revalidado y corregido contra la rúbrica oficial. Login por tipo de usuario, historial de compras persistente, pagos combinados completos, dashboard con rentabilidad real por cliente, seguridad de bitácora y manual breve. Pruebas: API+Chromium independiente OK; smoke permanente login por rol + apertura + pago combinado + factura + historial, créditos sin POS, admin móvil 390, 0 errores; service worker v3 OK; sintaxis y diff check OK. Commit fffeeb5 pusheado a main y gh-pages (557fa5f). GitHub Pages reportó build en curso. Límites: SAR/banco/QR simulados, backend público persistente y Figma/Balsamiq pendientes.",
           "created_at": "2026-11-29T04:05:37.937922981Z"
+        }
+      ]
+    },
+    "JET-KARNS4": {
+      "id": "JET-KARNS4",
+      "title": "Auditoría UX/WCAG 2.2 nivel AA para producción",
+      "context": "Aplicar Laws of UX (Fitts, Hick, Jakob, Miller, aesthetic-usability, reduced motion), heurísticas Nielsen, evidencia Baymard, WCAG 2.2 AA, Apple HIG, Material Design 3 y Refactoring UI. Auditar prototipo real con teclado, targets, contraste, estados, labels, responsive, errores y limpieza visual; eliminar puntos/separadores innecesarios; verificar un solo usuario real; ejecutar smoke, pytest, jet_verify, jet_audit. Archivos: prototipo/index.html, app.js, styles.css, sw.js, tests/smoke.py, tests/test_production.py.",
+      "status": "done",
+      "priority": "urgent",
+      "assignee_id": "ekbfjefbfb",
+      "assignee_name": "ekbfjefbfb",
+      "created_by_id": "ekbfjefbfb",
+      "created_by_name": "ekbfjefbfb",
+      "branch": "main",
+      "files": [
+        "prototipo/app.js",
+        "prototipo/index.html",
+        "prototipo/styles.css",
+        "prototipo/sw.js",
+        "prototipo/tests/smoke.py",
+        "tests/test_production.py"
+      ],
+      "created_at": "2026-11-30T17:55:55.302104320Z",
+      "updated_at": "2026-11-30T18:32:51.717864525Z",
+      "started_at": "2026-11-30T17:56:03.066299290Z",
+      "completed_at": "2026-11-30T18:32:51.717864525Z",
+      "completed_by_id": "ekbfjefbfb",
+      "completed_by_name": "ekbfjefbfb",
+      "completed_branch": "main",
+      "status_changed_at": "2026-11-30T18:32:51.717864525Z",
+      "commit": "c4554ab",
+      "agent": "opencode",
+      "archived": false,
+      "notes": [
+        {
+          "id": "bd1fc89d-fa3d-4548-ab6c-ce4d798aae75",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Auditoría UX/WCAG cerrada: axe 0 violaciones en 8 pantallas, targets móviles 0 menores de 44 px, smoke 0 errores, pytest 10/10. Corregidos labels accesibles, contraste donut, escala Fitts, enlace PIN innecesario y separadores visibles. Falta commit, verify, audit y push.",
+          "created_at": "2026-11-30T18:31:27.780540136Z"
+        },
+        {
+          "id": "8676e08c-34cb-492a-8b82-f918a97086a7",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Evidencia real (python en verde): compile OK (codigo 0), test OK (codigo 0). Commit verificado: c4554ab. Hash: 89a094aa725cb4a6.",
+          "created_at": "2026-11-30T18:32:18.104217328Z"
+        },
+        {
+          "id": "39fe2e10-5494-4c08-bb38-b90584f24dc2",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Auditoría UX/WCAG publicada: axe 0 violaciones en 8 pantallas, 0 targets móviles menores de 44 px, smoke 0 errores, pytest 10/10, jet_verify verde, jet_audit sin hallazgos. Push main c4554ab y gh-pages ec418b5.",
+          "created_at": "2026-11-30T18:32:51.518034241Z"
+        },
+        {
+          "id": "8eaa85ad-6820-4c19-a26c-6ebc8c2b0d41",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Resultado: prototipo auditado bajo Laws of UX, Nielsen, Baymard, WCAG 2.2 AA, Apple HIG, Material 3 y Refactoring UI. Corregidos labels, contraste, targets Fitts, limpieza visual y enlace innecesario. Pruebas: axe 0 violaciones, 0 targets pequeños, smoke 0 errores, pytest 10/10, jet_verify passed, jet_audit sin hallazgos. Push main c4554ab y gh-pages ec418b5.",
+          "created_at": "2026-11-30T18:32:51.717864525Z"
         }
       ]
     },
@@ -1445,6 +1506,60 @@
   },
   "evidence": {},
   "events": [
+    {
+      "id": "b0678765-0610-4354-a4a1-f1abe132e7d3",
+      "at": "2026-11-30T18:32:51.717864525Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_completed",
+      "task_id": "JET-KARNS4",
+      "message": "completó «Auditoría UX/WCAG 2.2 nivel AA para producción», rama main, commit c4554ab"
+    },
+    {
+      "id": "30026874-3907-43d3-8496-4f4e2668c4cb",
+      "at": "2026-11-30T18:32:51.518034241Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-KARNS4",
+      "message": "avanzó «Auditoría UX/WCAG 2.2 nivel AA para producción»: Auditoría UX/WCAG publicada: axe 0 violaciones en 8 pantallas, 0 targets móviles menores de 44 px, smoke 0 errores, pytest 10/10, jet_verify verde, jet_audit sin hallazgos. Push main c4554ab y gh-pages ec418b5."
+    },
+    {
+      "id": "0ef7d846-9055-4947-8d05-c24f4d1c212e",
+      "at": "2026-11-30T18:32:18.104217328Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-KARNS4",
+      "message": "adjuntó evidencia de verificación: Evidencia real (python en verde): compile OK (codigo 0), test OK (codigo 0). Commit verificado: c4554ab. Hash: 89a094aa725cb4a6."
+    },
+    {
+      "id": "75d2b996-b40a-492c-b3ff-827356d8f6a4",
+      "at": "2026-11-30T18:31:27.780540136Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-KARNS4",
+      "message": "avanzó «Auditoría UX/WCAG 2.2 nivel AA para producción»: Auditoría UX/WCAG cerrada: axe 0 violaciones en 8 pantallas, targets móviles 0 menores de 44 px, smoke 0 errores, pytest 10/10. Corregidos labels accesibles, contraste donut, escala Fitts, enlace PIN innecesario y separadores visibles. Falta commit, verify, audit y push."
+    },
+    {
+      "id": "a7e603c7-b7e1-4a4f-afd1-f96de706e72a",
+      "at": "2026-11-30T17:56:03.066299290Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_taken",
+      "task_id": "JET-KARNS4",
+      "message": "tomó «Auditoría UX/WCAG 2.2 nivel AA para producción» y comenzó a trabajar"
+    },
+    {
+      "id": "55a7b177-abfe-46d2-8ff5-ddc196b6603d",
+      "at": "2026-11-30T17:55:55.302104320Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_created",
+      "task_id": "JET-KARNS4",
+      "message": "creó «Auditoría UX/WCAG 2.2 nivel AA para producción» para ekbfjefbfb"
+    },
     {
       "id": "0236d9ab-53bb-4cdd-a09a-b677ab54f7a1",
       "at": "2026-11-30T17:48:29.849045418Z",
