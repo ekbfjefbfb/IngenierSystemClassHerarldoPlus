@@ -3,7 +3,7 @@
   "project": "IngenierSystemClassHerarldoPlus",
   "project_id": "github:ekbfjefbfb/ingeniersystemclassherarldoplus",
   "created_at": "2026-11-25T22:10:33.400822812Z",
-  "updated_at": "2026-11-29T12:00:09.979734122Z",
+  "updated_at": "2026-11-30T17:37:46.389722773Z",
   "developers": {
     "ekbfjefbfb": {
       "id": "ekbfjefbfb",
@@ -17,7 +17,7 @@
       "role_updated_at": "2026-11-25T22:10:34.589741515Z",
       "role_provisional": false,
       "joined_at": "2026-11-25T22:10:34.589741515Z",
-      "last_seen": "2026-11-29T02:29:05.770735039Z",
+      "last_seen": "2026-11-30T15:50:25.469093095Z",
       "presence": {
         "x": 0.6515287,
         "y": 0.38356182,
@@ -1084,6 +1084,80 @@
         }
       ]
     },
+    "JET-WHTDYL": {
+      "id": "JET-WHTDYL",
+      "title": "Unificar botones de menú y producción ready",
+      "context": "Usuario pide producción ready, limpiar puntos/guías innecesarios, mejorar color de botones según panel/sidebar, hacer que abrir/cerrar sean funcionales y del mismo color, no café raro. Ajustar CSS, eventos, accesibilidad, cache y pruebas. Archivos: prototipo/index.html, app.js, styles.css, sw.js, tests/smoke.py.",
+      "status": "done",
+      "priority": "urgent",
+      "assignee_id": "ekbfjefbfb",
+      "assignee_name": "ekbfjefbfb",
+      "created_by_id": "ekbfjefbfb",
+      "created_by_name": "ekbfjefbfb",
+      "branch": "main",
+      "files": [
+        "prototipo/app.js",
+        "prototipo/index.html",
+        "prototipo/styles.css",
+        "prototipo/sw.js",
+        "prototipo/tests/smoke.py"
+      ],
+      "created_at": "2026-11-30T15:55:21.717227521Z",
+      "updated_at": "2026-11-30T17:37:46.389670120Z",
+      "started_at": "2026-11-30T15:55:29.265470806Z",
+      "completed_at": "2026-11-30T17:37:46.389670120Z",
+      "completed_by_id": "ekbfjefbfb",
+      "completed_by_name": "ekbfjefbfb",
+      "completed_branch": "main",
+      "status_changed_at": "2026-11-30T17:37:46.389670120Z",
+      "commit": "d0e5d81",
+      "agent": "opencode",
+      "archived": false,
+      "notes": [
+        {
+          "id": "5ff529ed-6e7a-447c-b403-a5b1a2e9db1e",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Unificados los botones de abrir/cerrar del sidebar: mismo color, superficie, borde, tamaño y hover; eliminados puntos/guías visuales innecesarios del sidebar y procesamiento. Cache actualizado. Sigue verificación y producción ready.",
+          "created_at": "2026-11-30T15:55:39.856888924Z"
+        },
+        {
+          "id": "9d3fecd5-7d53-4023-8e00-17bc2a9fcc8d",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Evidencia real (python en rojo): compile OK (codigo 0), test FALLO (codigo 5). Commit verificado: 86d39e37. Hash: c6642f6438cd3461.",
+          "created_at": "2026-11-30T17:28:57.441240101Z"
+        },
+        {
+          "id": "e3fe1268-f530-4671-8038-cc966270efea",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Verificación cerrada: pytest 7/7, smoke Chromium 0 errores, botones abrir/cerrar con mismo color/base/borde/tamaño, hover consistente, puntos decorativos eliminados, caché v9. Falta commit, jet_verify final, jet_audit y push.",
+          "created_at": "2026-11-30T17:36:19.463109335Z"
+        },
+        {
+          "id": "2519fedf-2676-4ead-9a04-5051a248c3ce",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Evidencia real (python en verde): compile OK (codigo 0), test OK (codigo 0). Commit verificado: d0e5d81. Hash: 5a120f31cbf038e0.",
+          "created_at": "2026-11-30T17:36:53.479119367Z"
+        },
+        {
+          "id": "13758d8e-df04-41e2-896e-00e434bbccdf",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Producción ready completada: same-style toggle buttons, sin puntos decorativos, caché v9, pytest 7/7, smoke Chromium 0 errores, jet_verify compile/test OK (hash 5a120f31), jet_audit sin hallazgos. Push main d0e5d81 y gh-pages 83d4d32. Mensajes de equipo registrados en chat JET.",
+          "created_at": "2026-11-30T17:37:46.134786198Z"
+        },
+        {
+          "id": "492a65d0-d1e2-46dd-854a-394137c04c6f",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Resultado: botones de menú unificados, funcionales y sin estilo café raro; interfaz limpia y lista para producción en frontend. Pruebas: pytest 7/7, smoke Chromium 0 errores, node/py syntax OK, jet_verify passed, jet_audit sin hallazgos. Push main d0e5d81 y gh-pages 83d4d32; Pages build en curso.",
+          "created_at": "2026-11-30T17:37:46.389670120Z"
+        }
+      ]
+    },
     "JET-WP7RDV": {
       "id": "JET-WP7RDV",
       "title": "Pulido final de producción y accesibilidad",
@@ -1308,7 +1382,113 @@
       ]
     }
   },
+  "evidence": {},
   "events": [
+    {
+      "id": "6a74f480-9dee-49d0-9b90-bf56cf699bd3",
+      "at": "2026-11-30T17:37:46.389670120Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_completed",
+      "task_id": "JET-WHTDYL",
+      "message": "completó «Unificar botones de menú y producción ready», rama main, commit d0e5d81"
+    },
+    {
+      "id": "2eab5072-b2c3-4cf5-a5a2-5bc0169864dc",
+      "at": "2026-11-30T17:37:46.134786198Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-WHTDYL",
+      "message": "avanzó «Unificar botones de menú y producción ready»: Producción ready completada: same-style toggle buttons, sin puntos decorativos, caché v9, pytest 7/7, smoke Chromium 0 errores, jet_verify compile/test OK (hash 5a120f31), jet_audit sin hallazgos. Push main d0e5d81 y gh-pages 83d4d32. Mensajes de equipo registrados en chat JET."
+    },
+    {
+      "id": "53a38791-b989-4d62-b1aa-06e0a7dcba57",
+      "at": "2026-11-30T17:37:27.268800686Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "chat_message",
+      "message": "[Publicación] Commit d0e5d81 en main y gh-pages 83d4d32; frontend listo para defensa con backend local en localhost."
+    },
+    {
+      "id": "6cb7c198-7109-4c5c-b5f7-8431743c44c8",
+      "at": "2026-11-30T17:37:27.221418681Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "chat_message",
+      "message": "[QA] Verificación real: pytest 7/7, smoke Chromium 0 errores, jet_verify compile/test en verde y jet_audit sin hallazgos."
+    },
+    {
+      "id": "4da3e347-3027-47d1-ba86-ca3f5eaac93f",
+      "at": "2026-11-30T17:37:27.156663519Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "chat_message",
+      "message": "[UI/UX] Botones de abrir y cerrar del sidebar unificados: misma superficie, borde, color, tamaño y hover; se eliminaron puntos y guías decorativas."
+    },
+    {
+      "id": "32ce6005-ab80-494d-b0e9-8cbaf048bd38",
+      "at": "2026-11-30T17:36:53.479119367Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-WHTDYL",
+      "message": "adjuntó evidencia de verificación: Evidencia real (python en verde): compile OK (codigo 0), test OK (codigo 0). Commit verificado: d0e5d81. Hash: 5a120f31cbf038e0."
+    },
+    {
+      "id": "6d4b02da-5b38-44b8-a502-52c012355019",
+      "at": "2026-11-30T17:36:19.463109335Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-WHTDYL",
+      "message": "avanzó «Unificar botones de menú y producción ready»: Verificación cerrada: pytest 7/7, smoke Chromium 0 errores, botones abrir/cerrar con mismo color/base/borde/tamaño, hover consistente, puntos decorativos eliminados, caché v9. Falta commit, jet_verify final, jet_audit y push."
+    },
+    {
+      "id": "1f167dba-c95d-4b09-9bc4-70845e08e5d2",
+      "at": "2026-11-30T17:29:14.395187326Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "system",
+      "task_id": "JET-WHTDYL",
+      "message": "editó «Unificar botones de menú y producción ready»"
+    },
+    {
+      "id": "9bbf0c19-98f5-4d7e-91bc-56614fd9c10a",
+      "at": "2026-11-30T17:28:57.441240101Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-WHTDYL",
+      "message": "adjuntó evidencia de verificación: Evidencia real (python en rojo): compile OK (codigo 0), test FALLO (codigo 5). Commit verificado: 86d39e37. Hash: c6642f6438cd3461."
+    },
+    {
+      "id": "26771a4a-61da-40ed-8082-e9026711a6da",
+      "at": "2026-11-30T15:55:39.856888924Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-WHTDYL",
+      "message": "avanzó «Unificar botones de menú y producción ready»: Unificados los botones de abrir/cerrar del sidebar: mismo color, superficie, borde, tamaño y hover; eliminados puntos/guías visuales innecesarios del sidebar y procesamiento. Cache actualizado. Sigue verificación y producción ready."
+    },
+    {
+      "id": "157a2639-9750-420a-b42a-d75c1dca8f67",
+      "at": "2026-11-30T15:55:29.265470806Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_taken",
+      "task_id": "JET-WHTDYL",
+      "message": "tomó «Unificar botones de menú y producción ready» y comenzó a trabajar"
+    },
+    {
+      "id": "3ecb528b-51ab-423d-af42-cc410ea6fdcc",
+      "at": "2026-11-30T15:55:21.717227521Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_created",
+      "task_id": "JET-WHTDYL",
+      "message": "creó «Unificar botones de menú y producción ready» para ekbfjefbfb"
+    },
     {
       "id": "239d392f-349c-450f-8d4f-6d70c2209e67",
       "at": "2026-11-29T12:00:09.979700754Z",

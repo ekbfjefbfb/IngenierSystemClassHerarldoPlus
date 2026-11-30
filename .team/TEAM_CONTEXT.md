@@ -1,9 +1,9 @@
 # JET, Contexto compartido del equipo
 
 > Archivo generado automáticamente por JET. No lo edites a mano.
-> Proyecto: **IngenierSystemClassHerarldoPlus**  Actualizado: `2026-11-29T12:00:09.979734122+00:00`
+> Proyecto: **IngenierSystemClassHerarldoPlus**  Actualizado: `2026-11-30T17:37:46.389722773+00:00`
 
-**Resumen:** 0 abiertas, 1 en curso, 1 bloqueadas, 26 completadas, 1 personas
+**Resumen:** 0 abiertas, 1 en curso, 1 bloqueadas, 27 completadas, 1 personas
 
 ## Reglas obligatorias para agentes de IA
 
@@ -40,6 +40,8 @@
 
 ## Completadas recientemente
 
+- **JET-WHTDYL**  Unificar botones de menú y producción ready  completada por ekbfjefbfb  rama `main`  commit `d0e5d81`
+  - Resultado: Resultado: botones de menú unificados, funcionales y sin estilo café raro; interfaz limpia y lista para producción en frontend. Pruebas: pytest 7/7, smoke Chromium 0 errores, node/py syntax OK, jet_verify passed, jet_audit sin hallazgos. Push main d0e5d81 y gh-pages 83d4d32; Pag…
 - **JET-FKLSBR**  Consolidar fase 1, ocho wireframes y URL pública  completada por ekbfjefbfb  rama `main`  commit `1ecb40d`
   - Resultado: Resultado: fase 1 compacta de 12 páginas, ocho wireframes y URL pública estática consolidados. Evidencia: commit 1ecb40d; PDF y wireframes verificados visualmente; URL pública final verificada. Figma/Balsamiq sigue bloqueado en JET-TVD6WK.
 - **JET-TUYHL3**  Añadir requirements.txt para build de Python  completada por ekbfjefbfb  rama `main`  commit `ab74c02`
@@ -68,12 +70,12 @@
   - Resultado: Completado. Login con número de empleado y PIN de 4 dígitos; PIN demo 1234 protegido con PBKDF2. Códigos 1001 cajero, 1002 vendedor, 1003 créditos, 1004 gerente, 1005 admin. API acepta employee_code/pin y conserva compatibilidad legacy. UI, ayuda y documentación actualizadas. Pr…
 - **JET-6T377W**  Verificación final de cumplimiento de la consigna  completada por ekbfjefbfb  rama `main`  commit `815eeaf`
   - Resultado: Verificación completada. 14/14 RF, 8/8 RNF, 6/6 módulos y 7/7 tablas. Documento fase 1 de 12 páginas, 8 wireframes, guía de 23 páginas y URL pública verificada. Cinco suites con 0 errores; API, ACID, idempotencia, promociones, crédito, cobranza, dashboard, comisiones, PWA/offlin…
-- **JET-YVXQEN**  Derivar comisiones y metas desde ventas persistentes  completada por ekbfjefbfb  rama `main`  commit `aa5984c`
-  - Resultado: Completado. Metas mensuales persistentes en seller_goals. /api/dashboard calcula ventas por vendedor y equipo, cumplimiento, tasa y comisión desde sales. UI y metas usan esos datos, sin caché estática. Verificado: Alberto 89.70/meta 28000/0.3%/2.5%/2.24; Carlos 89.70/meta 24000/…
 
 ## Conversación reciente
 
-_Sin mensajes del equipo._
+- `2026-11-30T17:37:27.156663519+00:00`  **ekbfjefbfb**  [UI/UX] Botones de abrir y cerrar del sidebar unificados: misma superficie, borde, color, tamaño y hover; se eliminaron puntos y guías decorativas.
+- `2026-11-30T17:37:27.221418681+00:00`  **ekbfjefbfb**  [QA] Verificación real: pytest 7/7, smoke Chromium 0 errores, jet_verify compile/test en verde y jet_audit sin hallazgos.
+- `2026-11-30T17:37:27.268800686+00:00`  **ekbfjefbfb**  [Publicación] Commit d0e5d81 en main y gh-pages 83d4d32; frontend listo para defensa con backend local en localhost.
 
 ## Últimos eventos
 
@@ -105,7 +107,7 @@ _Sin mensajes del equipo._
 
 ## Equipo
 
-- ekbfjefbfb  id `ekbfjefbfb`  rol **Jefe**  última señal `2026-11-29T02:29:05.770735039+00:00`
+- ekbfjefbfb  id `ekbfjefbfb`  rol **Jefe**  última señal `2026-11-30T15:50:25.469093095+00:00`
 
 ## CLI JET
 
