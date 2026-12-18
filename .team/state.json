@@ -3,7 +3,7 @@
   "project": "IngenierSystemClassHerarldoPlus",
   "project_id": "github:ekbfjefbfb/ingeniersystemclassherarldoplus",
   "created_at": "2026-11-25T22:10:33.400822812Z",
-  "updated_at": "2026-12-18T17:38:38.366882952Z",
+  "updated_at": "2026-12-18T17:47:44.699221972Z",
   "developers": {
     "ekbfjefbfb": {
       "id": "ekbfjefbfb",
@@ -17,13 +17,13 @@
       "role_updated_at": "2026-11-25T22:10:34.589741515Z",
       "role_provisional": false,
       "joined_at": "2026-11-25T22:10:34.589741515Z",
-      "last_seen": "2026-12-18T17:38:38.366881342Z",
+      "last_seen": "2026-12-18T17:48:05.795641815Z",
       "presence": {
-        "x": 0.36590582,
-        "y": 0.9713467,
+        "x": 0.5,
+        "y": 0.5,
         "view": "Tareas",
         "on_board": false,
-        "at": "2026-12-03T02:12:41.062294831Z"
+        "at": "2026-12-18T17:48:05.795641815Z"
       }
     }
   },
@@ -1698,6 +1698,14 @@
       "kind": "repo_commit",
       "message": "336916f3: Aislar esquema PostgreSQL COAGRO",
       "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/336916f3d24073fb951c5139e7eaf15786e7f035"
+    },
+    {
+      "id": "git-branch-336916f3d24073fb-main-wt-jet-84kqkg",
+      "at": "2026-12-01T22:52:29Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_branch",
+      "message": "rama main-wt-jet-84kqkg (336916f3)"
     },
     {
       "id": "git-branch-336916f3d24073fb-main",

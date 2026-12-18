@@ -1,7 +1,7 @@
 # JET, Contexto compartido del equipo
 
 > Archivo generado automáticamente por JET. No lo edites a mano.
-> Proyecto: **IngenierSystemClassHerarldoPlus**  Actualizado: `2026-12-18T17:38:38.366882952+00:00`
+> Proyecto: **IngenierSystemClassHerarldoPlus**  Actualizado: `2026-12-18T17:47:44.699221972+00:00`
 
 **Resumen:** 0 abiertas, 2 en curso, 0 bloqueadas, 32 completadas, 1 personas
 
@@ -81,7 +81,6 @@
 
 ## Últimos eventos
 
-- `2026-11-30T18:34:08.424302084+00:00`  **TAREA TOMADA**  ekbfjefbfb  JET-S458R8  tomó «Auditoría senior anti fallos silenciosos y E2E caos» y comenzó a trabajar
 - `2026-11-30T20:29:06.990687242+00:00`  **AVANCE**  ekbfjefbfb  JET-S458R8  avanzó «Auditoría senior anti fallos silenciosos y E2E caos»: Resultado parcial: cerrados `write_state` con FK, `/api/reset` preservando sesión, `evaluate_credit` en la misma transacción, `collection_events.invoice_id`, `processing`, `pers…
 - `2026-11-30T20:30:28+00:00`  **GIT**  ekbfjefbfb  7d09c5b8: Cerrar recorrido E2E y endurecer transacciones
 - `2026-11-30T20:30:36.992417222+00:00`  **AVANCE**  ekbfjefbfb  JET-S458R8  adjuntó evidencia de verificación: Evidencia real (python en verde): compile OK (codigo 0), test OK (codigo 0). Commit verificado: HEAD. Hash: 7a06be078633c143.
@@ -105,11 +104,12 @@
 - `2026-12-01T17:32:53.029821035+00:00`  **AVANCE**  ekbfjefbfb  JET-84KQKG  avanzó «Desplegar backend público COAGRO con persistencia»: Se recibe PostgreSQL remoto; `psycopg` conecta pero `con.execute(SCHEMA)` falla `UndefinedColumn column id referenced...`. No secretos en repo.
 - `2026-12-01T22:29:55.328762069+00:00`  **DESBLOQUEO**  ekbfjefbfb  JET-TVD6WK  desbloqueó «Cerrar cumplimiento de entregables Moodle y Figma/Balsamiq»
 - `2026-12-01T22:52:29+00:00`  **RAMA**  ekbfjefbfb  rama main (336916f3)
+- `2026-12-01T22:52:29+00:00`  **RAMA**  ekbfjefbfb  rama main-wt-jet-84kqkg (336916f3)
 - `2026-12-01T22:52:29+00:00`  **GIT**  ekbfjefbfb  336916f3: Aislar esquema PostgreSQL COAGRO
 
 ## Equipo
 
-- ekbfjefbfb  id `ekbfjefbfb`  rol **Jefe**  última señal `2026-12-18T17:38:38.366881342+00:00`
+- ekbfjefbfb  id `ekbfjefbfb`  rol **Jefe**  última señal `2026-12-18T17:48:05.795641815+00:00`
 
 ## CLI JET
 
