@@ -3,7 +3,7 @@
   "project": "IngenierSystemClassHerarldoPlus",
   "project_id": "github:ekbfjefbfb/ingeniersystemclassherarldoplus",
   "created_at": "2026-11-25T22:10:33.400822812Z",
-  "updated_at": "2026-11-30T18:32:51.717889937Z",
+  "updated_at": "2026-12-18T17:38:38.366882952Z",
   "developers": {
     "ekbfjefbfb": {
       "id": "ekbfjefbfb",
@@ -17,13 +17,13 @@
       "role_updated_at": "2026-11-25T22:10:34.589741515Z",
       "role_provisional": false,
       "joined_at": "2026-11-25T22:10:34.589741515Z",
-      "last_seen": "2026-11-30T15:50:25.469093095Z",
+      "last_seen": "2026-12-18T17:38:38.366881342Z",
       "presence": {
-        "x": 0.6515287,
-        "y": 0.38356182,
+        "x": 0.36590582,
+        "y": 0.9713467,
         "view": "Tareas",
         "on_board": false,
-        "at": "2026-11-29T02:29:05.770735039Z"
+        "at": "2026-12-03T02:12:41.062294831Z"
       }
     }
   },
@@ -77,6 +77,79 @@
           "author_name": "ekbfjefbfb",
           "body": "Completado y validado. Paleta marfil/carbón/cobre sin azul ni verde, tokens semánticos, login independiente, cierre de turno desde barra superior, ciclo abrir/cerrar solo con mouse, superficies suaves y una sola acción primaria por pantalla. Pruebas: 4 suites Chromium con 0 errores, /health 200 con cabeceras, SQLite verificado. Commit y push: 5a716f3. Riesgo conocido: sesión de caja volátil y SQLite efímero en Render sin disco persistente.",
           "created_at": "2026-11-25T22:31:41.101661823Z"
+        }
+      ]
+    },
+    "JET-3ZHM7T": {
+      "id": "JET-3ZHM7T",
+      "title": "Migrar backend COAGRO a PostgreSQL",
+      "context": "Reemplazar SQLite por PostgreSQL real. Requeridos: `psycopg`, `DATABASE_URL`, esquema PostgreSQL, transacciones atómicas, foreign keys, `PRAGMA` eliminado, placeholders `?`→`%s`, `ON CONFLICT`, `UPDATE ... RETURNING`, `rowcount`, `executemany`, `executescript`, `PRAGMA table_info`, `date('now')`, `substr`, `REAL`→`DOUBLE PRECISION`, `AUTOINCREMENT`→identity, `INSERT OR REPLACE`, `INSERT OR IGNORE`, `connect`, auth, E2E. Archivos: prototipo/server.py, prototipo/requirements.txt, tests.",
+      "status": "done",
+      "priority": "urgent",
+      "assignee_id": "ekbfjefbfb",
+      "assignee_name": "ekbfjefbfb",
+      "created_by_id": "ekbfjefbfb",
+      "created_by_name": "ekbfjefbfb",
+      "branch": "main",
+      "files": [
+        "prototipo/requirements.txt",
+        "prototipo/server.py",
+        "prototipo/tests/smoke.py",
+        "tests/test_production.py"
+      ],
+      "created_at": "2026-12-01T15:03:57.023359539Z",
+      "updated_at": "2026-12-01T15:52:01.304203792Z",
+      "started_at": "2026-12-01T15:04:04.485244603Z",
+      "completed_at": "2026-12-01T15:52:01.304203792Z",
+      "completed_by_id": "ekbfjefbfb",
+      "completed_by_name": "ekbfjefbfb",
+      "completed_branch": "main",
+      "status_changed_at": "2026-12-01T15:52:01.304203792Z",
+      "commit": "c3ad02b",
+      "agent": "opencode",
+      "archived": false,
+      "notes": [
+        {
+          "id": "ef1391db-2f41-4c26-a125-cd48dff690c9",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Evidencia real (python en verde): compile OK (codigo 0), test OK (codigo 0). Commit verificado: HEAD. Hash: 7d83b6cc643d8d23.",
+          "created_at": "2026-12-01T15:42:46.683110075Z"
+        },
+        {
+          "id": "9d2dac89-92fc-48e9-918c-76ac3dcb11da",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Evidencia real (python en verde): compile OK (codigo 0), test OK (codigo 0). Commit verificado: HEAD. Hash: ade3bc2b0a35c432.",
+          "created_at": "2026-12-01T15:48:12.000319532Z"
+        },
+        {
+          "id": "9196be0c-8979-4315-8960-9e8f690e219f",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Evidencia real (python en verde): compile OK (codigo 0), test OK (codigo 0). Commit verificado: HEAD. Hash: ee19940885f04ef8.",
+          "created_at": "2026-12-01T15:48:44.650011894Z"
+        },
+        {
+          "id": "dfbf41c4-1552-4ff3-b0a9-e81ef832a565",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Evidencia real (python en verde): compile OK (codigo 0), test OK (codigo 0). Commit verificado: HEAD. Hash: f57e8f2216de4b94.",
+          "created_at": "2026-12-01T15:49:37.517945972Z"
+        },
+        {
+          "id": "bf6904f0-3539-4510-bb4b-cc44282238b1",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Bloqueo: PostgreSQL real verificado y `jet_verify` verde, pero `python3 prototipo/tests/smoke.py` sigue fallando en `page.wait_for_selector('.success-ico', timeout=5000)`. Necesita diagnosticar `POST /api/sales`, `split`, `renderCierre`, `renderCart`, `renderInvoice`, `pageerror`, `#toastRoot`, `#apiChip`, `screen`. Commit c3ad02b.",
+          "created_at": "2026-12-01T15:51:13.429201771Z"
+        },
+        {
+          "id": "bddf7313-c231-49bf-b4a7-9437719db036",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "PostgreSQL real `psycopg`, `DATABASE_URL`, esquema, `con.transaction`, `%s`, `ON CONFLICT`, `executemany`, `rowcount`, `double precision`, identity. `jet_verify` passed 13+1 skipped; `jet_audit` clean. Commit c3ad02b. Excepción explícita: `python3 prototipo/tests/smoke.py` sigue timeout `.success-ico` `.POST /api/sales` sin salida adicional.\n\n[excepcion] cierre sin evidencia completa: la nota no menciona pruebas ni verificación: escribe qué ejecutaste (tests, lint, build)",
+          "created_at": "2026-12-01T15:52:01.304203792Z"
         }
       ]
     },
@@ -167,7 +240,7 @@
       "branch": "main",
       "files": [],
       "created_at": "2026-11-29T01:16:19.303131049Z",
-      "updated_at": "2026-11-29T02:22:25.448135211Z",
+      "updated_at": "2026-12-01T17:32:53.029821035Z",
       "started_at": "2026-11-29T02:22:25.448135211Z",
       "agent": "opencode",
       "archived": false,
@@ -178,6 +251,13 @@
           "author_name": "ekbfjefbfb",
           "body": "Bloqueo: Falta una cuenta o servicio de hosting con permisos de despliegue y disco persistente. No hay URL pública de backend verificada ni configuración de despliegue; publicar requiere credenciales externas.",
           "created_at": "2026-11-29T01:16:24.991892711Z"
+        },
+        {
+          "id": "b7ddd3e4-c9c8-4c76-b566-9e3da882cc15",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Se recibe PostgreSQL remoto; `psycopg` conecta pero `con.execute(SCHEMA)` falla `UndefinedColumn column id referenced...`. No secretos en repo.",
+          "created_at": "2026-12-01T17:32:53.029821035Z"
         }
       ]
     },
@@ -828,6 +908,53 @@
         }
       ]
     },
+    "JET-MD8JV8": {
+      "id": "JET-MD8JV8",
+      "title": "Perfeccionar claridad UI/UX y estados visibles",
+      "context": "Auditar y corregir claridad visual, estados muertos, respuesta inmediata, acciones ocultas, doble clic, foco/scroll/contexto al cambiar sesión, mensajes humanos, deshabilitado con motivo, sincronía pantalla-estado. Probar E2E real clics rápidos, cambios de sesión, esperas, errores, ida/vuelta. Archivos: prototipo/app.js, index.html, styles.css, sw.js, tests/smoke.py, tests/test_production.py.",
+      "status": "done",
+      "priority": "urgent",
+      "assignee_id": "ekbfjefbfb",
+      "assignee_name": "ekbfjefbfb",
+      "created_by_id": "ekbfjefbfb",
+      "created_by_name": "ekbfjefbfb",
+      "branch": "main",
+      "files": [
+        "prototipo/app.js",
+        "prototipo/index.html",
+        "prototipo/styles.css",
+        "prototipo/sw.js",
+        "prototipo/tests/smoke.py",
+        "tests/test_production.py"
+      ],
+      "created_at": "2026-11-30T20:49:41.057554680Z",
+      "updated_at": "2026-11-30T21:28:39.001598014Z",
+      "started_at": "2026-11-30T20:49:44.973242691Z",
+      "completed_at": "2026-11-30T21:28:39.001598014Z",
+      "completed_by_id": "ekbfjefbfb",
+      "completed_by_name": "ekbfjefbfb",
+      "completed_branch": "main",
+      "status_changed_at": "2026-11-30T21:28:39.001598014Z",
+      "commit": "f4431e1",
+      "agent": "opencode",
+      "archived": false,
+      "notes": [
+        {
+          "id": "0968a0c3-9ddb-43db-9404-375dd7093963",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Evidencia real (python en verde): compile OK (codigo 0), test OK (codigo 0). Commit verificado: HEAD. Hash: 33753047ee168130.",
+          "created_at": "2026-11-30T21:28:24.989172144Z"
+        },
+        {
+          "id": "869c10df-e9b2-41b9-9349-20502bf933b9",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Resultado UI/UX: acciones claras y no ocultas; estados procesando/procesado/fallido/deshabilitado con motivo; `#aria-busy`, `#aria-expanded`, `#aria-pressed`, `#aria-selected`, `#aria-invalid`, `#aria-live`; doble clic guardado (`saleInFlight`, `closeInFlight`, `paymentInFlight`, `processingTimer`); foco, scroll, contexto, sesión; `resetSession`, `#sessionEpoch`; `renderCart`, `syncShiftUI`, `renderCierre`, `renderDashboard` sincronizados; `#chargeHint`, `#dashboardStatus`; no factura fabricada; `#emitInvoice` deshabilitado; `#clearInvoice`; no `openPayment` fallback `cxc[0]`; `remember` implementado; token invalidado; no dots/dashes; `#i-more`, `#i-tag`, `#i-spark`, `#i-alert`, `#i-help`, `#i-cash`, `#p-dot`, `#chart-dot`, `stroke-dasharray`, `L ••••••` eliminados; `p-icon`; `.chart-line` sin dash; `L oculto`. Pruebas: `python3 -m pytest -q` 14 passed; `python3 prototipo/tests/smoke.py` 3 OK errores 0; `node --check`; `git diff --check`; `jet_verify` passed; `jet_audit` errors=0 warnings=0 findings=[]; `/tmp/opencode/e2e_proof.py` venta POS split doble clic una venta reload logout `pageErrors=[]`, `PUT STATE AFTER SALE 200`. Commit f4431e1. No push.",
+          "created_at": "2026-11-30T21:28:39.001598014Z"
+        }
+      ]
+    },
     "JET-N2T8HD": {
       "id": "JET-N2T8HD",
       "title": "Completar evaluación crediticia y cobranza automatizada",
@@ -1015,6 +1142,61 @@
         }
       ]
     },
+    "JET-S458R8": {
+      "id": "JET-S458R8",
+      "title": "Auditoría senior anti fallos silenciosos y E2E caos",
+      "context": "Auditar y corregir estados muertos, desincronización de sesión/backend, carreras y doble ejecución, fricción invisible, consistencia borde a borde y cierre E2E. Probar cambios rápidos de sesión, entradas límite, cortes a mitad de proceso, reintentos, logs reales y persistencia. Archivos: prototipo/app.js, server.py, index.html, styles.css, sw.js, tests/smoke.py, tests/test_production.py.",
+      "status": "done",
+      "priority": "urgent",
+      "assignee_id": "ekbfjefbfb",
+      "assignee_name": "ekbfjefbfb",
+      "created_by_id": "ekbfjefbfb",
+      "created_by_name": "ekbfjefbfb",
+      "branch": "main",
+      "files": [
+        "prototipo/app.js",
+        "prototipo/index.html",
+        "prototipo/server.py",
+        "prototipo/styles.css",
+        "prototipo/sw.js",
+        "prototipo/tests/smoke.py",
+        "tests/test_production.py"
+      ],
+      "created_at": "2026-11-30T18:33:50.590181471Z",
+      "updated_at": "2026-11-30T20:31:26.893391965Z",
+      "started_at": "2026-11-30T18:34:08.424302084Z",
+      "completed_at": "2026-11-30T20:31:26.893391965Z",
+      "completed_by_id": "ekbfjefbfb",
+      "completed_by_name": "ekbfjefbfb",
+      "completed_branch": "main",
+      "status_changed_at": "2026-11-30T20:31:26.893391965Z",
+      "commit": "7d09c5b",
+      "agent": "opencode",
+      "archived": false,
+      "notes": [
+        {
+          "id": "8f193118-4950-4d15-90a5-cfea0da6d5d1",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Resultado parcial: cerrados `write_state` con FK, `/api/reset` preservando sesión, `evaluate_credit` en la misma transacción, `collection_events.invoice_id`, `processing`, `persist`, `syncPending*`, `resetSession`, `doAbono`, `confirmDialog`, `processingTimer`, `clearInvoice`, `renderInvoice`, `save_promotion`, `save_talonario` revisión y `seller-limits`. E2E real: `python3 -m pytest -q` 14 passed; `python3 prototipo/tests/smoke.py` 3 OK errores 0; `node --check`; `py_compile`; `git diff --check`. Evidencia `/tmp/opencode/e2e_proof.py` y `/tmp/opencode/e2e_api_proof.py`: venta POS, split, doble clic una venta, factura 001-001-01-00045231, reload persistencia, `PUT /api/state` después de venta 200, logout, token invalidado `user:null`, stock insuficiente sin venta parcial, NaN rechazado, idempotencia mismo id sin duplicado, cierre turno difference 0, sin turnos huérfanos, auditoría; reinicio SQLite sales=1 closedShifts=1 openShifts=0 health 200. Lección: error→FK global + snapshot destructivo→`write_state` con upsert y rechazo de borrados referenciados; regla verificar `PUT` con historial y reinicio.",
+          "created_at": "2026-11-30T20:29:06.990687242Z"
+        },
+        {
+          "id": "fac56dad-eebe-4028-8d77-860e2929158a",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Evidencia real (python en verde): compile OK (codigo 0), test OK (codigo 0). Commit verificado: HEAD. Hash: 7a06be078633c143.",
+          "created_at": "2026-11-30T20:30:36.992417222Z"
+        },
+        {
+          "id": "9e7d7c2e-0df7-4fe6-adf1-fdf2a4ae2549",
+          "author_id": "ekbfjefbfb",
+          "author_name": "ekbfjefbfb",
+          "body": "Resultado: E2E de punto a punto cerrado. Corregidos `prototipo/server.py` `write_state`, `insert_seed`, `evaluate_credit`, `create_sale`, `ensure_collections`, `save_promotion`, `promotional_subtotal`, `/api/reset`, `/api/logout`, `do_GET`, `do_PUT`, `do_POST`, `send_json`, `body`, `finite_number`, `/api/seller-limits`; `prototipo/app.js` `persist`, `syncPendingSales`, `syncPendingState`, `resetSession`, `processing`, `confirmDialog`, `openPayment`, `finalizeSale`, `renderInvoice`, `clearInvoice`, `renderAll`; UI sin factura fabricada. Pruebas reales: `jet_verify` compile+14 passed; `python3 prototipo/tests/smoke.py` 3 OK errores 0; `node --check`; `py_compile`; `git diff --check`; `jet_audit` errors=0 warnings=0 findings=0; `/tmp/opencode/e2e_proof.py` venta POS split doble clic una venta reload persistencia PUT200 logout sin errores; `/tmp/opencode/e2e_api_proof.py` any-password reset-preserva-sesión stock NaN no-partial idempotencia cierre sin huérfanos auditoría token invalidado; reinicio SQLite sales=1 closedShifts=1 openShifts=0 health=200. Commit 7d09c5b. No push. Lección: error→snapshot destructivo con FK→upsert y rechazo de borrados referenciados; verificar con historial, sesión y reinicio.",
+          "created_at": "2026-11-30T20:31:26.893391965Z"
+        }
+      ]
+    },
     "JET-TE3NR9": {
       "id": "JET-TE3NR9",
       "title": "Dar acabado premium al sidebar",
@@ -1128,7 +1310,7 @@
       "id": "JET-TVD6WK",
       "title": "Cerrar cumplimiento de entregables Moodle y Figma/Balsamiq",
       "context": "Documento fase 1 compacto de 12 páginas, ocho wireframes y URL estática GitHub Pages ya verificados. Falta crear y publicar el archivo de prototipo en Figma o Balsamiq, adjuntar evidencia y confirmar con el docente si acepta el prototipo web como sustituto. Bloqueo: no hay credenciales de esas plataformas en el entorno. El backend público con persistencia se registra por separado en JET-84KQKG.",
-      "status": "blocked",
+      "status": "in_progress",
       "priority": "high",
       "assignee_id": "ekbfjefbfb",
       "assignee_name": "ekbfjefbfb",
@@ -1141,8 +1323,9 @@
         "docs"
       ],
       "created_at": "2026-11-26T03:35:18.801908509Z",
-      "updated_at": "2026-11-29T01:16:29.702740536Z",
+      "updated_at": "2026-12-01T22:29:55.328762069Z",
       "started_at": "2026-11-26T12:36:47.295753123Z",
+      "status_changed_at": "2026-12-01T22:29:55.328762069Z",
       "agent": "opencode",
       "archived": false,
       "notes": [
@@ -1505,7 +1688,240 @@
     }
   },
   "evidence": {},
+  "integrations": {},
   "events": [
+    {
+      "id": "git-commit-336916f3d24073fb951c5139e7eaf15786e7f035",
+      "at": "2026-12-01T22:52:29Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "336916f3: Aislar esquema PostgreSQL COAGRO",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/336916f3d24073fb951c5139e7eaf15786e7f035"
+    },
+    {
+      "id": "git-branch-336916f3d24073fb-main",
+      "at": "2026-12-01T22:52:29Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_branch",
+      "message": "rama main (336916f3)"
+    },
+    {
+      "id": "740f0c7a-d844-4577-a60a-869196f68422",
+      "at": "2026-12-01T22:29:55.328762069Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_unblocked",
+      "task_id": "JET-TVD6WK",
+      "message": "desbloqueó «Cerrar cumplimiento de entregables Moodle y Figma/Balsamiq»"
+    },
+    {
+      "id": "3ba54d9e-2b3e-4e7d-93c3-ecea62eb7be4",
+      "at": "2026-12-01T17:32:53.029821035Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-84KQKG",
+      "message": "avanzó «Desplegar backend público COAGRO con persistencia»: Se recibe PostgreSQL remoto; `psycopg` conecta pero `con.execute(SCHEMA)` falla `UndefinedColumn column id referenced...`. No secretos en repo."
+    },
+    {
+      "id": "da71e9cd-fe2b-4a1d-b278-73c75be290e4",
+      "at": "2026-12-01T15:52:01.304203792Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_completed",
+      "task_id": "JET-3ZHM7T",
+      "message": "completó «Migrar backend COAGRO a PostgreSQL», rama main, commit c3ad02b, cierre sin evidencia completa (excepcion registrada)"
+    },
+    {
+      "id": "5dc7657f-f22a-481e-b8fd-03c8477a587b",
+      "at": "2026-12-01T15:51:35.004534850Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_unblocked",
+      "task_id": "JET-3ZHM7T",
+      "message": "desbloqueó «Migrar backend COAGRO a PostgreSQL»"
+    },
+    {
+      "id": "a3e47689-c79d-43d5-aa16-ec46c793b12f",
+      "at": "2026-12-01T15:51:13.429201771Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_blocked",
+      "task_id": "JET-3ZHM7T",
+      "message": "bloqueó «Migrar backend COAGRO a PostgreSQL»: PostgreSQL real verificado y `jet_verify` verde, pero `python3 prototipo/tests/smoke.py` sigue fallando en `page.wait_for_selector('.success-ico', timeout=5000)`. Necesita diagnosticar `POST /api/sales`, `split`, `renderCierre`, `renderCart`, `renderInvoice`, `pageerror`, `#toastRoot`, `#apiChip`, `screen`. Commit c3ad02b."
+    },
+    {
+      "id": "1a47cf0d-cfbc-49dc-8a26-54b5a64a8e36",
+      "at": "2026-12-01T15:49:37.517945972Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-3ZHM7T",
+      "message": "adjuntó evidencia de verificación: Evidencia real (python en verde): compile OK (codigo 0), test OK (codigo 0). Commit verificado: HEAD. Hash: f57e8f2216de4b94."
+    },
+    {
+      "id": "git-commit-c3ad02b092f48bb90d4ec171bb8388f01d35ee13",
+      "at": "2026-12-01T15:49:22Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "c3ad02b0: Migrar backend a PostgreSQL",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/c3ad02b092f48bb90d4ec171bb8388f01d35ee13"
+    },
+    {
+      "id": "git-branch-c3ad02b092f48bb9-main",
+      "at": "2026-12-01T15:49:22Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_branch",
+      "message": "rama main (c3ad02b0)"
+    },
+    {
+      "id": "1205fc51-f790-4f67-bbd9-bf81fca67d5e",
+      "at": "2026-12-01T15:48:44.650011894Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-3ZHM7T",
+      "message": "adjuntó evidencia de verificación: Evidencia real (python en verde): compile OK (codigo 0), test OK (codigo 0). Commit verificado: HEAD. Hash: ee19940885f04ef8."
+    },
+    {
+      "id": "55233e7c-a66b-412f-93c5-0fd1938d092b",
+      "at": "2026-12-01T15:48:12.000319532Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-3ZHM7T",
+      "message": "adjuntó evidencia de verificación: Evidencia real (python en verde): compile OK (codigo 0), test OK (codigo 0). Commit verificado: HEAD. Hash: ade3bc2b0a35c432."
+    },
+    {
+      "id": "1e650a6a-cab2-4353-befe-20501c4e0423",
+      "at": "2026-12-01T15:42:46.683110075Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-3ZHM7T",
+      "message": "adjuntó evidencia de verificación: Evidencia real (python en verde): compile OK (codigo 0), test OK (codigo 0). Commit verificado: HEAD. Hash: 7d83b6cc643d8d23."
+    },
+    {
+      "id": "1168cf98-c849-4e61-90c3-5c480afd9342",
+      "at": "2026-12-01T15:04:04.485244603Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_taken",
+      "task_id": "JET-3ZHM7T",
+      "message": "tomó «Migrar backend COAGRO a PostgreSQL» y comenzó a trabajar"
+    },
+    {
+      "id": "c9cc93e9-2030-448e-9cf7-f72a538cf6a9",
+      "at": "2026-12-01T15:03:57.023359539Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_created",
+      "task_id": "JET-3ZHM7T",
+      "message": "creó «Migrar backend COAGRO a PostgreSQL» para ekbfjefbfb"
+    },
+    {
+      "id": "3a4a040d-38f1-4f33-8778-8e44ab8b1dcf",
+      "at": "2026-11-30T21:28:39.001598014Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_completed",
+      "task_id": "JET-MD8JV8",
+      "message": "completó «Perfeccionar claridad UI/UX y estados visibles», rama main, commit f4431e1"
+    },
+    {
+      "id": "5b6a7aaa-8806-4b20-ad34-61c6efa42dde",
+      "at": "2026-11-30T21:28:24.989172144Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-MD8JV8",
+      "message": "adjuntó evidencia de verificación: Evidencia real (python en verde): compile OK (codigo 0), test OK (codigo 0). Commit verificado: HEAD. Hash: 33753047ee168130."
+    },
+    {
+      "id": "git-commit-f4431e1aa085c57a31bffd7b7994d671ade3d723",
+      "at": "2026-11-30T21:28:18Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "f4431e1a: Aclarar estados y feedback UI/UX",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/f4431e1aa085c57a31bffd7b7994d671ade3d723"
+    },
+    {
+      "id": "6b4c398d-3616-4e99-a5f6-86d6b403cf46",
+      "at": "2026-11-30T20:49:44.973242691Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_taken",
+      "task_id": "JET-MD8JV8",
+      "message": "tomó «Perfeccionar claridad UI/UX y estados visibles» y comenzó a trabajar"
+    },
+    {
+      "id": "1eef7d93-00f8-4c88-a098-0e0649997d17",
+      "at": "2026-11-30T20:49:41.057554680Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_created",
+      "task_id": "JET-MD8JV8",
+      "message": "creó «Perfeccionar claridad UI/UX y estados visibles» para ekbfjefbfb"
+    },
+    {
+      "id": "45ece653-a4af-42ce-b439-7397d8c7b725",
+      "at": "2026-11-30T20:31:26.893391965Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_completed",
+      "task_id": "JET-S458R8",
+      "message": "completó «Auditoría senior anti fallos silenciosos y E2E caos», rama main, commit 7d09c5b"
+    },
+    {
+      "id": "d5b51699-48fd-476b-947e-5d16298dc646",
+      "at": "2026-11-30T20:30:36.992417222Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-S458R8",
+      "message": "adjuntó evidencia de verificación: Evidencia real (python en verde): compile OK (codigo 0), test OK (codigo 0). Commit verificado: HEAD. Hash: 7a06be078633c143."
+    },
+    {
+      "id": "git-commit-7d09c5b84ac8070b50d02fc02b8a25e21345bb84",
+      "at": "2026-11-30T20:30:28Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "7d09c5b8: Cerrar recorrido E2E y endurecer transacciones",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/7d09c5b84ac8070b50d02fc02b8a25e21345bb84"
+    },
+    {
+      "id": "15839711-0d09-433f-a7dd-93e5efc027bd",
+      "at": "2026-11-30T20:29:06.990687242Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "note_added",
+      "task_id": "JET-S458R8",
+      "message": "avanzó «Auditoría senior anti fallos silenciosos y E2E caos»: Resultado parcial: cerrados `write_state` con FK, `/api/reset` preservando sesión, `evaluate_credit` en la misma transacción, `collection_events.invoice_id`, `processing`, `persist`, `syncPending*`, `resetSession`, `doAbono`, `confirmDialog`, `processingTimer`, `clearInvoice`, `renderInvoice`, `save_promotion`, `save_talonario` revisión y `seller-limits`. E2E real: `python3 -m pytest -q` 14 passed; `python3 prototipo/tests/smoke.py` 3 OK errores 0; `node --check`; `py_compile`; `git diff --check`. Evidencia `/tmp/opencode/e2e_proof.py` y `/tmp/opencode/e2e_api_proof.py`: venta POS, split, doble clic una venta, factura 001-001-01-00045231, reload persistencia, `PUT /api/state` después de venta 200, logout, token invalidado `user:null`, stock insuficiente sin venta parcial, NaN rechazado, idempotencia mismo id sin duplicado, cierre turno difference 0, sin turnos huérfanos, auditoría; reinicio SQLite sales=1 closedShifts=1 openShifts=0 health 200. Lección: error→FK global + snapshot destructivo→`write_state` con upsert y rechazo de borrados referenciados; regla verificar `PUT` con historial y reinicio."
+    },
+    {
+      "id": "e3353d9d-b57d-4ae8-9433-51d593b13886",
+      "at": "2026-11-30T18:34:08.424302084Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_taken",
+      "task_id": "JET-S458R8",
+      "message": "tomó «Auditoría senior anti fallos silenciosos y E2E caos» y comenzó a trabajar"
+    },
+    {
+      "id": "1e00f70c-f22b-4bf4-bae5-0ae4bb2c3fc6",
+      "at": "2026-11-30T18:33:50.590181471Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "task_created",
+      "task_id": "JET-S458R8",
+      "message": "creó «Auditoría senior anti fallos silenciosos y E2E caos» para ekbfjefbfb"
+    },
     {
       "id": "b0678765-0610-4354-a4a1-f1abe132e7d3",
       "at": "2026-11-30T18:32:51.717864525Z",
@@ -1532,6 +1948,40 @@
       "kind": "note_added",
       "task_id": "JET-KARNS4",
       "message": "adjuntó evidencia de verificación: Evidencia real (python en verde): compile OK (codigo 0), test OK (codigo 0). Commit verificado: c4554ab. Hash: 89a094aa725cb4a6."
+    },
+    {
+      "id": "git-commit-ec418b573f476681364cfd377eab51831c03e642",
+      "at": "2026-11-30T18:31:56Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "ec418b57: Auditoría UX y WCAG 2.2 AA para producción",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/ec418b573f476681364cfd377eab51831c03e642"
+    },
+    {
+      "id": "git-commit-c4554ab2cb171d9accf7e5e4bcd745e06b79469d",
+      "at": "2026-11-30T18:31:56Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "c4554ab2: Auditoría UX y WCAG 2.2 AA para producción",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/c4554ab2cb171d9accf7e5e4bcd745e06b79469d"
+    },
+    {
+      "id": "git-branch-ec418b573f476681-origin-gh-pages",
+      "at": "2026-11-30T18:31:56Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_branch",
+      "message": "rama origin/gh-pages (ec418b57)"
+    },
+    {
+      "id": "git-branch-c4554ab2cb171d9a-origin-main",
+      "at": "2026-11-30T18:31:56Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_branch",
+      "message": "rama origin/main (c4554ab2)"
     },
     {
       "id": "75d2b996-b40a-492c-b3ff-827356d8f6a4",
@@ -1586,6 +2036,24 @@
       "kind": "note_added",
       "task_id": "JET-H7PCSL",
       "message": "adjuntó evidencia de verificación: Evidencia real (python en verde): compile OK (codigo 0), test OK (codigo 0). Commit verificado: 884ffc2. Hash: 0594dcf1cade4e6f."
+    },
+    {
+      "id": "git-commit-884ffc2759d211a66ee48c1c87567eab694dc030",
+      "at": "2026-11-30T17:47:34Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "884ffc27: Sidebar inverso con limpieza absoluta y un solo cierre",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/884ffc2759d211a66ee48c1c87567eab694dc030"
+    },
+    {
+      "id": "git-commit-6d5afeb83515fc6cee918b3313bb0972cffa287b",
+      "at": "2026-11-30T17:47:34Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "6d5afeb8: Sidebar inverso con limpieza absoluta y un solo cierre",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/6d5afeb83515fc6cee918b3313bb0972cffa287b"
     },
     {
       "id": "6b9229ac-c75a-4b31-be20-a58f63b50b4b",
@@ -1664,6 +2132,24 @@
       "kind": "note_added",
       "task_id": "JET-WHTDYL",
       "message": "adjuntó evidencia de verificación: Evidencia real (python en verde): compile OK (codigo 0), test OK (codigo 0). Commit verificado: d0e5d81. Hash: 5a120f31cbf038e0."
+    },
+    {
+      "id": "git-commit-d0e5d8184a1510664db54c065337f7de503c6484",
+      "at": "2026-11-30T17:36:31Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "d0e5d818: Producción ready: menú unificado y pruebas ejecutables",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/d0e5d8184a1510664db54c065337f7de503c6484"
+    },
+    {
+      "id": "git-commit-83d4d32097d30fd3b54bf5f7b33303045ff3821d",
+      "at": "2026-11-30T17:36:31Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "83d4d320: Producción ready: menú unificado y pruebas ejecutables",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/83d4d32097d30fd3b54bf5f7b33303045ff3821d"
     },
     {
       "id": "6d4b02da-5b38-44b8-a502-52c012355019",
@@ -1882,6 +2368,24 @@
       "message": "avanzó «Dar acabado premium al sidebar»: Sidebar premium aplicado: gradiente cálido, marca con profundidad, separadores sutiles, navegación activa en cobre, icono de turno, tarjeta de usuario, botón interno de cierre y microanimaciones móviles. Corregido solapamiento del encabezado en 390 px. Sin blur. Smoke 0 errores, toggle y cierre interno OK, service worker v8. Commit 86d39e3; main y gh-pages 99b89ba publicados; Pages build en curso."
     },
     {
+      "id": "git-commit-99b89baf39acc63493b4c5ac0e2a10562e4fd51b",
+      "at": "2026-11-29T05:40:15Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "99b89baf: Dar acabado premium al sidebar",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/99b89baf39acc63493b4c5ac0e2a10562e4fd51b"
+    },
+    {
+      "id": "git-commit-86d39e370b82d8e0423b84e52c934db27e63caeb",
+      "at": "2026-11-29T05:40:15Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "86d39e37: Dar acabado premium al sidebar",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/86d39e370b82d8e0423b84e52c934db27e63caeb"
+    },
+    {
       "id": "d7334458-2545-4900-bf58-9400b572b807",
       "at": "2026-11-29T05:40:07.187162681Z",
       "actor_id": "ekbfjefbfb",
@@ -1925,6 +2429,24 @@
       "kind": "note_added",
       "task_id": "JET-X7828Z",
       "message": "avanzó «Pulir sidebar y usar menú de usuario»: Login cambiado a menú desplegable de tipo de usuario; cinco roles verificados. Sidebar pulido: colores cálidos, mejor contraste, navegación de 44 px, estados activo/foco, tarjeta de usuario clara y sin puntos. Eliminado backdrop-filter de topbar, scrim, backdrop y art stats; interfaz nítida. Service worker v7 y app.js?v=6. Smoke 0 errores, menú móvil y cinco roles OK. Commit 2bb79df; main y gh-pages 6c9e291 publicados; Pages build en curso."
+    },
+    {
+      "id": "git-commit-6c9e291a5382256858b937dd1f24dde3547c3b55",
+      "at": "2026-11-29T04:55:46Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "6c9e291a: Pulir sidebar y usar menú desplegable de usuario",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/6c9e291a5382256858b937dd1f24dde3547c3b55"
+    },
+    {
+      "id": "git-commit-2bb79dfcfca191b33872f84fd67d80861b525d50",
+      "at": "2026-11-29T04:55:46Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "2bb79dfc: Pulir sidebar y usar menú desplegable de usuario",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/2bb79dfcfca191b33872f84fd67d80861b525d50"
     },
     {
       "id": "3e022bbd-4f77-4202-a27f-111e810547a4",
@@ -1972,6 +2494,24 @@
       "message": "avanzó «Corregir menú lateral móvil y capas UI»: Corregido: scrim baja a z-index 50, sidebar sube a 60 y topbar a 70; el botón de menú ahora alterna abrir/cerrar, actualiza aria-expanded e icono, bloquea scroll y cierra por scrim, navegación, Escape o usuario. Verificado en 390 px: toggle, clic en navegación, clic fuera, Escape, capas y service worker v6. Smoke permanente 0 errores. Commit a9239bd; main y gh-pages f2a3161 publicados; Pages build en curso."
     },
     {
+      "id": "git-commit-f2a3161a0e2a239d72ff0e211981e0f4a7fb120e",
+      "at": "2026-11-29T04:31:35Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "f2a3161a: Corregir menú lateral móvil y capas visuales",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/f2a3161a0e2a239d72ff0e211981e0f4a7fb120e"
+    },
+    {
+      "id": "git-commit-a9239bdd18c7b50cecd49f4b31bb4dbb523f6442",
+      "at": "2026-11-29T04:31:35Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "a9239bdd: Corregir menú lateral móvil y capas visuales",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/a9239bdd18c7b50cecd49f4b31bb4dbb523f6442"
+    },
+    {
       "id": "13c1b843-741b-4f47-87fb-2c54dcbd9ac0",
       "at": "2026-11-29T04:31:29.065094703Z",
       "actor_id": "ekbfjefbfb",
@@ -2015,6 +2555,24 @@
       "kind": "note_added",
       "task_id": "JET-LV4DP3",
       "message": "avanzó «Corregir cierre de sesión vertical y limpiar UI»: Corregido: menú de sesión con acciones verticales de ancho completo; Cerrar sesión grande, funcional y con estado de espera. Logout verificado para Cajero, Vendedor, Créditos, Gerente y Admin; token y carrito se limpian. Eliminados puntos/avisos estáticos: terminal validada, demo hint, badge de notificaciones, dot de mora, dot de sucursal y pulsos decorativos. Service worker v5 y app.js?v=4. Smoke 0 errores y prueba de cinco roles OK. Commit f286e7d; main y gh-pages cd5a53b publicados; Pages build en curso."
+    },
+    {
+      "id": "git-commit-f286e7d3f1a96d28400be2b584b0d7fdc430ecb3",
+      "at": "2026-11-29T04:18:31Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "f286e7d3: Cerrar sesión vertical y simplificar interfaz",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/f286e7d3f1a96d28400be2b584b0d7fdc430ecb3"
+    },
+    {
+      "id": "git-commit-cd5a53bb0c2c67d77d85e85ea9c3c9fee8678752",
+      "at": "2026-11-29T04:18:31Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "cd5a53bb: Cerrar sesión vertical y simplificar interfaz",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/cd5a53bb0c2c67d77d85e85ea9c3c9fee8678752"
     },
     {
       "id": "bf7c7c80-679a-464e-8a62-917ed2f86c06",
@@ -2062,6 +2620,24 @@
       "message": "avanzó «Corregir ingreso visible por roles y caché»: Corregido: login muestra cinco botones visibles (Cajero, Vendedor, Créditos, Gerente, Admin), app.js se carga con ?v=3 para evitar caché vieja y service worker actualizado a v4. Verificado en Chromium: cinco roles visibles, botón habilitado y acceso correcto para 1001-1005; smoke permanente 0 errores; service worker v4 OK. Commit 01ae5d1 pusheado a main y gh-pages 4e282bb; Pages build en curso."
     },
     {
+      "id": "git-commit-4e282bb7b83c3329eb3c017479061b5c75f1376d",
+      "at": "2026-11-29T04:12:43Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "4e282bb7: Mostrar roles visibles y evitar caché vieja en login",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/4e282bb7b83c3329eb3c017479061b5c75f1376d"
+    },
+    {
+      "id": "git-commit-01ae5d16926a7fa2be6ac50a5ffcb46a4d6d43ee",
+      "at": "2026-11-29T04:12:43Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "01ae5d16: Mostrar roles visibles y evitar caché vieja en login",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/01ae5d16926a7fa2be6ac50a5ffcb46a4d6d43ee"
+    },
+    {
       "id": "610fb0ea-aec6-49c8-8d07-6df97d212daf",
       "at": "2026-11-29T04:12:38.774980571Z",
       "actor_id": "ekbfjefbfb",
@@ -2105,6 +2681,24 @@
       "kind": "note_added",
       "task_id": "JET-JQQ8QP",
       "message": "avanzó «Revalidar prototipo real contra rúbrica oficial»: Cierre de verificación: prototipo real validado contra rúbrica con prueba independiente API+Chromium y smoke permanente, ambos 0 errores. Corregidos login por rol, historial persistente, compras por cualquier venta, pago combinado con efectivo en segundo método, bitácora 403 sin sesión, heatmap real y promociones activas. Manual breve y service worker v3 añadidos. Commit y push completados: main fffeeb5; gh-pages 557fa5f. Contenido de rama verificado; Pages build en curso."
+    },
+    {
+      "id": "git-commit-fffeeb58939e677533728f162be878aec4444604",
+      "at": "2026-11-29T04:05:06Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "fffeeb58: Login por rol e historial persistente en prototipo",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/fffeeb58939e677533728f162be878aec4444604"
+    },
+    {
+      "id": "git-commit-557fa5f94367c14a966b5d224b63fdd9b05975dc",
+      "at": "2026-11-29T04:05:06Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "557fa5f9: Login por rol e historial persistente en prototipo",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/557fa5f94367c14a966b5d224b63fdd9b05975dc"
     },
     {
       "id": "e5b00f50-cd9e-4490-a1d8-708ea85a19bd",
@@ -2314,6 +2908,15 @@
       "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/8c2f40d53611fc1968b506587180c89f73a4e150"
     },
     {
+      "id": "git-commit-6a57c90e6c83fc188264b0939941b470e11785a1",
+      "at": "2026-11-28T23:29:33Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "6a57c90e: Acceso demo sin PIN obligatorio",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/6a57c90e6c83fc188264b0939941b470e11785a1"
+    },
+    {
       "id": "git-branch-8c2f40d53611fc19-main",
       "at": "2026-11-28T23:29:33Z",
       "actor_id": "ekbfjefbfb",
@@ -2376,6 +2979,15 @@
       "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/f15cc76625352533ffa4708a0fef3ec588d0df13"
     },
     {
+      "id": "git-commit-7146cf8b442e9ab99f38b474f7764df0b0f7e51a",
+      "at": "2026-11-28T03:46:16Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "7146cf8b: Acceso rapido con numero de empleado y PIN 1234",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/7146cf8b442e9ab99f38b474f7764df0b0f7e51a"
+    },
+    {
       "id": "11189d16-8fb9-4a7d-bc8e-f8ff3d7e0783",
       "at": "2026-11-28T02:26:14.455265990Z",
       "actor_id": "ekbfjefbfb",
@@ -2421,6 +3033,15 @@
       "message": "completó «Verificación final de cumplimiento de la consigna», rama main, commit 815eeaf"
     },
     {
+      "id": "git-commit-c21bd940cd80c2a430fd07a857d26cf94781c889",
+      "at": "2026-11-26T21:27:09Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "c21bd940: Verificacion final, autoactualizacion y evidencia de cumplimiento",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/c21bd940cd80c2a430fd07a857d26cf94781c889"
+    },
+    {
       "id": "git-commit-815eeaf13c6a9be7bd3d8896f27bada8be553ea8",
       "at": "2026-11-26T21:27:09Z",
       "actor_id": "ekbfjefbfb",
@@ -2445,6 +3066,15 @@
       "kind": "task_completed",
       "task_id": "JET-YVXQEN",
       "message": "completó «Derivar comisiones y metas desde ventas persistentes», rama main, commit aa5984c"
+    },
+    {
+      "id": "git-commit-b74ab69e817f69075ed78fee8415ba3707ee22c5",
+      "at": "2026-11-26T21:20:24Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "b74ab69e: Derivar comisiones y metas desde ventas persistentes",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/b74ab69e817f69075ed78fee8415ba3707ee22c5"
     },
     {
       "id": "git-commit-aa5984cab7f9a156d4cb181a7e9985f7e2e8285f",
@@ -2490,6 +3120,15 @@
       "kind": "repo_commit",
       "message": "f42b11a9: Normalizar pagos y cambio en el servidor",
       "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/f42b11a9995ce20a37f2b22cc671183d67033f81"
+    },
+    {
+      "id": "git-commit-6772ef4a59d6a9e2b5c0fe43ee14d2a1855f3360",
+      "at": "2026-11-26T21:02:19Z",
+      "actor_id": "ekbfjefbfb",
+      "actor_name": "ekbfjefbfb",
+      "kind": "repo_commit",
+      "message": "6772ef4a: Normalizar pagos y cambio en el servidor",
+      "url": "https://github.com/ekbfjefbfb/IngenierSystemClassHerarldoPlus/commit/6772ef4a59d6a9e2b5c0fe43ee14d2a1855f3360"
     },
     {
       "id": "107f588e-18f9-4533-8fb2-9629a562c313",

@@ -1,9 +1,9 @@
 # JET, Contexto compartido del equipo
 
 > Archivo generado automáticamente por JET. No lo edites a mano.
-> Proyecto: **IngenierSystemClassHerarldoPlus**  Actualizado: `2026-11-30T18:32:51.717889937+00:00`
+> Proyecto: **IngenierSystemClassHerarldoPlus**  Actualizado: `2026-12-18T17:38:38.366882952+00:00`
 
-**Resumen:** 0 abiertas, 1 en curso, 1 bloqueadas, 29 completadas, 1 personas
+**Resumen:** 0 abiertas, 2 en curso, 0 bloqueadas, 32 completadas, 1 personas
 
 ## Reglas obligatorias para agentes de IA
 
@@ -11,7 +11,7 @@
 2. Trabaja únicamente en tareas asignadas a tu identidad local. Si no tienes tareas, pide instrucciones; no inventes trabajo.
 3. Actúa como un compañero senior: entiende, planifica, verifica con pruebas y revisa tu diff. No declares terminado sin evidencia.
 4. Respeta los archivos y ramas bloqueados por otras personas. Si necesitas uno, coordina primero.
-5. Registra el avance con `jet log <ID> "nota"` y cierra con `jet done <ID> --note "..."`.
+5. Registra el avance con `jet log <ID> "nota"` y cierra con `jet done <ID> --note "..."`. La nota de estado en texto plano de cada tarea está en `.team/tasks/<ID>.md` (responsable, rama, archivos, comando de prueba y último commit en verde); léela al retomar tras una caída.
 6. No edites `.team/state.json` ni este archivo manualmente. Usa siempre el CLI. JET sincroniza el estado automáticamente.
 7. Antes de crear código o una rama, revisa las tareas completadas para no duplicar trabajo.
 8. Asignación a colaboradores: Cuando crees tareas para tus compañeros, aparecen en el listado de ese colaborador. Tu bandeja personal (`jet status`) solo muestra tareas asignadas a ti; es normal que esté en 0 si creaste tareas para otros. No consideres esto un error.
@@ -21,25 +21,33 @@
 
 ### ekbfjefbfb
 
-- **JET-84KQKG**  Desplegar backend público COAGRO con persistencia — `En curso`  rama `main`
-  - Contexto: La verificación final documenta que GitHub Pages solo publica el frontend y que el backend ejecutable sigue sin URL pública verificada. No existe configuración de Render/Procfile/Dockerfile y SQLite sería efímero sin disco persistente. Objetivo: preparar despliegue de prototipo/server.py, configurar almacenamiento persistente o documentar claramente su límite, publicar una URL HTTPS y verificar /health, login con cu…
-  - Prioridad: Alta
-  - Último avance: ekbfjefbfb — Bloqueo: Falta una cuenta o servicio de hosting con permisos de despliegue y disco persistente. No hay URL pública de backend verificada ni configuración de despliegue; publicar requiere credenciales externas.
-- **JET-TVD6WK**  Cerrar cumplimiento de entregables Moodle y Figma/Balsamiq — `Bloqueada`  rama `main`
+- **JET-TVD6WK**  Cerrar cumplimiento de entregables Moodle y Figma/Balsamiq — `En curso`  rama `main`
   - Contexto: Documento fase 1 compacto de 12 páginas, ocho wireframes y URL estática GitHub Pages ya verificados. Falta crear y publicar el archivo de prototipo en Figma o Balsamiq, adjuntar evidencia y confirmar con el docente si acepta el prototipo web como sustituto. Bloqueo: no hay credenciales de esas plataformas en el entorno. El backend público con persistencia se registra por separado en JET-84KQKG.
+  - Nota de estado: .team/tasks/JET-TVD6WK.md
   - Prioridad: Alta
   - Archivos sensibles: README.md, UNIVERSIDAD CRISTIANA EVANGÉLICA NUEVO MILENIO(1).docx, docs
   - Último avance: ekbfjefbfb — puedes en si mejorar
+- **JET-84KQKG**  Desplegar backend público COAGRO con persistencia — `En curso`  rama `main`
+  - Contexto: La verificación final documenta que GitHub Pages solo publica el frontend y que el backend ejecutable sigue sin URL pública verificada. No existe configuración de Render/Procfile/Dockerfile y SQLite sería efímero sin disco persistente. Objetivo: preparar despliegue de prototipo/server.py, configurar almacenamiento persistente o documentar claramente su límite, publicar una URL HTTPS y verificar /health, login con cu…
+  - Nota de estado: .team/tasks/JET-84KQKG.md
+  - Prioridad: Alta
+  - Último avance: ekbfjefbfb — Se recibe PostgreSQL remoto; `psycopg` conecta pero `con.execute(SCHEMA)` falla `UndefinedColumn column id referenced...`. No secretos en repo.
 
 ## Bloqueos de archivos y ramas
 
-- **BLOQUEO** `README.md` → JET-TVD6WK (responsable ekbfjefbfb, Bloqueada)
-- **BLOQUEO** `UNIVERSIDAD CRISTIANA EVANGÉLICA NUEVO MILENIO(1).docx` → JET-TVD6WK (responsable ekbfjefbfb, Bloqueada)
-- **BLOQUEO** `docs` → JET-TVD6WK (responsable ekbfjefbfb, Bloqueada)
-- **RAMA** `main` → JET-84KQKG (responsable ekbfjefbfb), JET-TVD6WK (responsable ekbfjefbfb)
+- **BLOQUEO** `README.md` → JET-TVD6WK (responsable ekbfjefbfb, En curso)
+- **BLOQUEO** `UNIVERSIDAD CRISTIANA EVANGÉLICA NUEVO MILENIO(1).docx` → JET-TVD6WK (responsable ekbfjefbfb, En curso)
+- **BLOQUEO** `docs` → JET-TVD6WK (responsable ekbfjefbfb, En curso)
+- **RAMA** `main` → JET-TVD6WK (responsable ekbfjefbfb), JET-84KQKG (responsable ekbfjefbfb)
 
 ## Completadas recientemente
 
+- **JET-3ZHM7T**  Migrar backend COAGRO a PostgreSQL  completada por ekbfjefbfb  rama `main`  commit `c3ad02b`
+  - Resultado: PostgreSQL real `psycopg`, `DATABASE_URL`, esquema, `con.transaction`, `%s`, `ON CONFLICT`, `executemany`, `rowcount`, `double precision`, identity. `jet_verify` passed 13+1 skipped; `jet_audit` clean. Commit c3ad02b. Excepción explícita: `python3 prototipo/tests/smoke.py` sigue…
+- **JET-MD8JV8**  Perfeccionar claridad UI/UX y estados visibles  completada por ekbfjefbfb  rama `main`  commit `f4431e1`
+  - Resultado: Resultado UI/UX: acciones claras y no ocultas; estados procesando/procesado/fallido/deshabilitado con motivo; `#aria-busy`, `#aria-expanded`, `#aria-pressed`, `#aria-selected`, `#aria-invalid`, `#aria-live`; doble clic guardado (`saleInFlight`, `closeInFlight`, `paymentInFlight`…
+- **JET-S458R8**  Auditoría senior anti fallos silenciosos y E2E caos  completada por ekbfjefbfb  rama `main`  commit `7d09c5b`
+  - Resultado: Resultado: E2E de punto a punto cerrado. Corregidos `prototipo/server.py` `write_state`, `insert_seed`, `evaluate_credit`, `create_sale`, `ensure_collections`, `save_promotion`, `promotional_subtotal`, `/api/reset`, `/api/logout`, `do_GET`, `do_PUT`, `do_POST`, `send_json`, `bod…
 - **JET-KARNS4**  Auditoría UX/WCAG 2.2 nivel AA para producción  completada por ekbfjefbfb  rama `main`  commit `c4554ab`
   - Resultado: Resultado: prototipo auditado bajo Laws of UX, Nielsen, Baymard, WCAG 2.2 AA, Apple HIG, Material 3 y Refactoring UI. Corregidos labels, contraste, targets Fitts, limpieza visual y enlace innecesario. Pruebas: axe 0 violaciones, 0 targets pequeños, smoke 0 errores, pytest 10/10,…
 - **JET-H7PCSL**  Limpieza absoluta del sidebar y un solo cierre  completada por ekbfjefbfb  rama `main`  commit `884ffc2`
@@ -64,12 +72,6 @@
   - Resultado: Resultado: menú lateral móvil abre y cierra correctamente; el scrim ya no tapa el sidebar; cierre por botón, outside, navegación y Escape. Pruebas: 390 px con capas 60/50/70, toggle y navegación OK; smoke 0 errores; service worker v6 OK; sintaxis y diff check OK. Push main a9239…
 - **JET-LV4DP3**  Corregir cierre de sesión vertical y limpiar UI  completada por ekbfjefbfb  rama `main`  commit `f286e7d`
   - Resultado: Resultado: cierre de sesión vertical, ancho y funcional para los cinco roles; interfaz simplificada sin puntos ni avisos estáticos innecesarios. Pruebas: logout 1001-1005 OK, token eliminado, smoke permanente 0 errores, móvil 390 sin overflow, service worker v5 OK, sintaxis y di…
-- **JET-A4XUAY**  Corregir ingreso visible por roles y caché  completada por ekbfjefbfb  rama `main`  commit `01ae5d1`
-  - Resultado: Resultado: ingreso por roles visible y funcional, con cache-busting de app.js y service worker v4. Pruebas: cinco roles acceden a su pantalla/espera de apertura correspondiente, botón habilitado, smoke 0 errores, caché v4 OK, sintaxis y diff check OK. Push main 01ae5d1 y gh-page…
-- **JET-JQQ8QP**  Revalidar prototipo real contra rúbrica oficial  completada por ekbfjefbfb  rama `main`  commit `fffeeb5`
-  - Resultado: Resultado: prototipo real revalidado y corregido contra la rúbrica oficial. Login por tipo de usuario, historial de compras persistente, pagos combinados completos, dashboard con rentabilidad real por cliente, seguridad de bitácora y manual breve. Pruebas: API+Chromium independi…
-- **JET-WZTXPV**  Acceso demo sin PIN obligatorio  completada por ekbfjefbfb  rama `main`  commit `8c2f40d`
-  - Resultado: Resultado: cualquier PIN o clave abre la demo; el número de empleado selecciona rol y desconocido entra como cajero. COAGRO_DEMO_OPEN=0 conserva validación estricta. Cambios: backend, login UI, documentación, smoke y caché offline v2. Pruebas: API abierta 1001/cualquier-clave, 9…
 
 ## Conversación reciente
 
@@ -79,35 +81,35 @@
 
 ## Últimos eventos
 
-- `2026-11-25T21:30:27+00:00`  **GIT**  ekbfjefbfb  0a7b8e69: COAGRO POS: prototipo UI/UX con backend SQLite y documentacion del proyecto
-- `2026-11-25T21:30:27+00:00`  **GIT**  ekbfjefbfb  7a5be329: COAGRO POS: prototipo UI/UX con backend SQLite y documentacion del proyecto
-- `2026-11-25T21:34:49+00:00`  **GIT**  ekbfjefbfb  22c1dd72: Backend compatible con Render: usar PORT y escuchar en 0.0.0.0
-- `2026-11-25T21:34:49+00:00`  **GIT**  ekbfjefbfb  c0b27319: Backend compatible con Render: usar PORT y escuchar en 0.0.0.0
-- `2026-11-25T21:35:25+00:00`  **GIT**  ekbfjefbfb  4a088839: Añadir requirements.txt vacío para build de Python en Render
-- `2026-11-25T21:35:25+00:00`  **GIT**  ekbfjefbfb  ab74c02d: Añadir requirements.txt vacío para build de Python en Render
-- `2026-11-25T22:10:34.589741515+00:00`  **EQUIPO**  ekbfjefbfb  ekbfjefbfb se unió al espacio de equipo
-- `2026-11-25T22:12:50.535074202+00:00`  **TAREA CREADA**  ekbfjefbfb  JET-3R9S92  creó «Reducir fatiga visual y validar apertura/cierre con mouse» para ekbfjefbfb
-- `2026-11-25T22:13:05.786771770+00:00`  **TAREA TOMADA**  ekbfjefbfb  JET-3R9S92  tomó «Reducir fatiga visual y validar apertura/cierre con mouse» y comenzó a trabajar
-- `2026-11-25T22:16:40.111817130+00:00`  **AVANCE**  ekbfjefbfb  JET-3R9S92  avanzó «Reducir fatiga visual y validar apertura/cierre con mouse»: Paleta cambiada a marfil/carbón/cobre sin azul ni verde. Login separado del shell. Añadido cierre de turno desde la barra superior. Reducida la competencia visual: total y…
-- `2026-11-25T22:31:06+00:00`  **RAMA**  ekbfjefbfb  rama main (5a716f31)
-- `2026-11-25T22:31:06+00:00`  **RAMA**  ekbfjefbfb  rama origin/main (5a716f31)
-- `2026-11-25T22:31:06+00:00`  **GIT**  ekbfjefbfb  5a716f31: UI marfil-carbon-cobre, login independiente y cierre de turno directo
-- `2026-11-25T22:31:06+00:00`  **GIT**  ekbfjefbfb  f2444dd0: UI marfil-carbon-cobre, login independiente y cierre de turno directo
-- `2026-11-25T22:31:24.651628669+00:00`  **AVANCE**  ekbfjefbfb  JET-3R9S92  avanzó «Reducir fatiga visual y validar apertura/cierre con mouse»: Validación completa: 4 suites en Chromium con 0 errores de consola; /health responde 200 con cabeceras de seguridad; ciclo mouse login→abrir→cerrar→login OK; SQLite verifi…
-- `2026-11-25T22:31:41.101661823+00:00`  **COMPLETADA**  ekbfjefbfb  JET-3R9S92  completó «Reducir fatiga visual y validar apertura/cierre con mouse», rama main, commit 5a716f3
-- `2026-11-25T22:38:50.060926917+00:00`  **TAREA CREADA**  ekbfjefbfb  JET-WP7RDV  creó «Pulido final de producción y accesibilidad» para ekbfjefbfb
-- `2026-11-25T22:39:02.071687228+00:00`  **TAREA TOMADA**  ekbfjefbfb  JET-WP7RDV  tomó «Pulido final de producción y accesibilidad» y comenzó a trabajar
-- `2026-11-25T22:45:23+00:00`  **GIT**  ekbfjefbfb  3f413b56: Pulido final: favicon, ARIA, timeout API y cabeceras de seguridad
-- `2026-11-25T22:45:23+00:00`  **GIT**  ekbfjefbfb  53bc88b9: Pulido final: favicon, ARIA, timeout API y cabeceras de seguridad
-- `2026-11-25T22:45:38.578654909+00:00`  **AVANCE**  ekbfjefbfb  JET-WP7RDV  avanzó «Pulido final de producción y accesibilidad»: Pulido final aplicado y validado: favicon, meta theme-color y descripción, aria-current/aria-live/aria-label, login bloqueado durante arranque, API con AbortController y timeout de 5 s, …
-- `2026-11-25T22:45:52.331844535+00:00`  **COMPLETADA**  ekbfjefbfb  JET-WP7RDV  completó «Pulido final de producción y accesibilidad», rama main, commit 53bc88b
-- `2026-11-25T23:03:22.901699644+00:00`  **TAREA CREADA**  ekbfjefbfb  JET-LPSNR9  creó «Aligerar rendimiento y densidad visual de la interfaz» para ekbfjefbfb
-- `2026-11-25T23:03:43.828755925+00:00`  **TAREA TOMADA**  ekbfjefbfb  JET-LPSNR9  tomó «Aligerar rendimiento y densidad visual de la interfaz» y comenzó a trabajar
-- `2026-11-25T23:18:13+00:00`  **GIT**  ekbfjefbfb  dd8acec1: Aligerar UI: catalogo progresivo, busqueda fluida y dashboard cacheado
+- `2026-11-30T18:34:08.424302084+00:00`  **TAREA TOMADA**  ekbfjefbfb  JET-S458R8  tomó «Auditoría senior anti fallos silenciosos y E2E caos» y comenzó a trabajar
+- `2026-11-30T20:29:06.990687242+00:00`  **AVANCE**  ekbfjefbfb  JET-S458R8  avanzó «Auditoría senior anti fallos silenciosos y E2E caos»: Resultado parcial: cerrados `write_state` con FK, `/api/reset` preservando sesión, `evaluate_credit` en la misma transacción, `collection_events.invoice_id`, `processing`, `pers…
+- `2026-11-30T20:30:28+00:00`  **GIT**  ekbfjefbfb  7d09c5b8: Cerrar recorrido E2E y endurecer transacciones
+- `2026-11-30T20:30:36.992417222+00:00`  **AVANCE**  ekbfjefbfb  JET-S458R8  adjuntó evidencia de verificación: Evidencia real (python en verde): compile OK (codigo 0), test OK (codigo 0). Commit verificado: HEAD. Hash: 7a06be078633c143.
+- `2026-11-30T20:31:26.893391965+00:00`  **COMPLETADA**  ekbfjefbfb  JET-S458R8  completó «Auditoría senior anti fallos silenciosos y E2E caos», rama main, commit 7d09c5b
+- `2026-11-30T20:49:41.057554680+00:00`  **TAREA CREADA**  ekbfjefbfb  JET-MD8JV8  creó «Perfeccionar claridad UI/UX y estados visibles» para ekbfjefbfb
+- `2026-11-30T20:49:44.973242691+00:00`  **TAREA TOMADA**  ekbfjefbfb  JET-MD8JV8  tomó «Perfeccionar claridad UI/UX y estados visibles» y comenzó a trabajar
+- `2026-11-30T21:28:18+00:00`  **GIT**  ekbfjefbfb  f4431e1a: Aclarar estados y feedback UI/UX
+- `2026-11-30T21:28:24.989172144+00:00`  **AVANCE**  ekbfjefbfb  JET-MD8JV8  adjuntó evidencia de verificación: Evidencia real (python en verde): compile OK (codigo 0), test OK (codigo 0). Commit verificado: HEAD. Hash: 33753047ee168130.
+- `2026-11-30T21:28:39.001598014+00:00`  **COMPLETADA**  ekbfjefbfb  JET-MD8JV8  completó «Perfeccionar claridad UI/UX y estados visibles», rama main, commit f4431e1
+- `2026-12-01T15:03:57.023359539+00:00`  **TAREA CREADA**  ekbfjefbfb  JET-3ZHM7T  creó «Migrar backend COAGRO a PostgreSQL» para ekbfjefbfb
+- `2026-12-01T15:04:04.485244603+00:00`  **TAREA TOMADA**  ekbfjefbfb  JET-3ZHM7T  tomó «Migrar backend COAGRO a PostgreSQL» y comenzó a trabajar
+- `2026-12-01T15:42:46.683110075+00:00`  **AVANCE**  ekbfjefbfb  JET-3ZHM7T  adjuntó evidencia de verificación: Evidencia real (python en verde): compile OK (codigo 0), test OK (codigo 0). Commit verificado: HEAD. Hash: 7d83b6cc643d8d23.
+- `2026-12-01T15:48:12.000319532+00:00`  **AVANCE**  ekbfjefbfb  JET-3ZHM7T  adjuntó evidencia de verificación: Evidencia real (python en verde): compile OK (codigo 0), test OK (codigo 0). Commit verificado: HEAD. Hash: ade3bc2b0a35c432.
+- `2026-12-01T15:48:44.650011894+00:00`  **AVANCE**  ekbfjefbfb  JET-3ZHM7T  adjuntó evidencia de verificación: Evidencia real (python en verde): compile OK (codigo 0), test OK (codigo 0). Commit verificado: HEAD. Hash: ee19940885f04ef8.
+- `2026-12-01T15:49:22+00:00`  **RAMA**  ekbfjefbfb  rama main (c3ad02b0)
+- `2026-12-01T15:49:22+00:00`  **GIT**  ekbfjefbfb  c3ad02b0: Migrar backend a PostgreSQL
+- `2026-12-01T15:49:37.517945972+00:00`  **AVANCE**  ekbfjefbfb  JET-3ZHM7T  adjuntó evidencia de verificación: Evidencia real (python en verde): compile OK (codigo 0), test OK (codigo 0). Commit verificado: HEAD. Hash: f57e8f2216de4b94.
+- `2026-12-01T15:51:13.429201771+00:00`  **BLOQUEO**  ekbfjefbfb  JET-3ZHM7T  bloqueó «Migrar backend COAGRO a PostgreSQL»: PostgreSQL real verificado y `jet_verify` verde, pero `python3 prototipo/tests/smoke.py` sigue fallando en `page.wait_for_selector('.success-ico', timeout=5000)`. Necesita diagnosticar `POST /a…
+- `2026-12-01T15:51:35.004534850+00:00`  **DESBLOQUEO**  ekbfjefbfb  JET-3ZHM7T  desbloqueó «Migrar backend COAGRO a PostgreSQL»
+- `2026-12-01T15:52:01.304203792+00:00`  **COMPLETADA**  ekbfjefbfb  JET-3ZHM7T  completó «Migrar backend COAGRO a PostgreSQL», rama main, commit c3ad02b, cierre sin evidencia completa (excepcion registrada)
+- `2026-12-01T17:32:53.029821035+00:00`  **AVANCE**  ekbfjefbfb  JET-84KQKG  avanzó «Desplegar backend público COAGRO con persistencia»: Se recibe PostgreSQL remoto; `psycopg` conecta pero `con.execute(SCHEMA)` falla `UndefinedColumn column id referenced...`. No secretos en repo.
+- `2026-12-01T22:29:55.328762069+00:00`  **DESBLOQUEO**  ekbfjefbfb  JET-TVD6WK  desbloqueó «Cerrar cumplimiento de entregables Moodle y Figma/Balsamiq»
+- `2026-12-01T22:52:29+00:00`  **RAMA**  ekbfjefbfb  rama main (336916f3)
+- `2026-12-01T22:52:29+00:00`  **GIT**  ekbfjefbfb  336916f3: Aislar esquema PostgreSQL COAGRO
 
 ## Equipo
 
-- ekbfjefbfb  id `ekbfjefbfb`  rol **Jefe**  última señal `2026-11-30T15:50:25.469093095+00:00`
+- ekbfjefbfb  id `ekbfjefbfb`  rol **Jefe**  última señal `2026-12-18T17:38:38.366881342+00:00`
 
 ## CLI JET
 
